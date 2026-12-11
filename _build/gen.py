@@ -4,7 +4,7 @@ import html, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "Calculadoras RACHS"
-DOMINIO = ""  # Cuando compres el dominio, ponlo aquí, ej: "https://calculadorasrachs.com"
+DOMINIO = "https://ronychourio719-sys.github.io/calculadoras-rachs"  # Cuando compres el dominio, ponlo aquí, ej: "https://calculadorasrachs.com"
 E = html.escape
 
 LOGO = ('<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/>'
@@ -150,7 +150,7 @@ def widget(c):
             '<div class="res" id="out" aria-live="polite"></div></div>')
 
 def page(title, desc, body, slug="", jsonld=None, search=None):
-    canon = f'<link rel="canonical" href="{DOMINIO}/{slug}">' if DOMINIO else ""
+    canon = f'<link rel="canonical" href="{DOMINIO}/{slug + ".html" if slug else ""}">' if DOMINIO else ""
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -280,4 +280,8 @@ for c in CALCS:
 for name, content in files.items():
     with open(os.path.join(ROOT, name), "w", encoding="utf-8") as fh:
         fh.write(content)
+if DOMINIO:
+    urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index.html' else n}</loc></url>" for n in files)
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + '</urlset>')
 print("Páginas generadas:", len(files))
