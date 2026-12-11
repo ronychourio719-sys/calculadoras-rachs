@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expectativa matemática de un sistema | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de expectativa matemática de un sistema. Calcula la expectativa matemática de tu sistema de trading con el porcentaje de acierto y el RR promedio, en R y en dólares. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula la expectativa matemática de tu sistema de trading con el porcentaje de acierto y el RR promedio, en R y en dólares.">
+
+<meta property="og:title" content="Expectativa matemática de un sistema | Calculadora gratis">
+<meta property="og:description" content="Calcula la expectativa matemática de tu sistema de trading con el porcentaje de acierto y el RR promedio, en R y en dólares.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De dónde saco mi porcentaje de acierto?", "acceptedAnswer": {"@type": "Answer", "text": "De tu historial real o de un backtest con suficientes operaciones (idealmente más de 100)."}}, {"@type": "Question", "name": "¿Por qué pierdo dinero con expectativa positiva?", "acceptedAnswer": {"@type": "Answer", "text": "Porque en pocas operaciones manda la suerte. La expectativa se cumple con muchas operaciones y siempre que la estadística sea real."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#trading">Trading</a></div>
+<div class="hero"><div><h1>Calculadora de expectativa matemática de un sistema</h1>
+<p class="lead">Un sistema puede perder muchas operaciones y aun así ganar dinero, o acertar casi siempre y perder. La expectativa matemática te dice cuánto ganas o pierdes en promedio por operación.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="expect" autocomplete="off"><div class="f"><label for="wr">Porcentaje de acierto</label><div class="in"><input id="wr" name="wr" type="number" inputmode="decimal" step="any" value="45"><span>%</span></div></div><div class="f"><label for="rr">Ganancia promedio cuando aciertas</label><div class="in"><input id="rr" name="rr" type="number" inputmode="decimal" step="any" value="2"><span>R</span></div></div><div class="f"><label for="risk">Riesgo por operación</label><div class="in"><input id="risk" name="risk" type="number" inputmode="decimal" step="any" value="100"><span>USD</span></div></div><div class="f"><label for="ops">Número de operaciones</label><div class="in"><input id="ops" name="ops" type="number" inputmode="decimal" step="any" value="100"></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Expectativa = (% acierto × ganancia en R) − (% fallo × 1R).<br>Si es mayor que cero, el sistema gana a la larga; si es menor, pierde.</div>
+<h2>Ejemplo</h2>
+<p>Con 45 % de acierto y ganancias de 2R: 0,45 × 2 − 0,55 × 1 = +0,35R por operación. Arriesgando US$100, son unos US$35 por operación en promedio.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿De dónde saco mi porcentaje de acierto?</summary><p>De tu historial real o de un backtest con suficientes operaciones (idealmente más de 100).</p></details><details><summary>¿Por qué pierdo dinero con expectativa positiva?</summary><p>Porque en pocas operaciones manda la suerte. La expectativa se cumple con muchas operaciones y siempre que la estadística sea real.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="tamano-de-posicion-futuros.html">Tamaño de posición en futuros</a><a href="lotaje-forex.html">Lotaje en Forex</a><a href="riesgo-beneficio.html">Riesgo-beneficio (RR) y breakeven</a><a href="recuperacion-drawdown.html">Recuperación de drawdown</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="sobre.html#academia">Conocer la academia</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+</body>
+</html>

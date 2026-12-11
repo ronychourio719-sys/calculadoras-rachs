@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sueldo líquido Chile | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de sueldo líquido chile. Calcula tu sueldo líquido en Chile desde el sueldo bruto: descuentos de AFP, salud 7 %, seguro de cesantía e impuesto único. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula tu sueldo líquido en Chile desde el sueldo bruto: descuentos de AFP, salud 7 %, seguro de cesantía e impuesto único.">
+
+<meta property="og:title" content="Sueldo líquido Chile | Calculadora gratis">
+<meta property="og:description" content="Calcula tu sueldo líquido en Chile desde el sueldo bruto: descuentos de AFP, salud 7 %, seguro de cesantía e impuesto único.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Los valores están actualizados?", "acceptedAnswer": {"@type": "Answer", "text": "Trae la UTM de diciembre de 2026, una UF aproximada, los topes de 2026 y comisiones aproximadas de las AFP. Puedes cambiar todos los valores; revísalos en el SII y la Superintendencia de Pensiones."}}, {"@type": "Question", "name": "¿Sirve para boletas de honorarios?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las boletas de honorarios tienen otra retención. Esta calculadora es para trabajadores con contrato."}}, {"@type": "Question", "name": "¿Es una liquidación oficial?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una estimación. Tu liquidación puede variar por bonos, horas extra, APV o plan de Isapre."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#finanzas">Finanzas y Chile</a></div>
+<div class="hero"><div><h1>Calculadora de sueldo líquido Chile</h1>
+<p class="lead">El sueldo bruto no es lo que llega a tu cuenta. Se descuentan la AFP, la salud, el seguro de cesantía y, si corresponde, el impuesto único. Esta calculadora te da una estimación del líquido.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="sueldo" autocomplete="off"><div class="f"><label for="bruto">Sueldo bruto imponible</label><div class="in"><input id="bruto" name="bruto" type="number" inputmode="decimal" step="any" value="1000000"><span>CLP</span></div></div><div class="f"><label for="afp">AFP (comisión)</label><div class="in"><select id="afp" name="afp"><option value="0.46">Uno (≈0,46 %)</option><option value="0.58">Modelo (≈0,58 %)</option><option value="1.16">PlanVital (≈1,16 %)</option><option value="1.27" selected>Habitat (≈1,27 %)</option><option value="1.44">Capital (≈1,44 %)</option><option value="1.44 ">Cuprum (≈1,44 %)</option><option value="1.45">Provida (≈1,45 %)</option></select></div></div><div class="f"><label for="ces">Tipo de contrato</label><div class="in"><select id="ces" name="ces"><option value="0.6" selected>Indefinido (0,6 % cesantía)</option><option value="0">Plazo fijo (0 % trabajador)</option></select></div></div><div class="f"><label for="uf">Valor UF</label><div class="in"><input id="uf" name="uf" type="number" inputmode="decimal" step="any" value="41500"><span>CLP</span></div></div><div class="f"><label for="utm">Valor UTM del mes</label><div class="in"><input id="utm" name="utm" type="number" inputmode="decimal" step="any" value="72802"><span>CLP</span></div></div><div class="f"><label for="tope">Tope imponible AFP y salud</label><div class="in"><input id="tope" name="tope" type="number" inputmode="decimal" step="any" value="90"><span>UF</span></div></div><div class="f"><label for="topec">Tope seguro de cesantía</label><div class="in"><input id="topec" name="topec" type="number" inputmode="decimal" step="any" value="135.2"><span>UF</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">AFP: 10 % + comisión de tu AFP, sobre el sueldo imponible con tope.<br>Salud: 7 % del imponible con tope (Fonasa o mínimo de Isapre).<br>Seguro de cesantía: 0,6 % si tu contrato es indefinido.<br>Impuesto único: se aplica la tabla mensual del SII en UTM sobre el sueldo menos esos descuentos.</div>
+<h2>Ejemplo</h2>
+<p>Con $1.000.000 brutos en AFP Habitat y contrato indefinido, el líquido estimado ronda los $810.000 (los descuentos e impuestos dependen de los valores del mes).</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Los valores están actualizados?</summary><p>Trae la UTM de diciembre de 2026, una UF aproximada, los topes de 2026 y comisiones aproximadas de las AFP. Puedes cambiar todos los valores; revísalos en el SII y la Superintendencia de Pensiones.</p></details><details><summary>¿Sirve para boletas de honorarios?</summary><p>No. Las boletas de honorarios tienen otra retención. Esta calculadora es para trabajadores con contrato.</p></details><details><summary>¿Es una liquidación oficial?</summary><p>No. Es una estimación. Tu liquidación puede variar por bonos, horas extra, APV o plan de Isapre.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="interes-compuesto.html">Interés compuesto</a><a href="calculadora-iva-chile.html">IVA Chile (19 %)</a><a href="conversor-uf-pesos.html">Conversor UF a pesos</a><a href="simulador-credito-cuota.html">Simulador de crédito y cuota</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="sobre.html#academia">Conocer la academia</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+</body>
+</html>

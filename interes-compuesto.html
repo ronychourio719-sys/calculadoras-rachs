@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interés compuesto | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de interés compuesto. Calculadora de interés compuesto con aporte mensual: calcula cuánto dinero tendrás según el monto inicial, la tasa anual y los años. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calculadora de interés compuesto con aporte mensual: calcula cuánto dinero tendrás según el monto inicial, la tasa anual y los años.">
+
+<meta property="og:title" content="Interés compuesto | Calculadora gratis">
+<meta property="og:description" content="Calculadora de interés compuesto con aporte mensual: calcula cuánto dinero tendrás según el monto inicial, la tasa anual y los años.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La tasa es real o nominal?", "acceptedAnswer": {"@type": "Answer", "text": "Es la tasa que tú ingreses. Si quieres ver el poder de compra futuro, usa una tasa real (descontando la inflación)."}}, {"@type": "Question", "name": "¿Una tasa de 7 % está garantizada?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ninguna inversión con riesgo garantiza una rentabilidad. Usa la calculadora para comparar escenarios."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#finanzas">Finanzas y Chile</a></div>
+<div class="hero"><div><h1>Calculadora de interés compuesto</h1>
+<p class="lead">El interés compuesto hace que tus ganancias también generen ganancias. Mientras más tiempo y más constancia, más crece tu dinero. Prueba cambiar los años y mira la diferencia.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="interes" autocomplete="off"><div class="f"><label for="ini">Monto inicial</label><div class="in"><input id="ini" name="ini" type="number" inputmode="decimal" step="any" value="1000000"></div></div><div class="f"><label for="ap">Aporte mensual</label><div class="in"><input id="ap" name="ap" type="number" inputmode="decimal" step="any" value="100000"></div></div><div class="f"><label for="tasa">Tasa anual</label><div class="in"><input id="tasa" name="tasa" type="number" inputmode="decimal" step="any" value="7"><span>%</span></div></div><div class="f"><label for="anos">Años</label><div class="in"><input id="anos" name="anos" type="number" inputmode="decimal" step="any" value="10"></div></div><div class="f"><label for="mon">Moneda</label><div class="in"><select id="mon" name="mon"><option value="CLP" selected>Pesos chilenos</option><option value="USD">Dólares</option></select></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Se capitaliza cada mes con la tasa anual ÷ 12.<br>Monto final = inicial × (1 + r)^meses + aporte × ((1 + r)^meses − 1) ÷ r.</div>
+<h2>Ejemplo</h2>
+<p>Con $1.000.000 iniciales, $100.000 al mes y 7 % anual, en 10 años reúnes unos $19,3 millones, de los cuales $13 millones son tus aportes.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿La tasa es real o nominal?</summary><p>Es la tasa que tú ingreses. Si quieres ver el poder de compra futuro, usa una tasa real (descontando la inflación).</p></details><details><summary>¿Una tasa de 7 % está garantizada?</summary><p>No. Ninguna inversión con riesgo garantiza una rentabilidad. Usa la calculadora para comparar escenarios.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="calculadora-iva-chile.html">IVA Chile (19 %)</a><a href="conversor-uf-pesos.html">Conversor UF a pesos</a><a href="simulador-credito-cuota.html">Simulador de crédito y cuota</a><a href="sueldo-liquido-chile.html">Sueldo líquido Chile</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="sobre.html#academia">Conocer la academia</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+</body>
+</html>

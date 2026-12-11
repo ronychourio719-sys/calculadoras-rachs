@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotaje en Forex | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de lotaje en forex. Calculadora de lotaje Forex: cuántos lotes operar según tu capital, el porcentaje de riesgo y el stop loss en pips. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calculadora de lotaje Forex: cuántos lotes operar según tu capital, el porcentaje de riesgo y el stop loss en pips.">
+
+<meta property="og:title" content="Lotaje en Forex | Calculadora gratis">
+<meta property="og:description" content="Calculadora de lotaje Forex: cuántos lotes operar según tu capital, el porcentaje de riesgo y el stop loss en pips.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto vale el pip?", "acceptedAnswer": {"@type": "Answer", "text": "En pares donde el dólar es la segunda moneda (EUR/USD, GBP/USD, AUD/USD) el pip vale US$10 por lote estándar. En otros pares cambia: revisa el valor en tu plataforma."}}, {"@type": "Question", "name": "¿Qué es un minilote y un microlote?", "acceptedAnswer": {"@type": "Answer", "text": "Un minilote es 0,1 lotes y un microlote 0,01 lotes."}}, {"@type": "Question", "name": "¿Sirve para el oro (XAU/USD)?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si pones el valor correcto del pip o punto que muestra tu bróker para el oro."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#trading">Trading</a></div>
+<div class="hero"><div><h1>Calculadora de lotaje en Forex</h1>
+<p class="lead">El lotaje es lo que decide cuánto dinero ganas o pierdes por cada pip. Si lo eliges al azar, una sola operación puede quitarte una parte grande de la cuenta. Aquí lo calculas en segundos.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="forex" autocomplete="off"><div class="f"><label for="cap">Capital de la cuenta</label><div class="in"><input id="cap" name="cap" type="number" inputmode="decimal" step="any" value="1000"><span>USD</span></div></div><div class="f"><label for="rp">Riesgo por operación</label><div class="in"><input id="rp" name="rp" type="number" inputmode="decimal" step="any" value="1"><span>%</span></div></div><div class="f"><label for="pips">Stop loss</label><div class="in"><input id="pips" name="pips" type="number" inputmode="decimal" step="any" value="20"><span>pips</span></div></div><div class="f"><label for="pipv">Valor del pip por lote estándar</label><div class="in"><input id="pipv" name="pipv" type="number" inputmode="decimal" step="any" value="10"><span>USD</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Riesgo en dinero = capital × % de riesgo.<br>Lotes = riesgo en dinero ÷ (stop en pips × valor del pip por lote).<br>Se redondea hacia abajo a 0,01 lotes (un microlote).</div>
+<h2>Ejemplo</h2>
+<p>Con US$1.000 y 1 % de riesgo puedes perder US$10. Con un stop de 20 pips en EUR/USD (US$10 por pip en un lote estándar), el lotaje es 0,05 lotes.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuánto vale el pip?</summary><p>En pares donde el dólar es la segunda moneda (EUR/USD, GBP/USD, AUD/USD) el pip vale US$10 por lote estándar. En otros pares cambia: revisa el valor en tu plataforma.</p></details><details><summary>¿Qué es un minilote y un microlote?</summary><p>Un minilote es 0,1 lotes y un microlote 0,01 lotes.</p></details><details><summary>¿Sirve para el oro (XAU/USD)?</summary><p>Sí, si pones el valor correcto del pip o punto que muestra tu bróker para el oro.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="tamano-de-posicion-futuros.html">Tamaño de posición en futuros</a><a href="riesgo-beneficio.html">Riesgo-beneficio (RR) y breakeven</a><a href="expectativa-matematica-trading.html">Expectativa matemática de un sistema</a><a href="recuperacion-drawdown.html">Recuperación de drawdown</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="sobre.html#academia">Conocer la academia</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+</body>
+</html>

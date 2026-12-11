@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperación de drawdown | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de recuperación de drawdown. Calcula el porcentaje de ganancia que necesitas para recuperar una pérdida (drawdown) de tu cuenta de trading o inversión. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula el porcentaje de ganancia que necesitas para recuperar una pérdida (drawdown) de tu cuenta de trading o inversión.">
+
+<meta property="og:title" content="Recuperación de drawdown | Calculadora gratis">
+<meta property="og:description" content="Calcula el porcentaje de ganancia que necesitas para recuperar una pérdida (drawdown) de tu cuenta de trading o inversión.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué cuesta más recuperar que perder?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la ganancia se calcula sobre un capital más chico que el inicial."}}, {"@type": "Question", "name": "¿Cómo evito un drawdown grande?", "acceptedAnswer": {"@type": "Answer", "text": "Arriesgando poco por operación (0,5 % a 1 %) y poniendo un límite de pérdida diaria."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#trading">Trading</a></div>
+<div class="hero"><div><h1>Calculadora de recuperación de drawdown</h1>
+<p class="lead">Perder un 50 % no se recupera ganando un 50 %: hay que ganar un 100 %. Esta calculadora muestra por qué cuidar el riesgo es lo más importante en trading.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="drawdown" autocomplete="off"><div class="f"><label for="cap">Capital antes de la pérdida</label><div class="in"><input id="cap" name="cap" type="number" inputmode="decimal" step="any" value="10000"><span>USD</span></div></div><div class="f"><label for="dd">Pérdida</label><div class="in"><input id="dd" name="dd" type="number" inputmode="decimal" step="any" value="20"><span>%</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Ganancia necesaria = 1 ÷ (1 − pérdida) − 1.</div>
+<h2>Ejemplo</h2>
+<p>Si pierdes un 20 %, tu cuenta queda en 80 %. Para volver al 100 % necesitas ganar 20 ÷ 80 = 25 %.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Por qué cuesta más recuperar que perder?</summary><p>Porque la ganancia se calcula sobre un capital más chico que el inicial.</p></details><details><summary>¿Cómo evito un drawdown grande?</summary><p>Arriesgando poco por operación (0,5 % a 1 %) y poniendo un límite de pérdida diaria.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="tamano-de-posicion-futuros.html">Tamaño de posición en futuros</a><a href="lotaje-forex.html">Lotaje en Forex</a><a href="riesgo-beneficio.html">Riesgo-beneficio (RR) y breakeven</a><a href="expectativa-matematica-trading.html">Expectativa matemática de un sistema</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="sobre.html#academia">Conocer la academia</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+</body>
+</html>
