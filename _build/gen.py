@@ -248,8 +248,7 @@ def sobre():
 <h2 id="academia">RACHS Trading Academy</h2>
 <p>Enseñamos trading de oro y futuros con un método basado en niveles de precio, gestión del riesgo en R y disciplina. El trading tiene riesgo: nunca garantizamos ganancias.</p>
 <h2>Contacto</h2>
-<p>Correo de contacto: <b>por completar</b></p>
-<p>Instagram / YouTube: <b>por completar</b></p>
+<p>Correo de contacto: <a href="mailto:ronychourio719@gmail.com"><b>ronychourio719@gmail.com</b></a></p>
 <h2>Aviso</h2>
 <p>Los resultados de las calculadoras son estimaciones con fines educativos. No son asesoría financiera, tributaria ni de inversión. Revisa siempre los valores oficiales (SII, Banco Central, Superintendencia de Pensiones) antes de tomar decisiones.</p>
 </div></section>"""
@@ -266,7 +265,7 @@ def privacidad():
 <h2>Estadísticas</h2>
 <p>Podemos usar herramientas como Google Analytics o Google Search Console para saber cuántas personas visitan el sitio, de forma agregada.</p>
 <h2>Contacto</h2>
-<p>Si tienes preguntas sobre esta política, escríbenos al correo indicado en la página Sobre nosotros.</p>
+<p>Si tienes preguntas sobre esta política, escríbenos a ronychourio719@gmail.com.</p>
 </div></section>"""
     return page(f"Política de privacidad | {SITE}", "Política de privacidad y uso de cookies de Calculadoras RACHS.", body, "privacidad")
 
