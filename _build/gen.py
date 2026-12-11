@@ -155,6 +155,13 @@ def page(title, desc, body, slug="", jsonld=None, search=None):
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
