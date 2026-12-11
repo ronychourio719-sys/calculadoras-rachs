@@ -249,6 +249,7 @@ def sobre():
 <p>Enseñamos trading de oro y futuros con un método basado en niveles de precio, gestión del riesgo en R y disciplina. El trading tiene riesgo: nunca garantizamos ganancias.</p>
 <h2>Contacto</h2>
 <p>Correo de contacto: <a href="mailto:ronychourio719@gmail.com"><b>ronychourio719@gmail.com</b></a></p>
+<p>Instagram: <b>RONY CHOURIO SERRANO</b></p>
 <h2>Aviso</h2>
 <p>Los resultados de las calculadoras son estimaciones con fines educativos. No son asesoría financiera, tributaria ni de inversión. Revisa siempre los valores oficiales (SII, Banco Central, Superintendencia de Pensiones) antes de tomar decisiones.</p>
 </div></section>"""
