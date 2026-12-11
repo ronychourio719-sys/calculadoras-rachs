@@ -216,7 +216,7 @@ def calc_page(c):
 ACAD = """<section class="band acad"><div class="wrap">
 <div><h2>Aprende a usar estos números en el mercado real</h2>
 <p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
-<div><a class="cta" href="sobre.html#academia">Conocer la academia</a></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
 </div></section>"""
 
 def card(c):
@@ -247,9 +247,11 @@ def sobre():
 <p>Creamos calculadoras simples y explicadas para que cualquier persona pueda tomar decisiones con números claros: cuánto arriesgar en una operación, cuánto crece un ahorro o cuánto cuesta de verdad un crédito.</p>
 <h2 id="academia">RACHS Trading Academy</h2>
 <p>Enseñamos trading de oro y futuros con un método basado en niveles de precio, gestión del riesgo en R y disciplina. El trading tiene riesgo: nunca garantizamos ganancias.</p>
+<p>Mira nuestras clases gratis en el canal de YouTube <a href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener"><b>RACHS Trading Academy</b></a>.</p>
 <h2>Contacto</h2>
 <p>Correo de contacto: <a href="mailto:ronychourio719@gmail.com"><b>ronychourio719@gmail.com</b></a></p>
 <p>Instagram: <b>RONY CHOURIO SERRANO</b></p>
+<p>YouTube: <a href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener"><b>@RACHSTradingAcademy</b></a></p>
 <h2>Aviso</h2>
 <p>Los resultados de las calculadoras son estimaciones con fines educativos. No son asesoría financiera, tributaria ni de inversión. Revisa siempre los valores oficiales (SII, Banco Central, Superintendencia de Pensiones) antes de tomar decisiones.</p>
 </div></section>"""
