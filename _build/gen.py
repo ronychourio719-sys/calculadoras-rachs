@@ -294,7 +294,7 @@ def calc_page(c):
     return page(f'{c["nombre"]} | Calculadora gratis', c["desc"], body, c["slug"], faq_ld,
                 f'Calculadora web de {c["nombre"].lower()}. {c["desc"]} Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.')
 
-HOTMART = "https://go.hotmart.com/J108931428R"
+HOTMART = "https://pay.hotmart.com/J108931428R"
 
 PROD = f"""<section class="band prod" id="bitacora"><div class="wrap">
 <img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
@@ -340,7 +340,7 @@ def sobre():
 <p>Creamos calculadoras simples y explicadas para que cualquier persona pueda tomar decisiones con números claros: cuánto arriesgar en una operación, cuánto crece un ahorro o cuánto cuesta de verdad un crédito.</p>
 <h2 id="academia">RACHS Trading Academy</h2>
 <p>Enseñamos trading de oro y futuros con un método basado en niveles de precio, gestión del riesgo en R y disciplina. El trading tiene riesgo: nunca garantizamos ganancias.</p>
-<p>Para registrar y medir tus operaciones creamos la <a href="https://go.hotmart.com/J108931428R" target="_blank" rel="noopener"><b>Bitácora de Trading RACHS</b></a> (plantilla Excel + guía PDF).</p>
+<p>Para registrar y medir tus operaciones creamos la <a href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener"><b>Bitácora de Trading RACHS</b></a> (plantilla Excel + guía PDF).</p>
 <p>Mira nuestras clases gratis en el canal de YouTube <a href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener"><b>RACHS Trading Academy</b></a>.</p>
 <h2>Contacto</h2>
 <p>Correo de contacto: <a href="mailto:ronychourio719@gmail.com"><b>ronychourio719@gmail.com</b></a></p>
