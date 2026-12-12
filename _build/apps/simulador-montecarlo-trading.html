@@ -1,0 +1,16 @@
+<form id="mc" autocomplete="off">
+<div class="f"><label for="wr">Porcentaje de acierto</label><div class="in"><input id="wr" name="wr" type="number" inputmode="decimal" step="any" value="45"><span>%</span></div></div>
+<div class="f"><label for="rw">Ganancia promedio cuando ganas</label><div class="in"><input id="rw" name="rw" type="number" inputmode="decimal" step="any" value="2"><span>R</span></div></div>
+<div class="f"><label for="rp">Riesgo por operación</label><div class="in"><input id="rp" name="rp" type="number" inputmode="decimal" step="any" value="1"><span>%</span></div></div>
+<div class="f"><label for="ops">Número de operaciones</label><div class="in"><input id="ops" name="ops" type="number" inputmode="numeric" step="1" value="200"></div></div>
+<div class="f"><label for="cap">Capital inicial</label><div class="in"><input id="cap" name="cap" type="number" inputmode="decimal" step="any" value="10000"><span>USD</span></div></div>
+<div class="f"><label for="dd">Caída que no quieres superar</label><div class="in"><input id="dd" name="dd" type="number" inputmode="decimal" step="any" value="20"><span>%</span></div></div>
+</form>
+<div class="tools"><button type="button" id="mcgo">🎲 Simular de nuevo</button></div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="mcbig">—</strong><span id="mcsub"></span></div>
+<canvas id="mccv" class="appcv" aria-label="Gráfico de 60 caminos simulados de la cuenta"></canvas>
+<p class="appleg"><i class="lg1"></i>caminos simulados <i class="lg2"></i>caso mediano <i class="lg3"></i>capital inicial</p>
+<div class="rows" id="mcrows"></div>
+<p class="msg" id="mcmsg"></p>
+</div>

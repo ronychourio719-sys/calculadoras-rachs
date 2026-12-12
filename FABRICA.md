@@ -63,3 +63,66 @@ Se hacen en orden, 2 por vez.
 - [ ] Días entre fechas
 - [ ] Edad exacta
 - [ ] Propina y dividir la cuenta
+
+---
+
+# Fábrica de apps RACHS
+
+Apps web interactivas (juegos, simuladores, herramientas) que se publican como páginas del sitio, en la sección **Apps**.
+
+## Receta (5 pasos)
+
+1. **Contenido:** crea `_build/apps/<slug>.html` con el HTML de la app (formulario, botones, resultado). Puedes reutilizar las clases del sitio: `.f`, `.in`, `.res`, `.big`, `.rows`, `.msg`, `.tools`. Estilos nuevos van al final de `css/estilo.css`, con prefijo propio de la app.
+2. **Código:** crea `js/apps/<slug>.js`, envuelto en `(() => { ... })();`.
+   - Busca su caja con `document.querySelector('[data-app="<slug>"]')`.
+   - Al terminar de dibujar debe poner `box.dataset.ok = '1'`.
+   - Nunca debe mostrar `NaN`, `undefined` ni `Infinity`. Con datos vacíos o malos, muestra un mensaje claro.
+   - Sin librerías externas y sin pedir datos a internet. Lo que guarde va en `localStorage` con clave `rachs-...`.
+3. **Página:** en `_build/gen.py`, agrega un `dict(...)` al final de la lista `APPS` con `slug`, `grupo` (`Trading`, `Finanzas`, `Matemáticas` o `Niños`), `nombre`, `h1`, `corto`, `desc` (150 a 160 caracteres), `intro`, `como`, `ejemplo` y `faq` (2 a 4).
+4. **Generar y probar:**
+   ```bash
+   python3 _build/gen.py
+   ```
+   ```bash
+   node _build/probar.js
+   ```
+   ```bash
+   node _build/probar_apps.js
+   ```
+   La segunda prueba abre cada app en un navegador real, en celular (400 px) y en computador (1280 px). Todo debe decir **OK**. Además, juega la app tú mismo con Playwright (haz clic en botones, revisa que los resultados sean correctos) y mira una captura.
+5. **Marcar en la cola** (abajo) la app como hecha `[x]`, commit y push a `main`.
+
+## Reglas de las apps
+
+- Mismas reglas que las calculadoras (español de Chile, nada de promesas de ganancias, no tocar contacto, Bitácora, Google, `app/`).
+- Calidad antes que cantidad: si una app no queda bien probada, no se publica; se deja para la próxima vez.
+- Ideas originales: se pueden usar funciones comunes de las buenas apps, pero nunca copiar el nombre, diseño, textos o personajes de una app o juego existente.
+- **Apps para niños (`grupo="Niños"`):** sin anuncios (nunca poner AdSense en esas páginas), sin registro, sin pedir ni enviar datos personales, sin la sección de la Bitácora ni nada de trading real. Lenguaje alegre y simple, botones grandes, colores vivos. Deben servir en la sala de clases: modo para imprimir o para proyector cuando se pueda.
+- Nada médico ni de salud.
+
+## Cola de apps
+
+Se hace 1 app por vez, alternando temas.
+
+- [x] Simulador Montecarlo de trading
+- [x] Matemáticas y dinero para niños (sumar, restar, multiplicar, dividir, monedas)
+- [ ] Calculadora de notas Chile (promedio de notas 1 a 7 y nota necesaria para aprobar)
+- [ ] Mi primer negocio: juego de la limonada para niños (precio, costos, clima, ganancia)
+- [ ] Pivotes y retrocesos de Fibonacci (niveles para el gráfico)
+- [ ] Presupuesto mensual 50/30/20 con gráfico
+- [ ] Entrenador de tablas de multiplicar con cronómetro y récord
+- [ ] Estadística fácil: promedio, mediana, moda y desviación de una lista de números
+- [ ] ¿Vale la pena esta operación? Juego para entrenar el riesgo-beneficio
+- [ ] Aprender a leer la hora (reloj para niños)
+- [ ] Plan para salir de deudas: bola de nieve vs. avalancha
+- [ ] Probabilidades: lanzar dados y monedas miles de veces (ley de los grandes números)
+- [ ] Fracciones con pizzas (niños)
+- [ ] Planificador de cuenta de fondeo día a día
+- [ ] Fondo de emergencia: cuántos meses tengo cubiertos
+- [ ] La tienda: comprar con monedas y calcular el vuelto (niños)
+- [ ] Riesgo fijo vs. martingala: por qué doblar después de perder quiebra cuentas
+- [ ] Regla de tres y porcentajes para el colegio
+- [ ] Mayor, menor e igual / pares e impares (preescolar)
+- [ ] Generador de plan de trading para imprimir
+- [ ] Graficador de funciones (recta y parábola) para el colegio
+- [ ] Mi alcancía: meta de ahorro con dibujos (niños)

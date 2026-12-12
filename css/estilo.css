@@ -92,3 +92,40 @@ footer p{margin:.3em 0}
 .prod .kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
 .prod .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:#e3b24f;color:#111214;font-weight:600;text-decoration:none}
 .prod .cta:hover,.prod .cta:focus-visible{background:#f0c56a}
+/* Apps */
+.app .res canvas.appcv{display:block;width:100%;margin:6px 0 4px;border-radius:8px;background:#17181b}
+.appleg{font-size:13px;color:#a3a7ad;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;max-width:none}
+.appleg i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.appleg .lg1{background:rgba(79,208,140,.7)}.appleg .lg2{background:#e3b24f}.appleg .lg3{background:#a3a7ad}
+/* App para niños */
+.kids{--k1:#ffb703;--k2:#3a86ff;--k3:#06d6a0;--k4:#ef476f;background:linear-gradient(160deg,#fff8e6,#e8f4ff);color:#1d2a3a;padding:18px;font-size:18px}
+.kids button{font:inherit;cursor:pointer;border-radius:14px;border:0}
+.k-top{display:grid;gap:10px}
+.k-modos,.k-niveles{display:flex;flex-wrap:wrap;gap:8px}
+.k-modos button,.k-niveles button{background:#fff;color:#1d2a3a;padding:10px 14px;font-weight:600;box-shadow:0 2px 0 #c9d3e0}
+.k-modos button.on{background:var(--k2);color:#fff;box-shadow:0 3px 0 #2560c4}
+.k-niveles button.on{background:var(--k1);color:#1d2a3a;box-shadow:0 3px 0 #c98f00}
+#ksnd{margin-left:auto}
+.k-juego{margin-top:16px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 0 #d7e2ef}
+.k-barra{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;font-weight:600;color:#4a5a6e}
+.k-meter{height:12px;border-radius:99px;background:#e6edf5;margin:8px 0 14px;overflow:hidden}.k-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--k3),var(--k2));transition:width .4s}
+.k-preg{font-size:clamp(30px,8vw,52px);font-weight:700;text-align:center;line-height:1.25;min-height:2.2em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere}
+.k-preg small{font-size:18px;font-weight:600;color:#4a5a6e;line-height:1.35}
+.k-emo{font-size:.62em;letter-spacing:2px;overflow-wrap:anywhere}
+.k-monedas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mon{display:inline-grid;place-items:center;border-radius:50%;font-style:normal;font-size:15px;font-weight:700;color:#5a4300;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a520);box-shadow:inset 0 0 0 3px #b8860b;width:52px;height:52px}
+.mon.m10,.mon.m50{width:46px;height:46px;background:radial-gradient(circle at 35% 30%,#f4f4f4,#a9adb3);box-shadow:inset 0 0 0 3px #8b9096;color:#333}
+.mon.m500{width:58px;height:58px}
+.k-opc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.k-opc button{background:#eef4ff;color:#1d2a3a;font-size:clamp(22px,6vw,32px);font-weight:700;padding:16px 8px;box-shadow:0 4px 0 #bfd0ea;transition:transform .1s}
+.k-opc button:active{transform:translateY(3px)}
+.k-opc button.bien{background:var(--k3);color:#fff;box-shadow:0 4px 0 #04a07a}.k-opc button.mal{background:var(--k4);color:#fff;box-shadow:0 4px 0 #c22f52}
+.k-fb{min-height:1.6em;text-align:center;font-weight:700;margin-top:12px;font-size:20px}.k-fb.bien{color:#04875f}.k-fb.mal{color:#c22f52}
+.k-fin{margin-top:16px;background:#fff;border-radius:20px;padding:22px;text-align:center;box-shadow:0 6px 0 #d7e2ef}
+.k-fin h3{font-size:30px;margin:4px 0;color:#1d2a3a}.k-trofeo{font-size:72px;line-height:1}
+.k-diploma{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+.k-diploma label{width:100%;font-size:15px;color:#4a5a6e}
+.k-diploma input{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid #c9d3e0;min-width:0;flex:1 1 180px;max-width:280px;background:#fff;color:#1d2a3a}
+.k-diploma button,.k-profe button{background:var(--k1);color:#1d2a3a;padding:11px 16px;font-weight:700;box-shadow:0 3px 0 #c98f00}
+.k-gran{background:var(--k2)!important;color:#fff!important;padding:14px 24px!important;font-size:20px;font-weight:700;box-shadow:0 4px 0 #2560c4!important}
+.k-profe{margin-top:16px;background:#ffffffaa;border-radius:14px;padding:10px 14px;font-size:16px}.k-profe summary{cursor:pointer;font-weight:700}.k-profe p{color:#4a5a6e;max-width:none}

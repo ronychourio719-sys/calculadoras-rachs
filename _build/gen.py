@@ -223,7 +223,7 @@ def widget(c):
             '<div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div>'
             '<div class="res" id="out" aria-live="polite"></div></div>')
 
-def page(title, desc, body, slug="", jsonld=None, search=None):
+def page(title, desc, body, slug="", jsonld=None, search=None, js="", ninos=False):
     canon = f'<link rel="canonical" href="{DOMINIO}/{slug + ".html" if slug else ""}">' if DOMINIO else ""
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
@@ -247,13 +247,13 @@ def page(title, desc, body, slug="", jsonld=None, search=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
-<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+{"<!-- Página para niños: NUNCA poner anuncios aquí -->" if ninos else "<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->"}
 {ld}
 </head>
 <body>
 <header class="top band" style="padding-block:14px"><div class="wrap">
 <a class="logo" href="index.html">{LOGO}<span>Calculadoras <b>RACHS</b></span></a>
-<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="sobre.html">Sobre nosotros</a></nav>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
 </div></header>
 <main>
 {body}
@@ -264,6 +264,7 @@ def page(title, desc, body, slug="", jsonld=None, search=None):
 <div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
 </div></footer>
 <script src="js/calc.js"></script>
+{f'<script src="{js}"></script>' if js else ""}
 </body>
 </html>
 """
@@ -311,6 +312,63 @@ ACAD = """<section class="band acad"><div class="wrap">
 <div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
 </div></section>"""
 
+# ---------- Fábrica de apps ----------
+# Cada app: el contenido va en _build/apps/<slug>.html y su código en js/apps/<slug>.js (ver FABRICA.md).
+APPS = [
+ dict(slug="simulador-montecarlo-trading", grupo="Trading", nombre="Simulador Montecarlo de trading",
+  h1="Simulador Montecarlo: 500 futuros posibles de tu cuenta",
+  corto="Simula 500 caminos de tu cuenta con tu % de acierto y tu R: drawdown, rachas y riesgo de ruina.",
+  desc="Simulador Montecarlo gratis para traders: con tu % de acierto, tu ganancia en R y tu riesgo por operación ve 500 caminos posibles de tu cuenta y su drawdown.",
+  intro="Tu historial es solo uno de los caminos que pudo tomar tu cuenta. Este simulador juega tu mismo sistema 500 veces, con las operaciones en un orden al azar, y te muestra lo bueno, lo normal y lo malo que puede pasar.",
+  como=["Cada operación se gana con probabilidad igual a tu % de acierto.", "Si se gana, la cuenta sube el riesgo × tu ganancia promedio en R; si se pierde, baja el riesgo (1R).", "El riesgo es un % del capital del momento, así que crece y se achica con la cuenta.", "Se repite 500 veces y se ordenan los resultados: el caso mediano, el 5 % peor y el 5 % mejor."],
+  ejemplo="Con 45 % de acierto, ganancias de 2R y 1 % de riesgo, la expectativa es 0,45 × 2 − 0,55 = +0,35R por operación. En 200 operaciones la mayoría de los caminos termina en ganancia, pero muchos pasan por caídas de 10 % o más y por rachas de 8 o más pérdidas seguidas.",
+  faq=[("¿Qué es una simulación Montecarlo?", "Es repetir muchas veces un experimento al azar para ver todos los resultados posibles y qué tan probable es cada uno."),
+       ("¿Por qué cada vez que simulo cambia un poco?", "Porque cada simulación usa operaciones al azar. Los porcentajes cambian poco; si cambian mucho, sube el número de operaciones."),
+       ("¿Esto predice mi resultado?", "No. Muestra lo que podría pasar si tu % de acierto y tu R se mantienen. Si tu sistema cambia, los resultados también.")]),
+ dict(slug="matematicas-para-ninos", grupo="Niños", nombre="Matemáticas y dinero para niños",
+  h1="Juego de matemáticas para niños: sumar, restar, multiplicar, dividir y dinero",
+  corto="Juego gratis para niños: sumas, restas, tablas, divisiones y monedas, con estrellas, diploma y hojas para imprimir.",
+  desc="Juego de matemáticas gratis para niños: sumar, restar, tablas de multiplicar, dividir y aprender a usar el dinero. Con estrellas, diploma y hojas para imprimir.",
+  intro="Elige qué practicar y el nivel. Son 10 preguntas con 4 respuestas grandes: cada acierto es una estrella. En el modo Dinero los niños cuentan monedas, calculan el vuelto, ahorran en su alcancía y venden limonada. Sin anuncios, sin registro y sin datos personales.",
+  como=["Fácil: números hasta 10 (con dibujos), tablas del 2 al 5.", "Medio: números hasta 20, tablas del 2 al 7.", "Difícil: números hasta 100, tablas del 2 al 10.", "Dinero: contar monedas de $10, $50, $100 y $500, vuelto, ahorro semanal, ganancia de un negocio y cuántas semanas ahorrar para una meta.", "Al terminar: trofeo según las estrellas y un diploma con el nombre del niño para imprimir."],
+  ejemplo="En el modo Dinero, nivel medio: «Haces limonada: cada vaso te cuesta $300 y lo vendes a $450. ¿Cuánto ganas por vaso?». Respuesta: $150. Así aprenden que ganar es vender a un precio mayor que lo que cuesta, la misma idea que usan los negocios.",
+  faq=[("¿Para qué edad es?", "Fácil es para niños de 5 a 7 años, Medio de 7 a 9 y Difícil de 9 a 12. Cada niño puede subir de nivel cuando gane 9 o 10 estrellas."),
+       ("¿Lo pueden usar los colegios?", "Sí, es gratis. Funciona en el computador, la tablet o el proyector de la sala, y la hoja de ejercicios trae las respuestas para el profesor."),
+       ("¿Pide datos o tiene anuncios?", "No. No hay registro ni anuncios, y el nombre del diploma no se guarda ni se envía a ninguna parte."),
+       ("¿Por qué enseñar dinero a los niños?", "Porque ahorrar, comparar precios y entender una ganancia son hábitos que se aprenden de pequeño y sirven toda la vida.")]),
+]
+
+def app_page(a):
+    frag = open(os.path.join(ROOT, "_build", "apps", a["slug"] + ".html"), encoding="utf-8").read()
+    otras = [x for x in APPS if x["slug"] != a["slug"]][:5]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in a["faq"]]}
+    body = f"""<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>{E(a["h1"])}</h1>
+<p class="lead">{E(a["intro"])}</p>
+<div class="calc app" data-app="{a["slug"]}">{frag}</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">{"<br>".join(E(x) for x in a["como"])}</div>
+<h2>Ejemplo</h2>
+<p>{E(a["ejemplo"])}</p>
+<h2>Preguntas frecuentes</h2>
+{"".join(f"<details><summary>{E(q)}</summary><p>{E(r)}</p></details>" for q, r in a["faq"])}
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a>{"".join(f'<a href="{x["slug"]}.html">{E(x["nombre"])}</a>' for x in otras)}</div>
+</div></section>
+{ESCUELAS if a["grupo"] == "Niños" else (PROD if a["grupo"] == "Trading" else "") + ACAD}"""
+    return page(f'{a["nombre"]} | App gratis', a["desc"], body, a["slug"], faq_ld,
+                f'App web gratis: {a["nombre"].lower()}. {a["desc"]}', js=f'js/apps/{a["slug"]}.js', ninos=a["grupo"] == "Niños")
+
+ESCUELAS = """<section class="band acad"><div class="wrap">
+<div><h2>Gratis para colegios, escuelas y familias</h2>
+<p>Úsalo en la sala con el proyector o en las tablets, e imprime hojas de ejercicios con respuestas. Sin anuncios ni registro. ¿Eres profesor y quieres un tema nuevo? Escríbenos.</p></div>
+<div><a class="cta" href="sobre.html#contacto">Contactar</a></div>
+</div></section>"""
+
 def card(c):
     return f'<a class="card" href="{c["slug"]}.html"><b>{E(c["nombre"])}</b><span>{E(c["corto"])}</span></a>'
 
@@ -327,6 +385,7 @@ def index():
 <section class="band alt" id="trading"><div class="wrap"><h2>Trading</h2><div class="grid">{"".join(card(c) for c in tr)}</div></div></section>
 {PROD}
 <section class="band" id="finanzas"><div class="wrap"><h2>Finanzas y Chile</h2><div class="grid">{"".join(card(c) for c in fi)}</div></div></section>
+<section class="band alt" id="apps"><div class="wrap"><h2>Apps</h2><div class="grid"><a class="card" href="app/"><b>RACHS Trader</b><span>Bitácora de trading, calculadoras, noticias y sesiones del mercado. Se instala en tu celular.</span></a>{"".join(card(a) for a in APPS)}</div></div></section>
 {ACAD}"""
     return page(f"{SITE}: calculadoras de trading y finanzas en Chile",
                 "Calculadoras gratis de trading (tamaño de posición, lotaje, riesgo-beneficio, drawdown) y de finanzas en Chile (IVA, UF, crédito, sueldo líquido, finiquito, vacaciones).",
@@ -342,7 +401,7 @@ def sobre():
 <p>Enseñamos trading de oro y futuros con un método basado en niveles de precio, gestión del riesgo en R y disciplina. El trading tiene riesgo: nunca garantizamos ganancias.</p>
 <p>Para registrar y medir tus operaciones creamos la <a href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener"><b>Bitácora de Trading RACHS</b></a> (plantilla Excel + guía PDF).</p>
 <p>Mira nuestras clases gratis en el canal de YouTube <a href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener"><b>RACHS Trading Academy</b></a>.</p>
-<h2>Contacto</h2>
+<h2 id="contacto">Contacto</h2>
 <p>Correo de contacto: <a href="mailto:ronychourio719@gmail.com"><b>ronychourio719@gmail.com</b></a></p>
 <p>WhatsApp: <a href="https://wa.me/56958686119" target="_blank" rel="noopener"><b>+56 9 5868 6119</b></a></p>
 <p>Instagram: <a href="https://www.instagram.com/ronychourioserrano/" target="_blank" rel="noopener"><b>@ronychourioserrano</b></a></p>
@@ -372,11 +431,13 @@ def privacidad():
 files = {"index.html": index(), "sobre.html": sobre(), "privacidad.html": privacidad()}
 for c in CALCS:
     files[c["slug"] + ".html"] = calc_page(c)
+for a in APPS:
+    files[a["slug"] + ".html"] = app_page(a)
 for name, content in files.items():
     with open(os.path.join(ROOT, name), "w", encoding="utf-8") as fh:
         fh.write(content)
 if DOMINIO:
-    urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index.html' else n}</loc></url>" for n in files)
+    urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index.html' else n}</loc></url>" for n in files) + f"<url><loc>{DOMINIO}/app/</loc></url>"
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + '</urlset>')
 print("Páginas generadas:", len(files))

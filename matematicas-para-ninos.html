@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemáticas y dinero para niños | App gratis</title>
+<meta name="claude:search" content="App web gratis: matemáticas y dinero para niños. Juego de matemáticas gratis para niños: sumar, restar, tablas de multiplicar, dividir y aprender a usar el dinero. Con estrellas, diploma y hojas para imprimir.">
+<meta name="description" content="Juego de matemáticas gratis para niños: sumar, restar, tablas de multiplicar, dividir y aprender a usar el dinero. Con estrellas, diploma y hojas para imprimir.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/matematicas-para-ninos.html">
+<meta property="og:title" content="Matemáticas y dinero para niños | App gratis">
+<meta property="og:description" content="Juego de matemáticas gratis para niños: sumar, restar, tablas de multiplicar, dividir y aprender a usar el dinero. Con estrellas, diploma y hojas para imprimir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Página para niños: NUNCA poner anuncios aquí -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Para qué edad es?", "acceptedAnswer": {"@type": "Answer", "text": "Fácil es para niños de 5 a 7 años, Medio de 7 a 9 y Difícil de 9 a 12. Cada niño puede subir de nivel cuando gane 9 o 10 estrellas."}}, {"@type": "Question", "name": "¿Lo pueden usar los colegios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, es gratis. Funciona en el computador, la tablet o el proyector de la sala, y la hoja de ejercicios trae las respuestas para el profesor."}}, {"@type": "Question", "name": "¿Pide datos o tiene anuncios?", "acceptedAnswer": {"@type": "Answer", "text": "No. No hay registro ni anuncios, y el nombre del diploma no se guarda ni se envía a ninguna parte."}}, {"@type": "Question", "name": "¿Por qué enseñar dinero a los niños?", "acceptedAnswer": {"@type": "Answer", "text": "Porque ahorrar, comparar precios y entender una ganancia son hábitos que se aprenden de pequeño y sirven toda la vida."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Juego de matemáticas para niños: sumar, restar, multiplicar, dividir y dinero</h1>
+<p class="lead">Elige qué practicar y el nivel. Son 10 preguntas con 4 respuestas grandes: cada acierto es una estrella. En el modo Dinero los niños cuentan monedas, calculan el vuelto, ahorran en su alcancía y venden limonada. Sin anuncios, sin registro y sin datos personales.</p>
+<div class="calc app" data-app="matematicas-para-ninos"><div class="kids">
+<div class="k-top">
+<div class="k-modos" role="group" aria-label="¿Qué quieres practicar?">
+<button type="button" data-modo="suma" class="on">➕ Sumar</button><button type="button" data-modo="resta">➖ Restar</button>
+<button type="button" data-modo="multi">✖️ Multiplicar</button><button type="button" data-modo="divi">➗ Dividir</button>
+<button type="button" data-modo="dinero">🪙 Dinero</button></div>
+<div class="k-niveles" role="group" aria-label="Nivel"><button type="button" data-nivel="1" class="on">🐣 Fácil</button><button type="button" data-nivel="2">🐥 Medio</button><button type="button" data-nivel="3">🦅 Difícil</button>
+<button type="button" id="ksnd" aria-pressed="true" title="Sonido">🔊</button></div>
+</div>
+<div class="k-juego">
+<div class="k-barra"><span id="kprog">Pregunta 1 de 10</span><span id="kstars">⭐ 0</span><span id="kracha"></span></div>
+<div class="k-meter"><i id="kmeter"></i></div>
+<div class="k-preg" id="kpreg" aria-live="polite">…</div>
+<div class="k-opc" id="kopc"></div>
+<div class="k-fb" id="kfb" aria-live="polite"></div>
+</div>
+<div class="k-fin" id="kfin" hidden>
+<div class="k-trofeo" id="ktrofeo">🏆</div><h3 id="kfintxt">¡Muy bien!</h3><p id="kfinsub"></p>
+<div class="k-diploma"><label for="knom">Escribe tu nombre para tu diploma</label><input id="knom" maxlength="40" placeholder="Tu nombre" autocomplete="off">
+<button type="button" id="kdip">🎓 Imprimir diploma</button></div>
+<button type="button" id="kotra" class="k-gran">▶️ Jugar otra vez</button>
+</div>
+<details class="k-profe"><summary>👩‍🏫 Para profesores y papás: hoja de ejercicios para imprimir</summary>
+<p>Crea una hoja con 20 ejercicios del modo y nivel elegidos, con la hoja de respuestas al final. Cada vez sale distinta.</p>
+<button type="button" id="khoja">🖨️ Imprimir hoja de ejercicios</button></details>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Fácil: números hasta 10 (con dibujos), tablas del 2 al 5.<br>Medio: números hasta 20, tablas del 2 al 7.<br>Difícil: números hasta 100, tablas del 2 al 10.<br>Dinero: contar monedas de $10, $50, $100 y $500, vuelto, ahorro semanal, ganancia de un negocio y cuántas semanas ahorrar para una meta.<br>Al terminar: trofeo según las estrellas y un diploma con el nombre del niño para imprimir.</div>
+<h2>Ejemplo</h2>
+<p>En el modo Dinero, nivel medio: «Haces limonada: cada vaso te cuesta $300 y lo vendes a $450. ¿Cuánto ganas por vaso?». Respuesta: $150. Así aprenden que ganar es vender a un precio mayor que lo que cuesta, la misma idea que usan los negocios.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Para qué edad es?</summary><p>Fácil es para niños de 5 a 7 años, Medio de 7 a 9 y Difícil de 9 a 12. Cada niño puede subir de nivel cuando gane 9 o 10 estrellas.</p></details><details><summary>¿Lo pueden usar los colegios?</summary><p>Sí, es gratis. Funciona en el computador, la tablet o el proyector de la sala, y la hoja de ejercicios trae las respuestas para el profesor.</p></details><details><summary>¿Pide datos o tiene anuncios?</summary><p>No. No hay registro ni anuncios, y el nombre del diploma no se guarda ni se envía a ninguna parte.</p></details><details><summary>¿Por qué enseñar dinero a los niños?</summary><p>Porque ahorrar, comparar precios y entender una ganancia son hábitos que se aprenden de pequeño y sirven toda la vida.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Gratis para colegios, escuelas y familias</h2>
+<p>Úsalo en la sala con el proyector o en las tablets, e imprime hojas de ejercicios con respuestas. Sin anuncios ni registro. ¿Eres profesor y quieres un tema nuevo? Escríbenos.</p></div>
+<div><a class="cta" href="sobre.html#contacto">Contactar</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/matematicas-para-ninos.js"></script>
+</body>
+</html>

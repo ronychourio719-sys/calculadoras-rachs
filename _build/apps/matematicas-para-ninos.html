@@ -1,0 +1,26 @@
+<div class="kids">
+<div class="k-top">
+<div class="k-modos" role="group" aria-label="¿Qué quieres practicar?">
+<button type="button" data-modo="suma" class="on">➕ Sumar</button><button type="button" data-modo="resta">➖ Restar</button>
+<button type="button" data-modo="multi">✖️ Multiplicar</button><button type="button" data-modo="divi">➗ Dividir</button>
+<button type="button" data-modo="dinero">🪙 Dinero</button></div>
+<div class="k-niveles" role="group" aria-label="Nivel"><button type="button" data-nivel="1" class="on">🐣 Fácil</button><button type="button" data-nivel="2">🐥 Medio</button><button type="button" data-nivel="3">🦅 Difícil</button>
+<button type="button" id="ksnd" aria-pressed="true" title="Sonido">🔊</button></div>
+</div>
+<div class="k-juego">
+<div class="k-barra"><span id="kprog">Pregunta 1 de 10</span><span id="kstars">⭐ 0</span><span id="kracha"></span></div>
+<div class="k-meter"><i id="kmeter"></i></div>
+<div class="k-preg" id="kpreg" aria-live="polite">…</div>
+<div class="k-opc" id="kopc"></div>
+<div class="k-fb" id="kfb" aria-live="polite"></div>
+</div>
+<div class="k-fin" id="kfin" hidden>
+<div class="k-trofeo" id="ktrofeo">🏆</div><h3 id="kfintxt">¡Muy bien!</h3><p id="kfinsub"></p>
+<div class="k-diploma"><label for="knom">Escribe tu nombre para tu diploma</label><input id="knom" maxlength="40" placeholder="Tu nombre" autocomplete="off">
+<button type="button" id="kdip">🎓 Imprimir diploma</button></div>
+<button type="button" id="kotra" class="k-gran">▶️ Jugar otra vez</button>
+</div>
+<details class="k-profe"><summary>👩‍🏫 Para profesores y papás: hoja de ejercicios para imprimir</summary>
+<p>Crea una hoja con 20 ejercicios del modo y nivel elegidos, con la hoja de respuestas al final. Cada vez sale distinta.</p>
+<button type="button" id="khoja">🖨️ Imprimir hoja de ejercicios</button></details>
+</div>
