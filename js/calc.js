@@ -103,8 +103,71 @@ const C = {
       ['AFP (10 % + ' + n(v.afp, 2) + ' %)', '−' + clp(afp)], ['Salud (7 %)', '−' + clp(salud)],
       ['Seguro de cesantía', ces ? '−' + clp(ces) : '$0'], ['Impuesto único', imu ? '−' + clp(imu) : '$0 (exento)']],
       msg: ['Cálculo aproximado para un sueldo imponible. No incluye bonos no imponibles, horas extra, APV ni plan de Isapre sobre el 7 %.', '']};
+  },
+  finiquito(v) {
+    const rem = Math.min(v.sueldo, v.tope * v.uf);
+    const anos = Math.floor(v.anos) + (v.meses >= 6 ? 1 : 0);
+    const nec = v.causal !== 'renuncia';
+    const anosInd = nec && v.anos >= 1 ? Math.min(anos, 11) : 0;
+    const ind = anosInd * rem, aviso = v.causal === 'sin' ? rem : 0, vac = v.sueldo / 30 * v.vac;
+    const total = ind + aviso + vac;
+    return {big: [clp(total), 'finiquito estimado'], rows: [
+      ['Indemnización por años (' + anosInd + (anosInd === 1 ? ' año' : ' años') + ')', clp(ind)],
+      ['Aviso previo (mes de aviso)', clp(aviso)], ['Vacaciones pendientes (' + n(v.vac, 1) + ' días)', clp(vac)],
+      ['Remuneración usada (con tope ' + n(v.tope, 0) + ' UF)', clp(rem)]],
+      msg: [v.causal === 'renuncia' ? 'Si renuncias no hay indemnización por años ni aviso previo: solo se pagan las vacaciones pendientes y lo que se te deba del mes.' : (v.anos < 1 ? 'Con menos de 1 año trabajado no corresponde indemnización por años de servicio.' : 'Estimación según el Código del Trabajo. No incluye sueldo del mes, horas extra ni otros pagos pendientes.'), v.causal === 'renuncia' || v.anos < 1 ? 'bad' : '']};
+  },
+  vacaciones(v) {
+    const acum = v.meses * 1.25, pend = Math.max(0, acum - v.tomados);
+    const corr = pend * 7 / 5, valor = v.sueldo / 30 * corr;
+    return {big: [n(pend, 2), 'días hábiles pendientes'], rows: [
+      ['Días hábiles ganados (1,25 por mes)', n(acum, 2)], ['Días hábiles ya tomados', n(v.tomados, 2)],
+      ['Equivalen aprox. a días corridos', n(corr, 2)], ['Valor aproximado si se pagan', clp(valor)]],
+      msg: ['La ley da 15 días hábiles por año. Al pagarlas en un finiquito se suman sábados, domingos y festivos que caen en el período, por eso se convierten a días corridos.', '']};
+  },
+  gratificacion(v) {
+    const g = v.sueldo * .25, tope = 4.75 * v.imm / 12, men = Math.min(g, tope);
+    return {big: [clp(men), 'gratificación mensual'], rows: [
+      ['25 % de tu sueldo', clp(g)], ['Tope mensual (4,75 ingresos mínimos ÷ 12)', clp(tope)],
+      ['Gratificación en el año', clp(men * 12)], ['Sueldo + gratificación al mes', clp(v.sueldo + men)]],
+      msg: [g > tope ? 'Tu 25 % supera el tope: recibes el tope mensual.' : 'Tu 25 % está bajo el tope: recibes el 25 % completo.', '']};
+  },
+  pyl(v) {
+    const s = v.dir === 'venta' ? -1 : 1, pts = (v.sal - v.ent) * s;
+    const bruto = pts * v.vpt * v.cts, com = v.com * v.cts, neto = bruto - com;
+    return {big: [(neto >= 0 ? '+' : '') + usd(neto), neto >= 0 ? 'ganancia neta' : 'pérdida neta'], rows: [
+      ['Movimiento a tu favor', n(pts) + ' puntos'], ['Resultado bruto', usd(bruto)],
+      ['Comisiones (' + n(v.cts, 0) + ' × ' + usd(v.com) + ')', '−' + usd(com)], ['Valor de 1 punto con ' + n(v.cts, 0) + (v.cts === 1 ? ' contrato' : ' contratos'), usd(v.vpt * v.cts)]],
+      msg: neto >= 0 ? ['Operación ganadora.', 'good'] : ['Operación perdedora.', 'bad']};
+  },
+  racha(v) {
+    const q = 1 - v.wr / 100, N = Math.round(v.ops);
+    if (!(q > 0 && q < 1 && N > 0 && N <= 20000)) return {big: ['—', ''], msg: ['El acierto debe estar entre 1 y 99 % y las operaciones entre 1 y 20.000.', 'bad']};
+    const prob = k => { let st = new Array(k).fill(0); st[0] = 1;
+      for (let i = 0; i < N; i++) { const nx = new Array(k).fill(0); let w = 0;
+        for (let j = 0; j < k; j++) { w += st[j] * (1 - q); if (j + 1 < k) nx[j + 1] += st[j] * q; }
+        nx[0] = w; st = nx; }
+      return 1 - st.reduce((a, b) => a + b, 0); };
+    let esp = 0; for (let k = 1; k <= 60; k++) esp += prob(k);
+    const r = Math.round(esp), dd = 1 - (1 - v.rp / 100) ** r;
+    const ks = []; for (let k = Math.max(2, r - 3); k <= r + 4; k++) ks.push(k);
+    return {big: [n(esp, 1), 'pérdidas seguidas (racha esperada)'], rows: [
+      ['Probabilidad de perder en cada operación', pct(q)], ['Si arriesgas ' + n(v.rp, 2) + ' % por operación, esa racha te quita', pct(dd)],
+      ['Probabilidad de una racha de ' + (r + 3) + ' o más', pct(prob(r + 3))]],
+      bars: ks.map(k => [k + ' o más seguidas', prob(k), pct(prob(k), 0)]),
+      msg: ['Las rachas de pérdidas son normales incluso en sistemas ganadores. Prepárate para la racha esperada sin cambiar de sistema ni subir el riesgo.', '']};
+  },
+  porcentaje(v) {
+    if (v.modo === 'que') { if (!v.b) return {big: ['—', ''], msg: ['El valor Y no puede ser 0.', 'bad']};
+      return {big: [pct(v.a / v.b, 2), n(v.a) + ' es ese % de ' + n(v.b)], rows: [['X', n(v.a)], ['Y', n(v.b)]]}; }
+    if (v.modo === 'var') { if (!v.a) return {big: ['—', ''], msg: ['El valor inicial (X) no puede ser 0.', 'bad']};
+      const d = (v.b - v.a) / Math.abs(v.a);
+      return {big: [(d >= 0 ? '+' : '') + pct(d, 2), d >= 0 ? 'de aumento' : 'de disminución'], rows: [['Valor inicial (X)', n(v.a)], ['Valor final (Y)', n(v.b)], ['Diferencia', n(v.b - v.a)]]}; }
+    const r = v.a / 100 * v.b;
+    return {big: [n(r), n(v.a) + ' % de ' + n(v.b)], rows: [['Y + ese %', n(v.b + r)], ['Y − ese % (descuento)', n(v.b - r)]]};
   }
 };
+globalThis.RACHS_C = C;
 
 const form = document.querySelector('form[data-calc]');
 if (form) {
