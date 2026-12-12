@@ -290,9 +290,20 @@ def calc_page(c):
 <h2>Otras calculadoras</h2>
 <div class="related">{"".join(f'<a href="{x["slug"]}.html">{E(x["nombre"])}</a>' for x in related)}</div>
 </div></section>
-{ACAD}"""
+{PROD if c["grupo"] == "Trading" else ""}{ACAD}"""
     return page(f'{c["nombre"]} | Calculadora gratis', c["desc"], body, c["slug"], faq_ld,
                 f'Calculadora web de {c["nombre"].lower()}. {c["desc"]} Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.')
+
+HOTMART = "https://go.hotmart.com/J108931428R"
+
+PROD = f"""<section class="band prod" id="bitacora"><div class="wrap">
+<img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
+<div><p class="kick">Producto RACHS</p>
+<h2>Bitácora de Trading: mide tu trading como un profesional</h2>
+<p>Plantilla de Excel y Google Sheets con más de 2.000 fórmulas: anota cada operación y obtén al instante tu R, % de acierto, expectativa, profit factor, drawdown, racha de pérdidas y curva de capital. Incluye una guía PDF paso a paso.</p>
+<p><a class="cta" href="{HOTMART}" target="_blank" rel="noopener">Obtener la bitácora por $7.990</a></p>
+<p class="note">Pago seguro con Hotmart. Garantía de 7 días. Herramienta educativa: el trading tiene riesgo.</p></div>
+</div></section>"""
 
 ACAD = """<section class="band acad"><div class="wrap">
 <div><h2>Aprende a usar estos números en el mercado real</h2>
@@ -314,6 +325,7 @@ def index():
 <p><a href="{feat["slug"]}.html">Ver la explicación completa →</a></p></div>
 {widget(feat)}</div></section>
 <section class="band alt" id="trading"><div class="wrap"><h2>Trading</h2><div class="grid">{"".join(card(c) for c in tr)}</div></div></section>
+{PROD}
 <section class="band" id="finanzas"><div class="wrap"><h2>Finanzas y Chile</h2><div class="grid">{"".join(card(c) for c in fi)}</div></div></section>
 {ACAD}"""
     return page(f"{SITE}: calculadoras de trading y finanzas en Chile",
@@ -328,6 +340,7 @@ def sobre():
 <p>Creamos calculadoras simples y explicadas para que cualquier persona pueda tomar decisiones con números claros: cuánto arriesgar en una operación, cuánto crece un ahorro o cuánto cuesta de verdad un crédito.</p>
 <h2 id="academia">RACHS Trading Academy</h2>
 <p>Enseñamos trading de oro y futuros con un método basado en niveles de precio, gestión del riesgo en R y disciplina. El trading tiene riesgo: nunca garantizamos ganancias.</p>
+<p>Para registrar y medir tus operaciones creamos la <a href="https://go.hotmart.com/J108931428R" target="_blank" rel="noopener"><b>Bitácora de Trading RACHS</b></a> (plantilla Excel + guía PDF).</p>
 <p>Mira nuestras clases gratis en el canal de YouTube <a href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener"><b>RACHS Trading Academy</b></a>.</p>
 <h2>Contacto</h2>
 <p>Correo de contacto: <a href="mailto:ronychourio719@gmail.com"><b>ronychourio719@gmail.com</b></a></p>
