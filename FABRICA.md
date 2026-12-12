@@ -31,6 +31,7 @@ Cómo se agrega una calculadora nueva al sitio. La sigue Claude cada vez que la 
 - Nada de promesas de ganancias. El trading siempre se presenta con su riesgo.
 - Los valores que cambian (UF, UTM, ingreso mínimo, tasas) van como campo editable, con una nota que diga dónde revisarlos.
 - No tocar los datos de contacto, la sección de la Bitácora (PROD, enlace de Hotmart), la etiqueta de Google, `sitemap.xml` a mano ni el archivo `google8951fd7ede5c2797.html` (**nunca borrarlo**).
+- No tocar la carpeta `app/` (la app RACHS Trader): no es generada por `gen.py`.
 - No mencionar a terceras personas ni a otras academias.
 - No copiar textos de otros sitios: cada página lleva texto propio y útil.
 
