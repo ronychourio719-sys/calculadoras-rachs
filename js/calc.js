@@ -165,6 +165,27 @@ const C = {
       return {big: [(d >= 0 ? '+' : '') + pct(d, 2), d >= 0 ? 'de aumento' : 'de disminución'], rows: [['Valor inicial (X)', n(v.a)], ['Valor final (Y)', n(v.b)], ['Diferencia', n(v.b - v.a)]]}; }
     const r = v.a / 100 * v.b;
     return {big: [n(r), n(v.a) + ' % de ' + n(v.b)], rows: [['Y + ese %', n(v.b + r)], ['Y − ese % (descuento)', n(v.b - r)]]};
+  },
+  apv(v) {
+    if (!(v.bruto > 0 && v.utm > 0 && v.uf > 0)) return {big: ['—', ''], msg: ['Completa el sueldo bruto, la UTM y la UF.', 'bad']};
+    if (!(v.aporte > 0)) return {big: ['—', ''], msg: ['Escribe cuánto quieres ahorrar en APV cada mes.', 'bad']};
+    const imp = Math.min(v.bruto, v.tope * v.uf);
+    const base = v.bruto - imp * (10 + v.afp) / 100 - imp * .07 - imp * .006;
+    const impuesto = b => { const bu = Math.max(0, b) / v.utm, t = TRAMOS.find(x => bu <= x[0]); return Math.max(0, (bu * t[1] - t[2]) * v.utm); };
+    const t0 = impuesto(base), tasa = TRAMOS.find(x => base / v.utm <= x[0])[1];
+    const rebaja = Math.min(v.aporte, 50 * v.uf), ahorroB = (t0 - impuesto(base - rebaja)) * 12;
+    const anual = v.aporte * 12, topeA = 6 * v.utm, bonoA = Math.min(anual * .15, topeA);
+    const gana = bonoA >= ahorroB ? 'A' : 'B', mejor = Math.max(bonoA, ahorroB);
+    return {big: ['Régimen ' + gana, 'te conviene más: ' + clp(mejor) + ' al año'], rows: [
+      ['Tu aporte en el año', clp(anual)],
+      ['Régimen A: bonificación del Estado (15 %, tope 6 UTM)', clp(bonoA)],
+      ['Régimen B: menos impuesto en el año', clp(ahorroB)],
+      ['Tu tramo de impuesto único hoy', tasa ? pct(tasa, 1) : 'Exento (0 %)'],
+      ['Impuesto único mensual sin APV', clp(t0)]],
+      bars: [['Régimen A', bonoA / (mejor || 1), clp(bonoA)], ['Régimen B', ahorroB / (mejor || 1), clp(ahorroB)]],
+      msg: [!tasa ? 'Estás exento del impuesto único: el régimen B no te rebaja nada y el A te da el 15 % igual.'
+        : anual * .15 > topeA ? 'Tu aporte supera el tope de bonificación del régimen A (6 UTM al año): sobre ese monto el 15 % ya no crece.'
+        : 'Estimación con los valores de este mes. Revisa la UTM y el tope en el SII y la Superintendencia de Pensiones.', !tasa ? 'good' : '']};
   }
 };
 globalThis.RACHS_C = C;

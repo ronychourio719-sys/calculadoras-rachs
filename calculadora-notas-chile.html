@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de notas Chile | App gratis</title>
+<meta name="claude:search" content="App web gratis: calculadora de notas chile. Calculadora de notas Chile: saca tu promedio de 1,0 a 7,0, con o sin porcentajes, y qué nota necesitas para aprobar. Incluye escala de notas para profesores.">
+<meta name="description" content="Calculadora de notas Chile: saca tu promedio de 1,0 a 7,0, con o sin porcentajes, y qué nota necesitas para aprobar. Incluye escala de notas para profesores.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/calculadora-notas-chile.html">
+<meta property="og:title" content="Calculadora de notas Chile | App gratis">
+<meta property="og:description" content="Calculadora de notas Chile: saca tu promedio de 1,0 a 7,0, con o sin porcentajes, y qué nota necesitas para aprobar. Incluye escala de notas para profesores.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El 3,95 sube a 4,0?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del reglamento de tu colegio, instituto o universidad. Muchos aproximan a un decimal (3,95 queda en 4,0) y otros truncan (3,99 queda en 3,9). Elige la opción que usa tu establecimiento."}}, {"@type": "Question", "name": "¿Cómo pongo las notas con porcentajes?", "acceptedAnswer": {"@type": "Answer", "text": "Marca «Las notas tienen porcentajes distintos» y escribe cuánto vale cada nota, por ejemplo 30 % y 20 %. Lo que falte para llegar al 100 % se toma como lo que te queda por rendir."}}, {"@type": "Question", "name": "¿Qué es la exigencia de la escala?", "acceptedAnswer": {"@type": "Answer", "text": "Es el porcentaje del puntaje que se necesita para el 4,0. Lo más común en Chile es 60 %, pero cada profesor o establecimiento puede usar otro."}}, {"@type": "Question", "name": "¿Guarda mis notas?", "acceptedAnswer": {"@type": "Answer", "text": "Solo en tu navegador, para que no las pierdas si cierras la página. No se envían a ninguna parte."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Calculadora de notas: promedio de 1,0 a 7,0 y la nota que necesitas</h1>
+<p class="lead">Escribe las notas que ya tienes y deja en blanco las que te faltan: la app te dice tu promedio y qué nota necesitas para aprobar con 4,0 o llegar a la nota que quieras. Los profesores tienen además una escala de notas para imprimir.</p>
+<div class="calc app" data-app="calculadora-notas-chile"><div class="nt-tabs" role="tablist">
+<button type="button" role="tab" data-tab="prom" class="on" aria-selected="true">📒 Mi promedio</button>
+<button type="button" role="tab" data-tab="esc" aria-selected="false">🧑‍🏫 Escala de notas (profes)</button>
+</div>
+<div class="nt-panel" data-panel="prom">
+<div class="nt-op">
+<div class="f"><label for="ntmeta">Quiero terminar con</label><div class="in"><input id="ntmeta" type="text" inputmode="decimal" value="4,0"></div></div>
+<div class="f"><label for="ntred">Cómo se redondea el promedio</label><div class="in"><select id="ntred">
+<option value="ap" selected>Aproximar (3,95 → 4,0)</option><option value="tr">Truncar (3,99 → 3,9)</option><option value="dos">Con 2 decimales</option></select></div></div>
+<label class="nt-chk"><input type="checkbox" id="ntpond"> Las notas tienen porcentajes distintos</label>
+</div>
+<p class="nt-ayuda">Escribe tus notas (puedes poner 5,5 o 55). <b>Deja en blanco las notas que todavía no tienes</b> y verás cuánto necesitas en ellas.</p>
+<div class="nt-lista" id="ntlista"></div>
+<div class="nt-btns"><button type="button" id="ntadd" class="nt-prim">➕ Agregar nota</button><button type="button" id="ntlimpiar">🧹 Empezar de nuevo</button></div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="ntbig">—</strong><span id="ntsub"></span></div>
+<div class="rows" id="ntrows"></div>
+<div class="nt-metas" id="ntmetas"></div>
+<p class="msg" id="ntmsg"></p>
+</div>
+</div>
+<div class="nt-panel" data-panel="esc" hidden>
+<form class="nt-esc" id="ntesc" autocomplete="off">
+<div class="f"><label for="emax">Puntaje máximo de la prueba</label><div class="in"><input id="emax" name="emax" type="number" inputmode="decimal" step="any" value="60"><span>pts</span></div></div>
+<div class="f"><label for="eexi">Exigencia para el 4,0</label><div class="in"><input id="eexi" name="eexi" type="number" inputmode="decimal" step="any" value="60"><span>%</span></div></div>
+<div class="f"><label for="epun">Puntaje obtenido</label><div class="in"><input id="epun" name="epun" type="number" inputmode="decimal" step="any" value="45"><span>pts</span></div></div>
+<div class="f"><label for="epaso">Mostrar la tabla cada</label><div class="in"><select id="epaso" name="epaso"><option value="1" selected>1 punto</option><option value="0.5">0,5 puntos</option><option value="2">2 puntos</option><option value="5">5 puntos</option></select></div></div>
+</form>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="ebig">—</strong><span id="esub"></span></div>
+<div class="rows" id="erows"></div>
+<p class="msg" id="emsg"></p>
+</div>
+<div class="nt-btns"><button type="button" id="eprint" class="nt-prim">🖨️ Imprimir escala</button></div>
+<div class="nt-tabla" id="etabla"></div>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Promedio simple = suma de las notas ÷ cantidad de notas.<br>Promedio con porcentajes = suma de (nota × su %) ÷ suma de los %.<br>Nota que necesitas: se prueba de 1,0 a 7,0, de décima en décima, la nota más baja que en todo lo que falta te deja con la meta, usando el redondeo que elijas.<br>Escala de notas: bajo el puntaje de exigencia, nota = 1 + 3 × puntaje ÷ puntaje de exigencia; desde ahí, nota = 4 + 3 × (puntaje − exigencia) ÷ (máximo − exigencia).</div>
+<h2>Ejemplo</h2>
+<p>Tienes 5,2, 3,8 y 4,5 y te falta una nota. Tu promedio va en 4,5. Para terminar con 4,0 te basta un 2,3 en la última nota: (5,2 + 3,8 + 4,5 + 2,3) ÷ 4 = 3,95, que se aproxima a 4,0 (si tu colegio trunca, necesitas un 2,5). En la escala, una prueba de 60 puntos con 60 % de exigencia da el 4,0 con 36 puntos, y 45 puntos son un 5,1.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿El 3,95 sube a 4,0?</summary><p>Depende del reglamento de tu colegio, instituto o universidad. Muchos aproximan a un decimal (3,95 queda en 4,0) y otros truncan (3,99 queda en 3,9). Elige la opción que usa tu establecimiento.</p></details><details><summary>¿Cómo pongo las notas con porcentajes?</summary><p>Marca «Las notas tienen porcentajes distintos» y escribe cuánto vale cada nota, por ejemplo 30 % y 20 %. Lo que falte para llegar al 100 % se toma como lo que te queda por rendir.</p></details><details><summary>¿Qué es la exigencia de la escala?</summary><p>Es el porcentaje del puntaje que se necesita para el 4,0. Lo más común en Chile es 60 %, pero cada profesor o establecimiento puede usar otro.</p></details><details><summary>¿Guarda mis notas?</summary><p>Solo en tu navegador, para que no las pierdas si cierras la página. No se envían a ninguna parte.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/calculadora-notas-chile.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<div class="nt-tabs" role="tablist">
+<button type="button" role="tab" data-tab="prom" class="on" aria-selected="true">📒 Mi promedio</button>
+<button type="button" role="tab" data-tab="esc" aria-selected="false">🧑‍🏫 Escala de notas (profes)</button>
+</div>
+<div class="nt-panel" data-panel="prom">
+<div class="nt-op">
+<div class="f"><label for="ntmeta">Quiero terminar con</label><div class="in"><input id="ntmeta" type="text" inputmode="decimal" value="4,0"></div></div>
+<div class="f"><label for="ntred">Cómo se redondea el promedio</label><div class="in"><select id="ntred">
+<option value="ap" selected>Aproximar (3,95 → 4,0)</option><option value="tr">Truncar (3,99 → 3,9)</option><option value="dos">Con 2 decimales</option></select></div></div>
+<label class="nt-chk"><input type="checkbox" id="ntpond"> Las notas tienen porcentajes distintos</label>
+</div>
+<p class="nt-ayuda">Escribe tus notas (puedes poner 5,5 o 55). <b>Deja en blanco las notas que todavía no tienes</b> y verás cuánto necesitas en ellas.</p>
+<div class="nt-lista" id="ntlista"></div>
+<div class="nt-btns"><button type="button" id="ntadd" class="nt-prim">➕ Agregar nota</button><button type="button" id="ntlimpiar">🧹 Empezar de nuevo</button></div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="ntbig">—</strong><span id="ntsub"></span></div>
+<div class="rows" id="ntrows"></div>
+<div class="nt-metas" id="ntmetas"></div>
+<p class="msg" id="ntmsg"></p>
+</div>
+</div>
+<div class="nt-panel" data-panel="esc" hidden>
+<form class="nt-esc" id="ntesc" autocomplete="off">
+<div class="f"><label for="emax">Puntaje máximo de la prueba</label><div class="in"><input id="emax" name="emax" type="number" inputmode="decimal" step="any" value="60"><span>pts</span></div></div>
+<div class="f"><label for="eexi">Exigencia para el 4,0</label><div class="in"><input id="eexi" name="eexi" type="number" inputmode="decimal" step="any" value="60"><span>%</span></div></div>
+<div class="f"><label for="epun">Puntaje obtenido</label><div class="in"><input id="epun" name="epun" type="number" inputmode="decimal" step="any" value="45"><span>pts</span></div></div>
+<div class="f"><label for="epaso">Mostrar la tabla cada</label><div class="in"><select id="epaso" name="epaso"><option value="1" selected>1 punto</option><option value="0.5">0,5 puntos</option><option value="2">2 puntos</option><option value="5">5 puntos</option></select></div></div>
+</form>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="ebig">—</strong><span id="esub"></span></div>
+<div class="rows" id="erows"></div>
+<p class="msg" id="emsg"></p>
+</div>
+<div class="nt-btns"><button type="button" id="eprint" class="nt-prim">🖨️ Imprimir escala</button></div>
+<div class="nt-tabla" id="etabla"></div>
+</div>
