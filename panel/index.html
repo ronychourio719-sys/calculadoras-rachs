@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel RACHS</title>
+<link rel="icon" href="../app/icons/icon-192.png">
+<style>
+  :root { --bg:#0f1115; --panel:#181b21; --line:#2b2f37; --fg:#ececec; --mut:#9aa0aa; --gold:#e3b24f; --ok:#26a69a; --bad:#ef5350; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 60px; display:grid; gap:18px; }
+  h1 { margin:0; font-size:28px; font-weight:600; } h1 span { color:var(--gold); }
+  h2 { margin:0 0 8px; font-size:18px; font-weight:600; }
+  p { margin:0; }
+  .mut { color:var(--mut); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:6px; align-content:start; }
+  .big { font-size:30px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .up { color:var(--ok); } .down { color:var(--bad); }
+  .bar { height:12px; border-radius:6px; background:var(--line); overflow:hidden; margin:6px 0; }
+  .bar > div { height:100%; background:var(--gold); width:0; }
+  ol { margin:0; padding-left:1.3em; display:grid; gap:8px; }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  label { display:grid; gap:4px; font-size:13px; color:var(--mut); }
+  input { font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px; }
+  button, .btn { font:inherit; cursor:pointer; border:0; border-radius:8px; padding:9px 16px; background:var(--gold); color:#111; font-weight:600; text-decoration:none; display:inline-block; }
+  .btn2 { background:var(--line); color:var(--fg); font-weight:400; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--mut); font-weight:500; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
+  .links a { display:block; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--fg); text-decoration:none; }
+  .links a span { display:block; color:var(--mut); font-size:12px; }
+  a { color:var(--gold); }
+  svg text { fill:var(--mut); font-size:11px; }
+  .del { background:none; color:var(--bad); padding:0 4px; font-weight:400; }
+  .msg { font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🦅 Panel <span>RACHS</span></h1>
+    <p class="mut" id="resumen">Cargando…</p>
+  </header>
+
+  <section class="cards">
+    <div class="card"><p class="mut">Visitas por día (promedio de la semana)</p><p class="big" id="vVis">—</p><p class="mut" id="cVis">—</p></div>
+    <div class="card"><p class="mut">Clics desde Google (7 días)</p><p class="big" id="vCli">—</p><p class="mut" id="cCli">—</p></div>
+    <div class="card"><p class="mut">Ventas Bitácora (total)</p><p class="big" id="vVen">—</p><p class="mut" id="cVen">—</p></div>
+    <div class="card"><p class="mut">Ingresos totales (Hotmart + AdSense)</p><p class="big" id="vIng">—</p><p class="mut" id="cIng">—</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Visitas por día, semana a semana</h2>
+    <p class="mut">Líneas punteadas: metas del plan (100 al día en el mes 1 y 300 en el mes 3).</p>
+    <div id="grafico"></div>
+  </section>
+
+  <section class="card">
+    <h2>Qué hacer ahora</h2>
+    <p class="mut">Se calcula solo con tus números y con lo que ya está publicado.</p>
+    <ol id="consejos"></ol>
+  </section>
+
+  <section class="card">
+    <h2>Camino a Google AdSense</h2>
+    <p>Páginas útiles publicadas: <b id="pub">—</b> de 30</p>
+    <div class="bar"><div id="pubBar"></div></div>
+    <p class="mut" id="pubTxt">—</p>
+  </section>
+
+  <section class="card">
+    <h2>Anotar los números de la semana</h2>
+    <p class="mut">Una vez por semana (por ejemplo el domingo). Si anotas la misma fecha dos veces, se reemplaza. Todo se guarda solo en este Mac.</p>
+    <form id="form">
+      <label>Fecha<input type="date" name="fecha" required></label>
+      <label>Usuarios últimos 7 días (Analytics)<input type="number" name="visitas" min="0" required></label>
+      <label>Clics últimos 7 días (Search Console)<input type="number" name="clics" min="0"></label>
+      <label>Impresiones últimos 7 días (Search Console)<input type="number" name="impresiones" min="0"></label>
+      <label>Ventas de la Bitácora en total (Hotmart)<input type="number" name="ventas" min="0"></label>
+      <label>Ingresos Hotmart en total (CLP)<input type="number" name="hotmart" min="0"></label>
+      <label>Ingresos AdSense en total (CLP)<input type="number" name="adsense" min="0"></label>
+      <label>Nota (opcional)<input type="text" name="nota" maxlength="140"></label>
+      <div class="row"><button type="submit">Guardar semana</button><span class="msg" id="msg"></span></div>
+    </form>
+    <details style="margin-top:10px">
+      <summary class="mut">¿Dónde encuentro cada número?</summary>
+      <ul class="mut">
+        <li>Usuarios: Google Analytics → Informes → "Usuarios activos", con el rango "Últimos 7 días".</li>
+        <li>Clics e impresiones: Search Console → Rendimiento → "Clics totales" e "Impresiones totales", rango "7 días".</li>
+        <li>Ventas e ingresos: Hotmart → Mis ventas.</li>
+        <li>AdSense: cuando esté aprobado, en la página principal de AdSense.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Semanas anotadas</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Fecha</th><th class="n">Usuarios 7 días</th><th class="n">Clics</th><th class="n">Impresiones</th><th class="n">Ventas</th><th class="n">Hotmart</th><th class="n">AdSense</th><th>Nota</th><th></th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn2" type="button" id="exportar">Descargar copia de seguridad</button>
+      <label class="btn btn2" style="display:inline-block;color:var(--fg)">Cargar copia<input type="file" id="importar" accept=".json,application/json" style="display:none"></label>
+    </div>
+    <p class="mut" style="margin-top:6px">Descarga una copia cada mes: si se borran los datos del navegador, la cargas y vuelve todo.</p>
+  </section>
+
+  <section class="card">
+    <h2>Todo lo que hemos construido</h2>
+    <p class="mut" id="invTxt">Cargando la lista desde tu página…</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Qué es</th><th>Tipo</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="inv"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Accesos rápidos</h2>
+    <div class="links">
+      <a href="../" target="_blank" rel="noopener">Página de calculadoras<span>Lo que ve la gente</span></a>
+      <a href="../app/" target="_blank" rel="noopener">App RACHS Trader<span>Bitácora y herramientas</span></a>
+      <a href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics<span>Visitas</span></a>
+      <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console<span>Clics e impresiones en Google</span></a>
+      <a href="https://app.hotmart.com/" target="_blank" rel="noopener">Hotmart<span>Ventas de la Bitácora</span></a>
+      <a href="https://go.hotmart.com/J108931428R" target="_blank" rel="noopener">Página de venta de la Bitácora<span>Para compartir en redes</span></a>
+      <a href="https://adsense.google.com/" target="_blank" rel="noopener">Google AdSense<span>Anuncios (cuando lo pidamos)</span></a>
+      <a href="https://github.com/ronychourio719-sys/calculadoras-rachs" target="_blank" rel="noopener">GitHub<span>Donde vive la página</span></a>
+      <a href="https://claude.ai/code/scheduled" target="_blank" rel="noopener">Fábrica diaria<span>Tareas programadas</span></a>
+    </div>
+  </section>
+  <p class="mut">Página privada de Rony: no aparece en Google ni en el menú. Tus números se guardan solo en este navegador.</p>
+</div>
+
+<script>
+(function () {
+  var META1 = 100, META3 = 300, PAGINAS = 30, KEY = 'rachs-panel-v1';
+  var EXTRA = [
+    ['Bitácora de Trading RACHS (CLP $7.990)', 'Producto Hotmart', 'Aprobado y a la venta', 'https://go.hotmart.com/J108931428R'],
+    ['Mapa RACHS con escáner (TradingView)', 'Indicador', 'En prueba (Paper Trading)', ''],
+    ['Escáner Order Blocks PRO (TradingView)', 'Indicador', 'En prueba (Paper Trading)', ''],
+    ['Fábrica diaria (1 calculadora + 1 app)', 'Sistema', 'Activa · 19:43 cada día', ''],
+    ['Google Analytics + Search Console', 'Sistema', 'Conectados', 'https://analytics.google.com/'],
+    ['Google AdSense', 'Ingresos', 'Pendiente (pedir con ~30 páginas)', ''],
+    ['Afiliados (brokers, cursos, libros)', 'Ingresos', 'Pendiente', '']
+  ];
+  var APPS = { 'simulador-montecarlo-trading.html': 1, 'matematicas-para-ninos.html': 1 };
+  var publicadas = null;
+
+  function $(id) { return document.getElementById(id); }
+  function n(v) { var x = Number(v); return isFinite(x) ? x : 0; }
+  function fmt(v) { return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function cargar() { try { var d = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(d) ? d : []; } catch (e) { return []; } }
+  function guardar(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+  function ordenadas() { return cargar().sort(function (a, b) { return String(a.fecha).localeCompare(String(b.fecha)); }); }
+  function el(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
+
+  function cambio(id, ahora, antes, pre) {
+    var e = $(id);
+    if (antes == null) { e.textContent = 'Primera semana anotada'; e.className = 'mut'; return; }
+    var d = ahora - antes;
+    e.textContent = (d > 0 ? '▲ +' : d < 0 ? '▼ −' : '= ') + (pre || '') + fmt(Math.abs(d)) + ' vs. semana anterior';
+    e.className = 'mut ' + (d > 0 ? 'up' : d < 0 ? 'down' : '');
+  }
+
+  function tarjetas(s) {
+    var u = s[s.length - 1], p = s.length > 1 ? s[s.length - 2] : null;
+    if (!u) {
+      ['vVis', 'vCli', 'vVen', 'vIng'].forEach(function (i) { $(i).textContent = '—'; });
+      ['cVis', 'cCli', 'cVen', 'cIng'].forEach(function (i) { $(i).textContent = 'Sin datos todavía'; $(i).className = 'mut'; });
+      $('resumen').textContent = 'Todavía no hay números anotados. Anota tu primera semana más abajo y el panel te dirá cómo va el negocio y qué hacer.';
+      return;
+    }
+    var vd = Math.round(n(u.visitas) / 7);
+    $('vVis').textContent = fmt(vd);
+    $('vCli').textContent = fmt(n(u.clics));
+    $('vVen').textContent = fmt(n(u.ventas));
+    $('vIng').textContent = '$' + fmt(n(u.hotmart) + n(u.adsense));
+    cambio('cVis', vd, p ? Math.round(n(p.visitas) / 7) : null);
+    cambio('cCli', n(u.clics), p ? n(p.clics) : null);
+    cambio('cVen', n(u.ventas), p ? n(p.ventas) : null);
+    cambio('cIng', n(u.hotmart) + n(u.adsense), p ? n(p.hotmart) + n(p.adsense) : null, '$');
+    $('resumen').textContent = 'Semana del ' + u.fecha + ': ' + vd + ' visitas al día. ' +
+      (vd >= META1 ? 'Ya pasaste la meta del mes 1 (' + META1 + ').' : 'Te faltan ' + (META1 - vd) + ' para la meta del mes 1 (' + META1 + ').');
+  }
+
+  function grafico(s) {
+    var box = $('grafico'); box.innerHTML = '';
+    if (!s.length) { box.appendChild(el('p', 'El gráfico aparece cuando anotes la primera semana.', 'mut')); return; }
+    var W = Math.max(300, box.clientWidth || 600), H = 230, L = 40, R = 14, T = 12, B = 26;
+    var pts = s.map(function (d) { return { f: d.fecha, v: Math.round(n(d.visitas) / 7) }; });
+    var maxV = Math.max(META3 * 1.1, Math.max.apply(null, pts.map(function (p) { return p.v; })) * 1.1);
+    var top = Math.ceil(maxV / 200) * 200;
+    function x(i) { return pts.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (pts.length - 1); }
+    function y(v) { return T + (H - T - B) * (1 - v / top); }
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Visitas por día de cada semana, con metas de 100 y 300');
+    function add(tag, at, txt) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+    for (var g = 0; g <= 4; g++) {
+      var gv = top * g / 4;
+      add('line', { x1: L, x2: W - R, y1: y(gv), y2: y(gv), stroke: '#2b2f37' });
+      add('text', { x: L - 6, y: y(gv) + 4, 'text-anchor': 'end' }, fmt(gv));
+    }
+    [[META1, 'Meta mes 1 · ' + META1], [META3, 'Meta mes 3 · ' + META3]].forEach(function (m) {
+      add('line', { x1: L, x2: W - R, y1: y(m[0]), y2: y(m[0]), stroke: '#e3b24f', 'stroke-dasharray': '4 4', opacity: '.7' });
+      add('text', { x: W - R, y: y(m[0]) - 4, 'text-anchor': 'end' }, m[1]);
+    });
+    var dPath = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(i) + ',' + y(p.v); }).join(' ');
+    add('path', { d: dPath, fill: 'none', stroke: '#26a69a', 'stroke-width': 2 });
+    var paso = Math.max(1, Math.ceil(pts.length / Math.floor(W / 80)));
+    pts.forEach(function (p, i) {
+      add('circle', { cx: x(i), cy: y(p.v), r: 4, fill: '#26a69a' });
+      add('text', { x: x(i), y: y(p.v) - 8, 'text-anchor': 'middle' }, String(p.v));
+      if (i % paso === 0) add('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' }, p.f.slice(8, 10) + '/' + p.f.slice(5, 7));
+    });
+    box.appendChild(svg);
+  }
+
+  function consejos(s) {
+    var out = [], u = s[s.length - 1];
+    if (!u) out.push('Anota tus primeros números en "Anotar los números de la semana". Con eso el panel empieza a darte consejos.');
+    else {
+      var vd = n(u.visitas) / 7, imp = n(u.impresiones), cl = n(u.clics);
+      if (vd < 50) out.push('Visitas bajas (' + Math.round(vd) + ' al día). Comparte 1 calculadora al día en Facebook, Instagram y grupos de WhatsApp de trading y de trabajadores de Chile.');
+      else if (vd < META1) out.push('Vas bien (' + Math.round(vd) + ' visitas al día). Sigue compartiendo y apunta a ' + META1 + ' al día.');
+      else out.push('Superaste la meta del mes 1 (' + Math.round(vd) + ' visitas al día). Siguiente meta: ' + META3 + ' al día.');
+      if (imp > 0 && cl / imp < 0.02) out.push('Google te muestra ' + fmt(imp) + ' veces, pero pocos hacen clic (' + (100 * cl / imp).toFixed(1) + ' %). Mira en Search Console qué buscan y pídeme mejorar los títulos de esas páginas.');
+      if (n(u.ventas) === 0) out.push('Aún no hay ventas de la Bitácora. Publica la imagen y el texto en Instagram y comparte el enlace de venta 2 o 3 veces por semana.');
+      if (n(u.adsense) === 0 && publicadas !== null && publicadas >= PAGINAS && vd >= 50) out.push('Ya tienes ' + publicadas + ' páginas y visitas todos los días: es momento de pedir Google AdSense.');
+    }
+    if (publicadas !== null && publicadas < PAGINAS) out.push('Faltan ' + (PAGINAS - publicadas) + ' páginas para pedir AdSense. La fábrica publica 2 por día: revisa cada noche el aviso "Rony, te publiqué".');
+    out.push('Afiliados: cuando tengas 50 visitas al día, agregamos enlaces de afiliado (broker o libros de trading) en las calculadoras de trading.');
+    var ol = $('consejos'); ol.innerHTML = '';
+    out.forEach(function (t) { ol.appendChild(el('li', t)); });
+  }
+
+  function tabla(s) {
+    var tb = $('filas'); tb.innerHTML = '';
+    if (!s.length) { var tr0 = el('tr'); var td0 = el('td', 'Todavía no hay semanas anotadas.', 'mut'); td0.colSpan = 9; tr0.appendChild(td0); tb.appendChild(tr0); return; }
+    s.slice().reverse().forEach(function (d) {
+      var tr = el('tr');
+      tr.appendChild(el('td', d.fecha));
+      ['visitas', 'clics', 'impresiones', 'ventas', 'hotmart', 'adsense'].forEach(function (k) { tr.appendChild(el('td', fmt(n(d[k])), 'n')); });
+      tr.appendChild(el('td', d.nota || ''));
+      var td = el('td'); var b = el('button', '✕', 'del'); b.type = 'button'; b.title = 'Borrar esta semana';
+      b.onclick = function () { if (window.confirm('¿Borrar la semana del ' + d.fecha + '?')) { guardar(cargar().filter(function (r) { return r.fecha !== d.fecha; })); pintar(); } };
+      td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
+    });
+  }
+
+  function adsense() {
+    if (publicadas === null) return;
+    $('pub').textContent = publicadas;
+    $('pubBar').style.width = Math.min(100, 100 * publicadas / PAGINAS) + '%';
+    var f = PAGINAS - publicadas;
+    $('pubTxt').textContent = f > 0 ? 'Faltan ' + f + ' páginas. Con la fábrica (2 por día) son unos ' + Math.ceil(f / 2) + ' días. AdSense también pide visitas todos los días.' : 'Ya tienes las páginas para pedir AdSense. Falta tener visitas todos los días.';
+  }
+
+  function pintar() { var s = ordenadas(); tarjetas(s); grafico(s); consejos(s); tabla(s); adsense(); }
+
+  // Inventario: se lee del mapa del sitio, así se actualiza solo con lo que publica la fábrica
+  function inventario() {
+    fetch('../sitemap.xml', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (xml) {
+      var locs = (xml.match(/<loc>[^<]*<\/loc>/g) || []).map(function (s) { return s.replace(/<\/?loc>/g, ''); });
+      var pags = [];
+      locs.forEach(function (u) {
+        var f = u.replace(/^.*\/calculadoras-rachs\//, '');
+        if (!f || f === 'index.html' || f === 'sobre.html' || f === 'privacidad.html' || f.indexOf('panel') === 0) return;
+        pags.push({ f: f, u: u });
+      });
+      return Promise.all(pags.map(function (p) {
+        if (p.f === 'app/') return Promise.resolve(['RACHS Trader (app de trading)', 'App', 'Publicada', p.u]);
+        return fetch('../' + p.f).then(function (r) { return r.text(); }).then(function (h) {
+          var m = h.match(/<title>([^<]*)<\/title>/); var t = m ? m[1].split('|')[0].split('–')[0].trim() : p.f;
+          return [t, APPS[p.f] ? 'App' : 'Calculadora', 'Publicada', p.u];
+        }).catch(function () { return [p.f, 'Página', 'Publicada', p.u]; });
+      }));
+    }).then(function (rows) {
+      publicadas = rows.filter(function (r) { return r[1] === 'Calculadora' || r[1] === 'App'; }).length;
+      var c = function (t) { return rows.filter(function (r) { return r[1] === t; }).length; };
+      $('invTxt').textContent = c('Calculadora') + ' calculadoras y ' + c('App') + ' apps publicadas, más 1 producto en Hotmart y 2 indicadores de TradingView. Esta lista se actualiza sola con lo que publica la fábrica.';
+      var tb = $('inv'); tb.innerHTML = '';
+      rows.concat(EXTRA).forEach(function (r) {
+        var tr = el('tr'); tr.appendChild(el('td', r[0])); tr.appendChild(el('td', r[1])); tr.appendChild(el('td', r[2]));
+        var td = el('td');
+        if (/^https?:\/\//.test(r[3])) { var a = el('a', 'Abrir'); a.href = r[3]; a.target = '_blank'; a.rel = 'noopener'; td.appendChild(a); }
+        tr.appendChild(td); tb.appendChild(tr);
+      });
+      pintar();
+    }).catch(function () { $('invTxt').textContent = 'No se pudo leer la lista de páginas. Revisa tu conexión y recarga.'; });
+  }
+
+  var form = $('form');
+  form.fecha.value = new Date().toISOString().slice(0, 10);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fecha = form.fecha.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) { $('msg').textContent = 'Revisa la fecha.'; return; }
+    var row = { fecha: fecha, nota: form.nota.value.slice(0, 140) };
+    ['visitas', 'clics', 'impresiones', 'ventas', 'hotmart', 'adsense'].forEach(function (k) { row[k] = n(form[k].value); });
+    var d = cargar().filter(function (r) { return r.fecha !== fecha; }); d.push(row);
+    try { guardar(d); $('msg').textContent = '✔ Guardado'; $('msg').className = 'msg up'; }
+    catch (err) { $('msg').textContent = 'No se pudo guardar.'; $('msg').className = 'msg down'; }
+    pintar();
+  });
+
+  $('exportar').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(cargar(), null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'panel-rachs-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('importar').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var d = JSON.parse(rd.result);
+        if (!Array.isArray(d)) throw new Error('x');
+        d = d.filter(function (r) { return r && /^\d{4}-\d{2}-\d{2}$/.test(r.fecha); });
+        guardar(d); pintar(); alert('Copia cargada: ' + d.length + ' semanas.');
+      } catch (err) { alert('Ese archivo no es una copia del panel.'); }
+    };
+    rd.readAsText(f);
+  });
+
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { grafico(ordenadas()); }, 200); });
+  pintar();
+  inventario();
+})();
+</script>
+</body>
+</html>
