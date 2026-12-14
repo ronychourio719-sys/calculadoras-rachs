@@ -223,6 +223,21 @@ CALCS = [
        ("¿Puedo tener los dos regímenes?", "Sí. Puedes repartir tu ahorro: por ejemplo, el monto que alcanza el tope de 6 UTM en el A y el resto en el B. Pregunta a tu AFP o institución cómo hacerlo."),
        ("¿Qué pasa si retiro el APV antes de jubilar?", "En el régimen A pierdes la bonificación del Estado. En el régimen B el retiro paga impuesto con un recargo. En ambos casos el ahorro está pensado para la pensión."),
        ("¿Los valores están actualizados?", "Trae la UTM de diciembre de 2026 y una UF aproximada. Los topes y la tabla del impuesto pueden cambiar: revísalos en el SII y en la Superintendencia de Pensiones antes de decidir. Si estás en duda sobre un caso particular, consulta en tu AFP.")]),
+
+ dict(slug="calculadora-horas-extra-chile", calc="horasextra", grupo="Chile", nombre="Horas extra Chile", h1="Calculadora de horas extra en Chile",
+  corto="Cuánto te deben pagar por tus horas extra, con el recargo del 50 %.",
+  desc="Calcula el valor de la hora extra en Chile con el recargo legal del 50 %: según tu sueldo base y tu jornada semanal (45, 44 o 42 horas). Gratis y al instante.",
+  inputs=[num("sueldo", "Sueldo base mensual", 700000, "CLP"), num("jornada", "Jornada semanal pactada", 42, "horas"),
+          num("horas", "Horas extra trabajadas en el mes", 10, "horas"), num("recargo", "Recargo de la hora extra", 50, "%")],
+  intro="Cada hora que trabajas después de tu jornada pactada es una hora extra, y la ley dice que se paga con un recargo de al menos 50 % sobre la hora normal. Con tu sueldo base y tu jornada semanal sabes cuánto vale cada hora y cuánto debería decir tu liquidación.",
+  como=["Hora normal = sueldo base mensual × 7 ÷ (30 × horas de la jornada semanal). Es lo mismo que el sueldo de 28 días (4 semanas) dividido por las horas de esas 4 semanas.",
+        "Hora extra = hora normal × 1,5 (recargo del 50 %).", "Total = hora extra × horas extra del mes.",
+        "Factor: con 45 horas es 0,0077778; con 44 horas, 0,0079545; con 42 horas, 0,0083333. Sueldo base × factor = valor de la hora extra."],
+  ejemplo="Con un sueldo base de $700.000 y jornada de 42 horas, la hora normal vale $700.000 × 7 ÷ 1.260 = $3.889 y la hora extra $5.833. Si trabajaste 10 horas extra en el mes, te corresponden $58.333, y el sueldo base más las horas extra suma $758.333.",
+  faq=[("¿Qué jornada pongo?", "La que dice tu contrato. Con la ley de 40 horas la jornada máxima bajó a 44 horas en abril de 2024 y a 42 horas en abril de 2026, y llegará a 40 horas en abril de 2028. Revisa tu contrato y la Dirección del Trabajo si tienes dudas."),
+       ("¿Cuántas horas extra se pueden hacer?", "Como máximo 2 por día, solo para necesidades temporales de la empresa y pactadas por escrito. El pacto dura hasta 3 meses y se puede renovar."),
+       ("¿Se calcula sobre el sueldo líquido?", "No. Se calcula sobre el sueldo base. Si tu sueldo base es menor que el ingreso mínimo vigente, se usa el ingreso mínimo. Las horas extra son imponibles: se les descuenta AFP, salud y cesantía."),
+       ("¿El recargo siempre es 50 %?", "El 50 % es el mínimo legal. Tu contrato o un convenio puede dar un recargo mayor: cámbialo en el campo de recargo.")]),
 ]
 
 def field(f):
@@ -364,6 +379,21 @@ APPS = [
        ("¿Cómo pongo las notas con porcentajes?", "Marca «Las notas tienen porcentajes distintos» y escribe cuánto vale cada nota, por ejemplo 30 % y 20 %. Lo que falte para llegar al 100 % se toma como lo que te queda por rendir."),
        ("¿Qué es la exigencia de la escala?", "Es el porcentaje del puntaje que se necesita para el 4,0. Lo más común en Chile es 60 %, pero cada profesor o establecimiento puede usar otro."),
        ("¿Guarda mis notas?", "Solo en tu navegador, para que no las pierdas si cierras la página. No se envían a ninguna parte.")]),
+
+ dict(slug="juego-limonada-ninos", grupo="Niños", nombre="Mi primer negocio: puesto de limonada",
+  h1="Mi primer negocio: juego del puesto de limonada para niños",
+  corto="Juego para niños: elige cuántos vasos preparar y a qué precio vender según el clima, y aprende qué es costo, ingreso y ganancia.",
+  desc="Juego gratis para niños: maneja un puesto de limonada por 7 días, elige vasos, precio y cartel según el clima, y aprende costo, ingreso y ganancia. Sin avisos.",
+  intro="Tienes $5.000 y un puesto de limonada por una semana. Cada mañana miras el pronóstico, decides cuántos vasos preparar, a qué precio venderlos y si haces un cartel. Al cerrar ves cuánto vendiste, cuánto gastaste y cuánto ganaste. Sin anuncios, sin registro y sin datos personales.",
+  como=["Gasto del día = vasos preparados × costo de cada vaso (+ $500 si haces cartel).",
+        "Cuánta gente quiere comprar depende del clima (más con calor, menos con lluvia), del precio (más barato, más gente) y del cartel, con un poco de azar.",
+        "Vendes lo que la gente pide, pero nunca más de lo que preparaste. Lo que sobra no se guarda para el día siguiente.",
+        "Ganancia = ingresos (vasos vendidos × precio) − gastos. Al final de los 7 días ves tu ganancia total, tu mejor día y tu récord."],
+  ejemplo="Un día soleado cada vaso cuesta $150. Preparas 20 vasos ($3.000) y los vendes a $400. Si llegan 26 personas vendes los 20 vasos: ingresas 20 × $400 = $8.000 y ganas $8.000 − $3.000 = $5.000. Si hubiera llovido y solo hubieras vendido 8 vasos, ingresarías $3.200 y ganarías apenas $200: por eso conviene mirar el pronóstico.",
+  faq=[("¿Para qué edad es?", "Para niños de 7 a 12 años. Los más pequeños pueden jugar con ayuda de un adulto y conversar cada decisión."),
+       ("¿Qué aprenden los niños?", "Que el precio debe ser mayor que el costo, que ganancia es ingresos menos gastos, que preparar de más hace perder dinero y que un precio muy alto espanta a los clientes."),
+       ("¿Sirve para la sala de clases?", "Sí. Se puede jugar en el proyector decidiendo entre todo el curso, y el libro de cuentas para imprimir trae una tabla y preguntas para conversar."),
+       ("¿Pide datos o tiene anuncios?", "No. No hay anuncios ni registro. Solo se guarda tu récord en este navegador.")]),
 ]
 
 def app_page(a):

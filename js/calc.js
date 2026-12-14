@@ -186,6 +186,18 @@ const C = {
       msg: [!tasa ? 'Estás exento del impuesto único: el régimen B no te rebaja nada y el A te da el 15 % igual.'
         : anual * .15 > topeA ? 'Tu aporte supera el tope de bonificación del régimen A (6 UTM al año): sobre ese monto el 15 % ya no crece.'
         : 'Estimación con los valores de este mes. Revisa la UTM y el tope en el SII y la Superintendencia de Pensiones.', !tasa ? 'good' : '']};
+  },
+  horasextra(v) {
+    if (!(v.sueldo > 0 && v.jornada > 0)) return {big: ['—', ''], msg: ['Escribe tu sueldo base mensual y tu jornada semanal en horas.', 'bad']};
+    if (v.jornada > 45) return {big: ['—', ''], msg: ['La jornada ordinaria no puede pasar de 45 horas a la semana. Revisa el dato.', 'bad']};
+    const h = Math.max(0, v.horas || 0), rec = Math.max(0, v.recargo || 0) / 100;
+    const ord = v.sueldo * 7 / (30 * v.jornada), ext = ord * (1 + rec), total = ext * h;
+    return {big: [clp(total), 'por ' + n(h, 1) + (h === 1 ? ' hora extra' : ' horas extra') + ' en el mes'], rows: [
+      ['Valor de 1 hora normal', clp(ord)], ['Valor de 1 hora extra (+' + n(rec * 100, 0) + ' %)', clp(ext)],
+      ['Factor para multiplicar el sueldo', n(7 / (30 * v.jornada) * (1 + rec), 7)], ['Sueldo base + horas extra', clp(v.sueldo + total)]],
+      bars: h > 0 ? [['Sueldo base', v.sueldo / (v.sueldo + total), clp(v.sueldo)], ['Horas extra', total / (v.sueldo + total), clp(total)]] : undefined,
+      msg: [h > 44 ? 'Ojo: la ley permite como máximo 2 horas extra por día (unas 44 en un mes normal) y deben pactarse por escrito. Revisa la cantidad.'
+        : 'Estimación según el Código del Trabajo. Si tu sueldo base es menor que el ingreso mínimo, las horas extra se calculan sobre el ingreso mínimo.', h > 44 ? 'bad' : '']};
   }
 };
 globalThis.RACHS_C = C;

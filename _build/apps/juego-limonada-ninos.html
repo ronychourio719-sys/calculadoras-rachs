@@ -1,0 +1,40 @@
+<div class="kids lm">
+<div class="lm-top">
+<span class="lm-chip" id="lmdia">📅 Día 1 de 7</span><span class="lm-chip" id="lmcaja">💰 Caja: $5.000</span><span class="lm-chip" id="lmgan">📈 Ganado: $0</span>
+<button type="button" id="ksnd" aria-pressed="true" title="Sonido">🔊</button>
+</div>
+<div class="lm-plan" id="lmplan">
+<div class="lm-clima" id="lmclima" aria-live="polite">…</div>
+<p class="lm-costo" id="lmcosto">…</p>
+<div class="lm-ctrl">
+<label for="lmvasos">🥤 ¿Cuántos vasos preparas?</label>
+<div class="lm-num"><button type="button" data-d="vasos" data-p="-5" aria-label="5 vasos menos">−5</button><button type="button" data-d="vasos" data-p="-1" aria-label="1 vaso menos">−1</button>
+<input id="lmvasos" type="number" inputmode="numeric" min="0" max="80" step="1" value="20">
+<button type="button" data-d="vasos" data-p="1" aria-label="1 vaso más">+1</button><button type="button" data-d="vasos" data-p="5" aria-label="5 vasos más">+5</button></div>
+</div>
+<div class="lm-ctrl">
+<label for="lmprecio">🏷️ ¿A cuánto vendes cada vaso?</label>
+<div class="lm-num"><button type="button" data-d="precio" data-p="-100" aria-label="100 pesos menos">−100</button><button type="button" data-d="precio" data-p="-50" aria-label="50 pesos menos">−50</button>
+<input id="lmprecio" type="number" inputmode="numeric" min="0" max="2000" step="50" value="400">
+<button type="button" data-d="precio" data-p="50" aria-label="50 pesos más">+50</button><button type="button" data-d="precio" data-p="100" aria-label="100 pesos más">+100</button></div>
+</div>
+<label class="lm-afiche"><input type="checkbox" id="lmafiche"> 📣 Hacer un cartel de colores ($500): más gente ve tu puesto</label>
+<div class="lm-cuenta" id="lmcuenta" aria-live="polite"></div>
+<button type="button" id="lmabrir" class="k-gran lm-abrir">🍋 ¡Abrir el puesto!</button>
+</div>
+<div class="lm-res" id="lmres" hidden>
+<h3 id="lmrestit">Resultado del día</h3>
+<div class="lm-vasos" id="lmvasosico" aria-hidden="true"></div>
+<div class="lm-tabla" id="lmtabla"></div>
+<p class="lm-consejo" id="lmconsejo"></p>
+<button type="button" id="lmsig" class="k-gran">☀️ Siguiente día</button>
+</div>
+<div class="k-fin lm-fin" id="lmfin" hidden>
+<div class="k-trofeo" id="lmtrofeo">🏆</div><h3 id="lmfintxt">¡Terminaste la semana!</h3><p id="lmfinsub"></p>
+<div class="lm-semana" id="lmsemana"></div>
+<button type="button" id="lmotra" class="k-gran">▶️ Jugar otra semana</button>
+</div>
+<details class="k-profe"><summary>👩‍🏫 Para profesores y papás: libro de cuentas para imprimir</summary>
+<p>Imprime el libro de cuentas de la semana jugada (o uno en blanco) con preguntas para conversar en clase: ¿qué día se ganó más y por qué?, ¿qué pasa si el precio es muy alto o muy bajo?, ¿por qué conviene no preparar de más?</p>
+<button type="button" id="lmlibro">🖨️ Imprimir libro de cuentas</button> <button type="button" id="lmblanco">🖨️ Imprimir hoja en blanco</button></details>
+</div>

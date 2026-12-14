@@ -160,3 +160,33 @@ footer p{margin:.3em 0}
 .nt-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;padding:0 20px 20px}
 .nt-tabla div{border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;gap:6px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
 .nt-tabla span{color:var(--soft)}.nt-tabla .ok b{color:var(--good)}.nt-tabla .rep b{color:var(--bad)}
+/* App: Mi primer negocio (limonada) */
+.lm-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lm-chip{background:#fff;border-radius:99px;padding:7px 12px;font-size:15px;font-weight:700;box-shadow:0 2px 0 #c9d3e0}
+.lm-top #ksnd{background:#fff;padding:8px 12px;box-shadow:0 2px 0 #c9d3e0}
+.lm-plan,.lm-res{margin-top:16px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 0 #d7e2ef}
+.lm-clima{display:flex;gap:12px;align-items:center;background:#fff6d6;border-radius:16px;padding:12px}
+.lm-ico{font-size:52px;line-height:1}.lm-clima b{display:block;font-size:22px}.lm-clima small{display:block;font-size:16px;color:#4a5a6e}
+.lm-costo{font-size:18px;margin:14px 0 6px;max-width:none}
+.lm-ctrl{margin-top:14px}.lm-ctrl label{display:block;font-weight:700;margin-bottom:6px}
+.lm-num{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:6px}
+.lm-num button{background:#eef4ff;color:#1d2a3a;font-weight:700;font-size:18px;min-height:52px;padding:0 4px;box-shadow:0 3px 0 #bfd0ea}
+.lm-num button:active{transform:translateY(2px)}
+.lm-num input{font:inherit;font-size:26px;font-weight:700;text-align:center;min-width:0;width:100%;border:3px solid var(--k1);border-radius:14px;background:#fff;color:#1d2a3a}
+.lm-afiche{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:17px;font-weight:600;cursor:pointer;background:#fff0f3;border-radius:14px;padding:10px 12px}
+.lm-afiche input{width:28px;height:28px;flex:none;accent-color:var(--k4)}
+.lm-cuenta,.lm-tabla{margin-top:14px;border:2px dashed #c9d3e0;border-radius:14px;padding:10px 14px;font-size:17px}
+.lm-cuenta div,.lm-tabla div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.lm-cuenta .tot,.lm-tabla .tot{border-top:2px solid #c9d3e0;margin-top:4px;padding-top:8px;font-size:20px}
+.lm-cuenta p{margin:8px 0 0;font-weight:700;color:#04875f;max-width:none}.lm-cuenta p.no{color:#c22f52}
+.lm-abrir{width:100%;margin-top:16px;background:var(--k3)!important;box-shadow:0 4px 0 #04a07a!important;font-size:22px!important}
+.lm-abrir:disabled{opacity:.45;cursor:not-allowed}
+.lm-res h3{font-size:26px;margin:0 0 8px;text-align:center;color:#1d2a3a}
+.lm-vasos p{margin:4px 0;font-size:16px;font-weight:600;letter-spacing:1px;overflow-wrap:anywhere;max-width:none}.lm-vasos em{font-style:normal;margin-left:6px;color:#4a5a6e}
+.lm-tabla .mas,.lm-semana .mas{color:#04875f}.lm-tabla .menos,.lm-semana .menos{color:#c22f52}
+.lm-consejo{background:#e8f4ff;border-radius:14px;padding:12px 14px;font-size:17px;font-weight:600;max-width:none}
+.lm-res .k-gran{width:100%}
+.lm-semana{overflow-x:auto;margin:12px 0}
+.lm-semana table{border-collapse:collapse;width:100%;font-size:14px}.lm-semana th,.lm-semana td{padding:6px 2px;border-bottom:1px solid #e1e8f0;text-align:center;white-space:nowrap}
+.lm-cuenta b,.lm-tabla b{white-space:nowrap;align-self:flex-end}
+.lm-semana th{font-size:13px;color:#4a5a6e}
