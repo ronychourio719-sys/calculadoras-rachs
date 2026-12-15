@@ -1,0 +1,22 @@
+<div class="pv-modos" role="tablist" aria-label="Qué niveles calcular">
+<button type="button" class="pv-modo on" data-modo="piv" role="tab" aria-selected="true">📊 Pivotes del día</button>
+<button type="button" class="pv-modo" data-modo="fib" role="tab" aria-selected="false">🌀 Fibonacci</button>
+</div>
+<form id="pvf" autocomplete="off">
+<div class="f pv-piv"><label for="pvh">Máximo del día anterior</label><div class="in"><input id="pvh" name="h" type="number" inputmode="decimal" step="any" value="4250"></div></div>
+<div class="f pv-piv"><label for="pvl">Mínimo del día anterior</label><div class="in"><input id="pvl" name="l" type="number" inputmode="decimal" step="any" value="4180"></div></div>
+<div class="f pv-piv"><label for="pvc">Cierre del día anterior</label><div class="in"><input id="pvc" name="c" type="number" inputmode="decimal" step="any" value="4230"></div></div>
+<div class="f pv-piv"><label for="pvm">Tipo de pivote</label><div class="in"><select id="pvm" name="m"><option value="clasico">Clásico</option><option value="fibo">Fibonacci</option><option value="camarilla">Camarilla</option><option value="woodie">Woodie</option></select></div></div>
+<div class="f pv-fib" hidden><label for="pva">Inicio del movimiento (A)</label><div class="in"><input id="pva" name="a" type="number" inputmode="decimal" step="any" value="4100"></div></div>
+<div class="f pv-fib" hidden><label for="pvb">Fin del movimiento (B)</label><div class="in"><input id="pvb" name="b" type="number" inputmode="decimal" step="any" value="4300"></div></div>
+<div class="f pv-fib" hidden><label for="pvx">Extensiones (objetivos más allá de B)</label><div class="in"><select id="pvx" name="x"><option value="si">Mostrar 127,2 % y 161,8 %</option><option value="no">No mostrar</option></select></div></div>
+<div class="f"><label for="pvp">Precio actual (opcional)</label><div class="in"><input id="pvp" name="p" type="number" inputmode="decimal" step="any" value="" placeholder="Ej: 4205"></div></div>
+</form>
+<div class="tools"><button type="button" id="pvcopy">📋 Copiar niveles</button><button type="button" id="pvreset">Restablecer</button></div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="pvbig">—</strong><span id="pvsub"></span></div>
+<canvas id="pvcv" class="appcv" aria-label="Dibujo de los niveles de precio"></canvas>
+<p class="appleg"></p>
+<div class="pv-lista" id="pvlista"></div>
+<p class="msg" id="pvmsg"></p>
+</div>

@@ -198,6 +198,37 @@ const C = {
       bars: h > 0 ? [['Sueldo base', v.sueldo / (v.sueldo + total), clp(v.sueldo)], ['Horas extra', total / (v.sueldo + total), clp(total)]] : undefined,
       msg: [h > 44 ? 'Ojo: la ley permite como máximo 2 horas extra por día (unas 44 en un mes normal) y deben pactarse por escrito. Revisa la cantidad.'
         : 'Estimación según el Código del Trabajo. Si tu sueldo base es menor que el ingreso mínimo, las horas extra se calculan sobre el ingreso mínimo.', h > 44 ? 'bad' : '']};
+  },
+  pip(v) {
+    const I = {
+      eurusd: {u: 'pip', tam: '0,0001', val: () => 10, fx: 1},
+      jpy: {u: 'pip', tam: '0,01', val: p => 1000 / p, fx: 1, px: 'jpy'},
+      usdq: {u: 'pip', tam: '0,0001', val: p => 10 / p, fx: 1, px: 'usd'},
+      xau: {u: 'pip', tam: '0,10 US$ (1 lote = 100 onzas)', val: () => 10, fx: 1, oro: 1},
+      indice: {u: 'punto', tam: '1 punto del índice', val: () => 1, fx: 1, ind: 1},
+      gc: {u: 'punto', val: () => 100, tick: [0.1, 10]}, mgc: {u: 'punto', val: () => 10, tick: [0.1, 1]},
+      es: {u: 'punto', val: () => 50, tick: [0.25, 12.5]}, mes: {u: 'punto', val: () => 5, tick: [0.25, 1.25]},
+      nq: {u: 'punto', val: () => 20, tick: [0.25, 5]}, mnq: {u: 'punto', val: () => 2, tick: [0.25, 0.5]},
+      cl: {u: 'punto', val: () => 1000, tick: [0.01, 10]}};
+    const it = I[v.inst];
+    if (!it) return {big: ['—', ''], msg: ['Elige un instrumento.', 'bad']};
+    const fut = !it.fx, que = fut ? 'contratos' : 'lotes', u = it.u, us = u === 'pip' ? 'pips' : 'puntos';
+    if (!(v.lotes > 0)) return {big: ['—', ''], msg: ['Escribe cuántos ' + que + ' operas (por ejemplo 0,1).', 'bad']};
+    if (fut && v.lotes % 1) return {big: ['—', ''], msg: ['En futuros se operan contratos enteros: escribe 1, 2, 3…', 'bad']};
+    if (it.px && !(v.precio > 0)) return {big: ['—', ''], msg: ['Para este par escribe el precio actual del dólar en esa moneda.', 'bad']};
+    if (it.px === 'jpy' && v.precio < 20) return {big: ['—', ''], msg: ['El precio de USD/JPY suele estar sobre 100 (por ejemplo 150). Revisa el precio.', 'bad']};
+    if (it.px === 'usd' && v.precio > 5) return {big: ['—', ''], msg: ['USD/CAD y USD/CHF cotizan cerca de 1 (por ejemplo 1,38 o 0,80). Revisa el precio.', 'bad']};
+    const uno = it.val(v.precio), tot = uno * v.lotes, mov = Math.max(0, v.mov || 0);
+    const rows = fut ? [['Valor de 1 punto por contrato', usd(uno)], ['Tick mínimo', n(it.tick[0]) + ' puntos = ' + usd(it.tick[1]) + ' por contrato']]
+      : [['Tamaño de 1 ' + u, it.tam], ['Por lote estándar (1,00)', usd(uno)], ['Por minilote (0,10)', usd(uno / 10)], ['Por microlote (0,01)', usd(uno / 100)]];
+    if (it.oro) rows.push(['Si el oro se mueve US$1 (10 pips)', usd(tot * 10)]);
+    rows.push(['Si el precio se mueve ' + n(mov, 2) + ' ' + us, usd(tot * mov)]);
+    return {big: [usd(tot), 'por ' + u + ' con ' + n(v.lotes, 2) + ' ' + (v.lotes === 1 ? que.slice(0, -1) : que)], rows,
+      msg: it.ind ? ['Ojo: en los índices CFD el tamaño del contrato cambia según el bróker (1, 10 o más US$ por punto). Revísalo en las especificaciones de tu plataforma.', 'bad']
+        : it.oro ? ['En el oro hay brókers que llaman «pip» a 0,01 en vez de 0,10. Revisa el tamaño del contrato en tu plataforma.', '']
+        : fut ? ['Valores del contrato fijados por la bolsa (CME). La ganancia o pérdida real descuenta comisiones.', '']
+        : it.px ? ['Como tu cuenta está en dólares, el valor del pip cambia un poco cuando cambia el precio del par.', '']
+        : ['Cuentas en dólares. Si tu cuenta está en otra moneda, el valor se convierte al tipo de cambio del momento.', '']};
   }
 };
 globalThis.RACHS_C = C;

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivotes y retrocesos de Fibonacci | App gratis</title>
+<meta name="claude:search" content="App web gratis: pivotes y retrocesos de fibonacci. Calcula pivotes del día (clásicos, Fibonacci, Camarilla y Woodie) y retrocesos y extensiones de Fibonacci para oro, índices o forex, y cópialos al gráfico.">
+<meta name="description" content="Calcula pivotes del día (clásicos, Fibonacci, Camarilla y Woodie) y retrocesos y extensiones de Fibonacci para oro, índices o forex, y cópialos al gráfico.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/pivotes-fibonacci-trading.html">
+<meta property="og:title" content="Pivotes y retrocesos de Fibonacci | App gratis">
+<meta property="og:description" content="Calcula pivotes del día (clásicos, Fibonacci, Camarilla y Woodie) y retrocesos y extensiones de Fibonacci para oro, índices o forex, y cópialos al gráfico.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué máximo, mínimo y cierre uso?", "acceptedAnswer": {"@type": "Answer", "text": "Los del día anterior completo según el horario de tu gráfico. En futuros muchos usan la sesión completa; en forex, el cierre de Nueva York. Lo importante es usar siempre el mismo criterio."}}, {"@type": "Question", "name": "¿Cuál tipo de pivote es mejor?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguno es mejor en todos los casos. El clásico es el más usado; Camarilla da niveles más cercanos al precio, pensados para el día. Prueba uno, anótalo en tu bitácora y mide cómo reacciona el precio."}}, {"@type": "Question", "name": "¿Cómo elijo A y B en Fibonacci?", "acceptedAnswer": {"@type": "Answer", "text": "A es donde empezó el movimiento (un mínimo claro si sube, un máximo claro si baja) y B donde terminó. Si el precio supera A en sentido contrario, el movimiento se anuló y hay que medir otro."}}, {"@type": "Question", "name": "¿Los niveles aseguran que el precio rebote?", "acceptedAnswer": {"@type": "Answer", "text": "No. Son zonas donde muchos traders miran el precio, no señales seguras. Úsalos para planificar entradas, stops y objetivos, siempre con un riesgo definido."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Pivotes y retrocesos de Fibonacci: niveles para tu gráfico</h1>
+<p class="lead">Antes de abrir el gráfico conviene tener marcados los niveles donde el precio suele reaccionar. Con el máximo, el mínimo y el cierre de ayer obtienes los pivotes del día; con el inicio y el fin de un movimiento, sus retrocesos de Fibonacci. Si escribes el precio actual, la app te dice entre qué niveles está.</p>
+<div class="calc app" data-app="pivotes-fibonacci-trading"><div class="pv-modos" role="tablist" aria-label="Qué niveles calcular">
+<button type="button" class="pv-modo on" data-modo="piv" role="tab" aria-selected="true">📊 Pivotes del día</button>
+<button type="button" class="pv-modo" data-modo="fib" role="tab" aria-selected="false">🌀 Fibonacci</button>
+</div>
+<form id="pvf" autocomplete="off">
+<div class="f pv-piv"><label for="pvh">Máximo del día anterior</label><div class="in"><input id="pvh" name="h" type="number" inputmode="decimal" step="any" value="4250"></div></div>
+<div class="f pv-piv"><label for="pvl">Mínimo del día anterior</label><div class="in"><input id="pvl" name="l" type="number" inputmode="decimal" step="any" value="4180"></div></div>
+<div class="f pv-piv"><label for="pvc">Cierre del día anterior</label><div class="in"><input id="pvc" name="c" type="number" inputmode="decimal" step="any" value="4230"></div></div>
+<div class="f pv-piv"><label for="pvm">Tipo de pivote</label><div class="in"><select id="pvm" name="m"><option value="clasico">Clásico</option><option value="fibo">Fibonacci</option><option value="camarilla">Camarilla</option><option value="woodie">Woodie</option></select></div></div>
+<div class="f pv-fib" hidden><label for="pva">Inicio del movimiento (A)</label><div class="in"><input id="pva" name="a" type="number" inputmode="decimal" step="any" value="4100"></div></div>
+<div class="f pv-fib" hidden><label for="pvb">Fin del movimiento (B)</label><div class="in"><input id="pvb" name="b" type="number" inputmode="decimal" step="any" value="4300"></div></div>
+<div class="f pv-fib" hidden><label for="pvx">Extensiones (objetivos más allá de B)</label><div class="in"><select id="pvx" name="x"><option value="si">Mostrar 127,2 % y 161,8 %</option><option value="no">No mostrar</option></select></div></div>
+<div class="f"><label for="pvp">Precio actual (opcional)</label><div class="in"><input id="pvp" name="p" type="number" inputmode="decimal" step="any" value="" placeholder="Ej: 4205"></div></div>
+</form>
+<div class="tools"><button type="button" id="pvcopy">📋 Copiar niveles</button><button type="button" id="pvreset">Restablecer</button></div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="pvbig">—</strong><span id="pvsub"></span></div>
+<canvas id="pvcv" class="appcv" aria-label="Dibujo de los niveles de precio"></canvas>
+<p class="appleg"></p>
+<div class="pv-lista" id="pvlista"></div>
+<p class="msg" id="pvmsg"></p>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Pivote clásico: P = (máximo + mínimo + cierre) ÷ 3. R1 = 2P − mínimo; S1 = 2P − máximo; R2 = P + rango; S2 = P − rango; R3 = máximo + 2 × (P − mínimo); S3 = mínimo − 2 × (máximo − P). Rango = máximo − mínimo.<br>Pivotes Fibonacci: el mismo P, y los niveles a 38,2 %, 61,8 % y 100 % del rango por encima (R1 a R3) y por debajo (S1 a S3).<br>Camarilla: los niveles salen del cierre: cierre ± rango × 1,1 ÷ 12, ÷ 6, ÷ 4 y ÷ 2 (R1 a R4 y S1 a S4).<br>Woodie: igual que el clásico, pero el pivote le da doble peso al cierre: P = (máximo + mínimo + 2 × cierre) ÷ 4.<br>Retroceso de Fibonacci: nivel = B − (B − A) × porcentaje, con 23,6 %, 38,2 %, 50 %, 61,8 % y 78,6 %. Extensiones: A + (B − A) × 1,272 y × 1,618.</div>
+<h2>Ejemplo</h2>
+<p>Si ayer el oro hizo máximo 4.250, mínimo 4.180 y cerró en 4.230, el pivote clásico es (4.250 + 4.180 + 4.230) ÷ 3 = 4.220. Las resistencias quedan en 4.260, 4.290 y 4.330, y los soportes en 4.190, 4.150 y 4.120. Si el precio subió de 4.100 (A) a 4.300 (B), los retrocesos son 4.252,80 (23,6 %), 4.223,60 (38,2 %), 4.200 (50 %), 4.176,40 (61,8 %) y 4.142,80 (78,6 %), y las extensiones 4.354,40 y 4.423,60.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué máximo, mínimo y cierre uso?</summary><p>Los del día anterior completo según el horario de tu gráfico. En futuros muchos usan la sesión completa; en forex, el cierre de Nueva York. Lo importante es usar siempre el mismo criterio.</p></details><details><summary>¿Cuál tipo de pivote es mejor?</summary><p>Ninguno es mejor en todos los casos. El clásico es el más usado; Camarilla da niveles más cercanos al precio, pensados para el día. Prueba uno, anótalo en tu bitácora y mide cómo reacciona el precio.</p></details><details><summary>¿Cómo elijo A y B en Fibonacci?</summary><p>A es donde empezó el movimiento (un mínimo claro si sube, un máximo claro si baja) y B donde terminó. Si el precio supera A en sentido contrario, el movimiento se anuló y hay que medir otro.</p></details><details><summary>¿Los niveles aseguran que el precio rebote?</summary><p>No. Son zonas donde muchos traders miran el precio, no señales seguras. Úsalos para planificar entradas, stops y objetivos, siempre con un riesgo definido.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a></div>
+</div></section>
+<section class="band prod" id="bitacora"><div class="wrap">
+<img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
+<div><p class="kick">Producto RACHS</p>
+<h2>Bitácora de Trading: mide tu trading como un profesional</h2>
+<p>Plantilla de Excel y Google Sheets con más de 2.000 fórmulas: anota cada operación y obtén al instante tu R, % de acierto, expectativa, profit factor, drawdown, racha de pérdidas y curva de capital. Incluye una guía PDF paso a paso.</p>
+<p><a class="cta" href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener">Obtener la bitácora por $7.990</a></p>
+<p class="note">Pago seguro con Hotmart. Garantía de 7 días. Herramienta educativa: el trading tiene riesgo.</p></div>
+</div></section><section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/pivotes-fibonacci-trading.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valor del pip y del punto | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de valor del pip y del punto. Calcula cuánto vale un pip o un punto en dólares en EUR/USD, USD/JPY, oro XAU/USD, índices y futuros (GC, MGC, ES, NQ, CL) según tus lotes o contratos. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula cuánto vale un pip o un punto en dólares en EUR/USD, USD/JPY, oro XAU/USD, índices y futuros (GC, MGC, ES, NQ, CL) según tus lotes o contratos.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/valor-del-pip-forex-oro-indices.html">
+<meta property="og:title" content="Valor del pip y del punto | Calculadora gratis">
+<meta property="og:description" content="Calcula cuánto vale un pip o un punto en dólares en EUR/USD, USD/JPY, oro XAU/USD, índices y futuros (GC, MGC, ES, NQ, CL) según tus lotes o contratos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre pip y punto?", "acceptedAnswer": {"@type": "Answer", "text": "Pip es la unidad que se usa en forex (0,0001 en la mayoría de los pares y 0,01 en los pares con yen). En índices y futuros se habla de puntos: un movimiento de 1,00 en el precio."}}, {"@type": "Question", "name": "¿Por qué mi bróker muestra otro valor para el oro o los índices?", "acceptedAnswer": {"@type": "Answer", "text": "Porque en los CFD cada bróker define el tamaño del contrato. En el oro lo común es 100 onzas por lote, pero hay excepciones, y en los índices varía mucho. Revisa siempre las especificaciones del símbolo en tu plataforma."}}, {"@type": "Question", "name": "¿Y los pares cruzados como EUR/GBP?", "acceptedAnswer": {"@type": "Answer", "text": "El pip vale 10 unidades de la segunda moneda por lote (10 libras en EUR/GBP) y luego se pasa a dólares con el precio de GBP/USD. Esta calculadora no incluye esos pares: usa el valor que muestra tu plataforma."}}, {"@type": "Question", "name": "¿Cómo uso esto para mi stop?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica el valor del pip por la distancia a tu stop: eso es lo que pierdes si te sacan. Para elegir el lotaje según tu riesgo usa la calculadora de lotaje en Forex o la de tamaño de posición en futuros."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#trading">Trading</a></div>
+<div class="hero"><div><h1>Calculadora del valor del pip y del punto: forex, oro, índices y futuros</h1>
+<p class="lead">Saber cuánto vale cada pip o cada punto es lo primero para poner un stop con sentido: te dice cuántos dólares se mueven en tu cuenta cuando el precio se mueve. Elige el instrumento, escribe tus lotes o contratos y ve el valor al instante, también para un movimiento completo.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="pip" autocomplete="off"><div class="f"><label for="inst">Instrumento</label><div class="in"><select id="inst" name="inst"><option value="eurusd" selected>EUR/USD, GBP/USD, AUD/USD, NZD/USD</option><option value="jpy">USD/JPY, EUR/JPY, GBP/JPY (yen al final)</option><option value="usdq">USD/CAD, USD/CHF (dólar primero)</option><option value="xau">Oro XAU/USD (CFD)</option><option value="indice">Índice CFD (US30, NAS100, US500)</option><option value="gc">Futuro GC · Oro</option><option value="mgc">Futuro MGC · Micro Oro</option><option value="es">Futuro ES · S&amp;P 500</option><option value="mes">Futuro MES · Micro S&amp;P 500</option><option value="nq">Futuro NQ · Nasdaq</option><option value="mnq">Futuro MNQ · Micro Nasdaq</option><option value="cl">Futuro CL · Petróleo</option></select></div></div><div class="f"><label for="lotes">Lotes o contratos</label><div class="in"><input id="lotes" name="lotes" type="number" inputmode="decimal" step="any" value="0.5"></div></div><div class="f"><label for="mov">Movimiento del precio</label><div class="in"><input id="mov" name="mov" type="number" inputmode="decimal" step="any" value="20"><span>pips o puntos</span></div></div><div class="f"><label for="precio">Precio actual (solo pares con yen, USD/CAD o USD/CHF)</label><div class="in"><input id="precio" name="precio" type="number" inputmode="decimal" step="any" value="150"></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Pares con USD al final: 1 pip = 0,0001 y vale US$10 por lote estándar (100.000 unidades).<br>Pares con yen al final: 1 pip = 0,01; vale 1.000 yenes por lote, o sea US$ = 1.000 ÷ precio de USD/JPY.<br>USD/CAD y USD/CHF: 1 pip = 0,0001; vale US$ = 10 ÷ precio del par.<br>Oro XAU/USD (CFD de 100 onzas): 1 pip = US$0,10 de movimiento y vale US$10 por lote; un movimiento de US$1 son 10 pips.<br>Futuros: valor fijo por punto según el contrato (GC US$100, MGC US$10, ES US$50, MES US$5, NQ US$20, MNQ US$2, CL US$1.000).<br>Valor total = valor por lote o contrato × lotes; resultado de un movimiento = valor total × pips o puntos.</div>
+<h2>Ejemplo</h2>
+<p>Con 0,5 lotes de EUR/USD cada pip vale US$5 (US$10 × 0,5), así que un movimiento de 20 pips son US$100 a favor o en contra. En USD/JPY a 150, un lote estándar vale 1.000 ÷ 150 = US$6,67 por pip. En el oro con 0,10 lotes cada pip vale US$1 y un movimiento de US$1 en el precio vale US$10. Un contrato de MGC gana o pierde US$10 por punto.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué diferencia hay entre pip y punto?</summary><p>Pip es la unidad que se usa en forex (0,0001 en la mayoría de los pares y 0,01 en los pares con yen). En índices y futuros se habla de puntos: un movimiento de 1,00 en el precio.</p></details><details><summary>¿Por qué mi bróker muestra otro valor para el oro o los índices?</summary><p>Porque en los CFD cada bróker define el tamaño del contrato. En el oro lo común es 100 onzas por lote, pero hay excepciones, y en los índices varía mucho. Revisa siempre las especificaciones del símbolo en tu plataforma.</p></details><details><summary>¿Y los pares cruzados como EUR/GBP?</summary><p>El pip vale 10 unidades de la segunda moneda por lote (10 libras en EUR/GBP) y luego se pasa a dólares con el precio de GBP/USD. Esta calculadora no incluye esos pares: usa el valor que muestra tu plataforma.</p></details><details><summary>¿Cómo uso esto para mi stop?</summary><p>Multiplica el valor del pip por la distancia a tu stop: eso es lo que pierdes si te sacan. Para elegir el lotaje según tu riesgo usa la calculadora de lotaje en Forex o la de tamaño de posición en futuros.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="tamano-de-posicion-futuros.html">Tamaño de posición en futuros</a><a href="lotaje-forex.html">Lotaje en Forex</a><a href="riesgo-beneficio.html">Riesgo-beneficio (RR) y breakeven</a><a href="expectativa-matematica-trading.html">Expectativa matemática de un sistema</a><a href="recuperacion-drawdown.html">Recuperación de drawdown</a></div>
+</div></section>
+<section class="band prod" id="bitacora"><div class="wrap">
+<img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
+<div><p class="kick">Producto RACHS</p>
+<h2>Bitácora de Trading: mide tu trading como un profesional</h2>
+<p>Plantilla de Excel y Google Sheets con más de 2.000 fórmulas: anota cada operación y obtén al instante tu R, % de acierto, expectativa, profit factor, drawdown, racha de pérdidas y curva de capital. Incluye una guía PDF paso a paso.</p>
+<p><a class="cta" href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener">Obtener la bitácora por $7.990</a></p>
+<p class="note">Pago seguro con Hotmart. Garantía de 7 días. Herramienta educativa: el trading tiene riesgo.</p></div>
+</div></section><section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>

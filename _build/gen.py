@@ -238,6 +238,29 @@ CALCS = [
        ("¿Cuántas horas extra se pueden hacer?", "Como máximo 2 por día, solo para necesidades temporales de la empresa y pactadas por escrito. El pacto dura hasta 3 meses y se puede renovar."),
        ("¿Se calcula sobre el sueldo líquido?", "No. Se calcula sobre el sueldo base. Si tu sueldo base es menor que el ingreso mínimo vigente, se usa el ingreso mínimo. Las horas extra son imponibles: se les descuenta AFP, salud y cesantía."),
        ("¿El recargo siempre es 50 %?", "El 50 % es el mínimo legal. Tu contrato o un convenio puede dar un recargo mayor: cámbialo en el campo de recargo.")]),
+
+ dict(slug="valor-del-pip-forex-oro-indices", calc="pip", grupo="Trading", nombre="Valor del pip y del punto",
+  h1="Calculadora del valor del pip y del punto: forex, oro, índices y futuros",
+  corto="Cuántos dólares ganas o pierdes por cada pip o punto según el instrumento y tu lotaje.",
+  desc="Calcula cuánto vale un pip o un punto en dólares en EUR/USD, USD/JPY, oro XAU/USD, índices y futuros (GC, MGC, ES, NQ, CL) según tus lotes o contratos.",
+  inputs=[sel("inst", "Instrumento", [("eurusd", "EUR/USD, GBP/USD, AUD/USD, NZD/USD"), ("jpy", "USD/JPY, EUR/JPY, GBP/JPY (yen al final)"),
+              ("usdq", "USD/CAD, USD/CHF (dólar primero)"), ("xau", "Oro XAU/USD (CFD)"), ("indice", "Índice CFD (US30, NAS100, US500)"),
+              ("gc", "Futuro GC · Oro"), ("mgc", "Futuro MGC · Micro Oro"), ("es", "Futuro ES · S&P 500"), ("mes", "Futuro MES · Micro S&P 500"),
+              ("nq", "Futuro NQ · Nasdaq"), ("mnq", "Futuro MNQ · Micro Nasdaq"), ("cl", "Futuro CL · Petróleo")]),
+          num("lotes", "Lotes o contratos", 0.5), num("mov", "Movimiento del precio", 20, "pips o puntos"),
+          num("precio", "Precio actual (solo pares con yen, USD/CAD o USD/CHF)", 150)],
+  intro="Saber cuánto vale cada pip o cada punto es lo primero para poner un stop con sentido: te dice cuántos dólares se mueven en tu cuenta cuando el precio se mueve. Elige el instrumento, escribe tus lotes o contratos y ve el valor al instante, también para un movimiento completo.",
+  como=["Pares con USD al final: 1 pip = 0,0001 y vale US$10 por lote estándar (100.000 unidades).",
+        "Pares con yen al final: 1 pip = 0,01; vale 1.000 yenes por lote, o sea US$ = 1.000 ÷ precio de USD/JPY.",
+        "USD/CAD y USD/CHF: 1 pip = 0,0001; vale US$ = 10 ÷ precio del par.",
+        "Oro XAU/USD (CFD de 100 onzas): 1 pip = US$0,10 de movimiento y vale US$10 por lote; un movimiento de US$1 son 10 pips.",
+        "Futuros: valor fijo por punto según el contrato (GC US$100, MGC US$10, ES US$50, MES US$5, NQ US$20, MNQ US$2, CL US$1.000).",
+        "Valor total = valor por lote o contrato × lotes; resultado de un movimiento = valor total × pips o puntos."],
+  ejemplo="Con 0,5 lotes de EUR/USD cada pip vale US$5 (US$10 × 0,5), así que un movimiento de 20 pips son US$100 a favor o en contra. En USD/JPY a 150, un lote estándar vale 1.000 ÷ 150 = US$6,67 por pip. En el oro con 0,10 lotes cada pip vale US$1 y un movimiento de US$1 en el precio vale US$10. Un contrato de MGC gana o pierde US$10 por punto.",
+  faq=[("¿Qué diferencia hay entre pip y punto?", "Pip es la unidad que se usa en forex (0,0001 en la mayoría de los pares y 0,01 en los pares con yen). En índices y futuros se habla de puntos: un movimiento de 1,00 en el precio."),
+       ("¿Por qué mi bróker muestra otro valor para el oro o los índices?", "Porque en los CFD cada bróker define el tamaño del contrato. En el oro lo común es 100 onzas por lote, pero hay excepciones, y en los índices varía mucho. Revisa siempre las especificaciones del símbolo en tu plataforma."),
+       ("¿Y los pares cruzados como EUR/GBP?", "El pip vale 10 unidades de la segunda moneda por lote (10 libras en EUR/GBP) y luego se pasa a dólares con el precio de GBP/USD. Esta calculadora no incluye esos pares: usa el valor que muestra tu plataforma."),
+       ("¿Cómo uso esto para mi stop?", "Multiplica el valor del pip por la distancia a tu stop: eso es lo que pierdes si te sacan. Para elegir el lotaje según tu riesgo usa la calculadora de lotaje en Forex o la de tamaño de posición en futuros.")]),
 ]
 
 def field(f):
@@ -394,6 +417,22 @@ APPS = [
        ("¿Qué aprenden los niños?", "Que el precio debe ser mayor que el costo, que ganancia es ingresos menos gastos, que preparar de más hace perder dinero y que un precio muy alto espanta a los clientes."),
        ("¿Sirve para la sala de clases?", "Sí. Se puede jugar en el proyector decidiendo entre todo el curso, y el libro de cuentas para imprimir trae una tabla y preguntas para conversar."),
        ("¿Pide datos o tiene anuncios?", "No. No hay anuncios ni registro. Solo se guarda tu récord en este navegador.")]),
+
+ dict(slug="pivotes-fibonacci-trading", grupo="Trading", nombre="Pivotes y retrocesos de Fibonacci",
+  h1="Pivotes y retrocesos de Fibonacci: niveles para tu gráfico",
+  corto="Calcula los puntos pivote del día (clásicos, Fibonacci, Camarilla, Woodie) y los retrocesos de Fibonacci, con dibujo y para copiar.",
+  desc="Calcula pivotes del día (clásicos, Fibonacci, Camarilla y Woodie) y retrocesos y extensiones de Fibonacci para oro, índices o forex, y cópialos al gráfico.",
+  intro="Antes de abrir el gráfico conviene tener marcados los niveles donde el precio suele reaccionar. Con el máximo, el mínimo y el cierre de ayer obtienes los pivotes del día; con el inicio y el fin de un movimiento, sus retrocesos de Fibonacci. Si escribes el precio actual, la app te dice entre qué niveles está.",
+  como=["Pivote clásico: P = (máximo + mínimo + cierre) ÷ 3. R1 = 2P − mínimo; S1 = 2P − máximo; R2 = P + rango; S2 = P − rango; R3 = máximo + 2 × (P − mínimo); S3 = mínimo − 2 × (máximo − P). Rango = máximo − mínimo.",
+        "Pivotes Fibonacci: el mismo P, y los niveles a 38,2 %, 61,8 % y 100 % del rango por encima (R1 a R3) y por debajo (S1 a S3).",
+        "Camarilla: los niveles salen del cierre: cierre ± rango × 1,1 ÷ 12, ÷ 6, ÷ 4 y ÷ 2 (R1 a R4 y S1 a S4).",
+        "Woodie: igual que el clásico, pero el pivote le da doble peso al cierre: P = (máximo + mínimo + 2 × cierre) ÷ 4.",
+        "Retroceso de Fibonacci: nivel = B − (B − A) × porcentaje, con 23,6 %, 38,2 %, 50 %, 61,8 % y 78,6 %. Extensiones: A + (B − A) × 1,272 y × 1,618."],
+  ejemplo="Si ayer el oro hizo máximo 4.250, mínimo 4.180 y cerró en 4.230, el pivote clásico es (4.250 + 4.180 + 4.230) ÷ 3 = 4.220. Las resistencias quedan en 4.260, 4.290 y 4.330, y los soportes en 4.190, 4.150 y 4.120. Si el precio subió de 4.100 (A) a 4.300 (B), los retrocesos son 4.252,80 (23,6 %), 4.223,60 (38,2 %), 4.200 (50 %), 4.176,40 (61,8 %) y 4.142,80 (78,6 %), y las extensiones 4.354,40 y 4.423,60.",
+  faq=[("¿Qué máximo, mínimo y cierre uso?", "Los del día anterior completo según el horario de tu gráfico. En futuros muchos usan la sesión completa; en forex, el cierre de Nueva York. Lo importante es usar siempre el mismo criterio."),
+       ("¿Cuál tipo de pivote es mejor?", "Ninguno es mejor en todos los casos. El clásico es el más usado; Camarilla da niveles más cercanos al precio, pensados para el día. Prueba uno, anótalo en tu bitácora y mide cómo reacciona el precio."),
+       ("¿Cómo elijo A y B en Fibonacci?", "A es donde empezó el movimiento (un mínimo claro si sube, un máximo claro si baja) y B donde terminó. Si el precio supera A en sentido contrario, el movimiento se anuló y hay que medir otro."),
+       ("¿Los niveles aseguran que el precio rebote?", "No. Son zonas donde muchos traders miran el precio, no señales seguras. Úsalos para planificar entradas, stops y objetivos, siempre con un riesgo definido.")]),
 ]
 
 def app_page(a):
