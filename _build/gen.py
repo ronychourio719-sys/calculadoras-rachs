@@ -261,6 +261,24 @@ CALCS = [
        ("¿Por qué mi bróker muestra otro valor para el oro o los índices?", "Porque en los CFD cada bróker define el tamaño del contrato. En el oro lo común es 100 onzas por lote, pero hay excepciones, y en los índices varía mucho. Revisa siempre las especificaciones del símbolo en tu plataforma."),
        ("¿Y los pares cruzados como EUR/GBP?", "El pip vale 10 unidades de la segunda moneda por lote (10 libras en EUR/GBP) y luego se pasa a dólares con el precio de GBP/USD. Esta calculadora no incluye esos pares: usa el valor que muestra tu plataforma."),
        ("¿Cómo uso esto para mi stop?", "Multiplica el valor del pip por la distancia a tu stop: eso es lo que pierdes si te sacan. Para elegir el lotaje según tu riesgo usa la calculadora de lotaje en Forex o la de tamaño de posición en futuros.")]),
+ dict(slug="objetivo-cuenta-de-fondeo", calc="fondeo", grupo="Trading", nombre="Objetivo de cuenta de fondeo",
+  h1="Calculadora del objetivo de tu cuenta de fondeo: cuánto ganar por día",
+  corto="Cuánto te falta para el objetivo de tu evaluación y cuánto necesitas ganar por día, en dólares, en % y en R.",
+  desc="Calcula cuánto te falta para pasar tu cuenta de fondeo y cuánto ganar por día según tus días de trading, tu riesgo por operación y el límite de pérdida diaria.",
+  inputs=[num("cuenta", "Tamaño de la cuenta", 50000, "USD"), num("obj", "Objetivo de ganancia de la evaluación", 6, "%"),
+          num("actual", "Ganancia que ya llevas (negativo si vas perdiendo)", 1000, "USD"), num("dias", "Días de trading que quieres usar", 10, "días", "1"),
+          num("limite", "Límite de pérdida diaria", 2, "%"), num("riesgo", "Riesgo por operación", 0.5, "%")],
+  intro="En una evaluación de fondeo la presión por llegar al objetivo lleva a muchos traders a arriesgar de más y perder la cuenta. Esta calculadora pone la meta en tamaño diario: cuánto te falta, cuánto tendrías que ganar cada día y qué tan exigente es eso comparado con tu riesgo y con el límite de pérdida diaria.",
+  como=["Meta en dólares = tamaño de la cuenta × objetivo %.", "Te falta = meta − ganancia que ya llevas.",
+        "Ganancia diaria necesaria = lo que falta ÷ días de trading que quieres usar.",
+        "En R = ganancia diaria ÷ riesgo por operación en dólares (cuenta × riesgo %).",
+        "Meta diaria vs. límite = ganancia diaria ÷ límite de pérdida diaria en dólares. Si pasa del 50 %, la meta es muy exigente."],
+  ejemplo="Con una cuenta de US$50.000 y un objetivo de 6 %, la meta es US$3.000. Si ya llevas US$1.000, te faltan US$2.000; repartidos en 10 días son US$200 por día, el 0,4 % de la cuenta. Con un riesgo de 0,5 % (US$250) por operación eso es 0,8 R al día, y equivale al 20 % de tu límite de pérdida diaria de US$1.000.",
+  faq=[("¿Qué objetivo y qué límites pongo?", "Los de tu evaluación. Cambian según la empresa y el tipo de cuenta (por ejemplo, objetivos de 6 % a 10 % y límites diarios de 2 % a 5 %), y a veces se calculan sobre el saldo del inicio del día o sobre el máximo alcanzado. Revisa las reglas en la página de tu empresa de fondeo."),
+       ("¿Cuántos días conviene ponerme?", "Los suficientes para que la meta diaria sea menos de 1 R y una parte pequeña de tu límite diario. Si tu evaluación no tiene plazo, no hay apuro: muchos días con poco riesgo es más seguro que pocos días con mucho riesgo."),
+       ("¿Qué es R?", "R es lo que arriesgas en una operación (la distancia a tu stop × tu tamaño). Si arriesgas US$250 y ganas US$500, ganaste 2 R. Pensar en R te ayuda a ver si la meta diaria es realista para tu sistema."),
+       ("¿Esto asegura que voy a pasar la evaluación?", "No. Solo ordena los números. El resultado depende de tu sistema y de tu disciplina; el trading tiene riesgo y ningún día de ganancia está garantizado.")]),
+
 ]
 
 def field(f):
@@ -433,6 +451,21 @@ APPS = [
        ("¿Cuál tipo de pivote es mejor?", "Ninguno es mejor en todos los casos. El clásico es el más usado; Camarilla da niveles más cercanos al precio, pensados para el día. Prueba uno, anótalo en tu bitácora y mide cómo reacciona el precio."),
        ("¿Cómo elijo A y B en Fibonacci?", "A es donde empezó el movimiento (un mínimo claro si sube, un máximo claro si baja) y B donde terminó. Si el precio supera A en sentido contrario, el movimiento se anuló y hay que medir otro."),
        ("¿Los niveles aseguran que el precio rebote?", "No. Son zonas donde muchos traders miran el precio, no señales seguras. Úsalos para planificar entradas, stops y objetivos, siempre con un riesgo definido.")]),
+ dict(slug="presupuesto-50-30-20", grupo="Finanzas", nombre="Presupuesto mensual 50/30/20",
+  h1="Presupuesto mensual 50/30/20: reparte tu sueldo con un gráfico",
+  corto="Anota tu ingreso y tus gastos, sepáralos en necesidades, gustos y ahorro, y mira con un gráfico si cumples la regla 50/30/20.",
+  desc="Arma gratis tu presupuesto con la regla 50/30/20: anota tu sueldo y tus gastos, sepáralos en necesidades, gustos y ahorro, y mira en un gráfico dónde ajustar.",
+  intro="La regla 50/30/20 es una forma simple de ordenar el sueldo: la mitad para lo necesario, un 30 % para gustos y un 20 % para ahorrar o pagar deudas. Escribe lo que te llega cada mes y tus gastos, elige a qué grupo pertenece cada uno y la app te muestra cuánto llevas en cada parte, cuánto te queda sin asignar y dónde conviene ajustar.",
+  como=["Ingreso líquido = lo que te llega al mes después de descuentos (sueldo líquido, boletas, otros ingresos).",
+        "Necesidades: lo que no puedes dejar de pagar (arriendo o dividendo, comida, cuentas, transporte, salud, colegio).",
+        "Gustos: lo que podrías recortar si hace falta (salidas, suscripciones, ropa que no es urgente, viajes).",
+        "Ahorro y deudas: ahorro, fondo de emergencia, inversión y pagos de deudas por sobre el mínimo.",
+        "Meta de cada grupo = ingreso × su porcentaje (50 %, 30 % y 20 % en la regla clásica). Sin asignar = ingreso − todos los gastos."],
+  ejemplo="Con $1.000.000 líquidos, la regla 50/30/20 da $500.000 para necesidades, $300.000 para gustos y $200.000 para ahorro. Si tus necesidades suman $650.000 (65 %), tus gustos $115.000 (11,5 %) y ahorras $80.000 (8 %), te quedan $155.000 sin asignar. Tus necesidades se pasan por $150.000; si mandas los $155.000 sin asignar al ahorro, llegas a 23,5 %.",
+  faq=[("¿Qué pasa si mi arriendo se lleva más de la mitad?", "Es muy común en Chile. Usa la regla 60/20/20 o 70/20/10 mientras tanto y trata de ahorrar aunque sea un poco cada mes. Lo importante es que el total no supere tu ingreso."),
+       ("¿Las deudas van en necesidades o en ahorro?", "La cuota mínima que estás obligado a pagar puedes ponerla en necesidades. Lo que pagas de más para salir antes de la deuda va en ahorro y deudas, porque mejora tu futuro igual que ahorrar."),
+       ("¿Y si mi ingreso cambia cada mes?", "Arma el presupuesto con un mes bajo, no con el mejor. Lo que entre de más en los meses buenos mándalo a ahorro o a un fondo de emergencia."),
+       ("¿Dónde se guardan mis datos?", "Solo en tu navegador, para que no los pierdas al cerrar la página. No se envían a ninguna parte. Usa «Empezar en blanco» para borrar el ejemplo.")]),
 ]
 
 def app_page(a):

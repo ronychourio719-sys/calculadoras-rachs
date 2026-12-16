@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presupuesto mensual 50/30/20 | App gratis</title>
+<meta name="claude:search" content="App web gratis: presupuesto mensual 50/30/20. Arma gratis tu presupuesto con la regla 50/30/20: anota tu sueldo y tus gastos, sepáralos en necesidades, gustos y ahorro, y mira en un gráfico dónde ajustar.">
+<meta name="description" content="Arma gratis tu presupuesto con la regla 50/30/20: anota tu sueldo y tus gastos, sepáralos en necesidades, gustos y ahorro, y mira en un gráfico dónde ajustar.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/presupuesto-50-30-20.html">
+<meta property="og:title" content="Presupuesto mensual 50/30/20 | App gratis">
+<meta property="og:description" content="Arma gratis tu presupuesto con la regla 50/30/20: anota tu sueldo y tus gastos, sepáralos en necesidades, gustos y ahorro, y mira en un gráfico dónde ajustar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si mi arriendo se lleva más de la mitad?", "acceptedAnswer": {"@type": "Answer", "text": "Es muy común en Chile. Usa la regla 60/20/20 o 70/20/10 mientras tanto y trata de ahorrar aunque sea un poco cada mes. Lo importante es que el total no supere tu ingreso."}}, {"@type": "Question", "name": "¿Las deudas van en necesidades o en ahorro?", "acceptedAnswer": {"@type": "Answer", "text": "La cuota mínima que estás obligado a pagar puedes ponerla en necesidades. Lo que pagas de más para salir antes de la deuda va en ahorro y deudas, porque mejora tu futuro igual que ahorrar."}}, {"@type": "Question", "name": "¿Y si mi ingreso cambia cada mes?", "acceptedAnswer": {"@type": "Answer", "text": "Arma el presupuesto con un mes bajo, no con el mejor. Lo que entre de más en los meses buenos mándalo a ahorro o a un fondo de emergencia."}}, {"@type": "Question", "name": "¿Dónde se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "Solo en tu navegador, para que no los pierdas al cerrar la página. No se envían a ninguna parte. Usa «Empezar en blanco» para borrar el ejemplo."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Presupuesto mensual 50/30/20: reparte tu sueldo con un gráfico</h1>
+<p class="lead">La regla 50/30/20 es una forma simple de ordenar el sueldo: la mitad para lo necesario, un 30 % para gustos y un 20 % para ahorrar o pagar deudas. Escribe lo que te llega cada mes y tus gastos, elige a qué grupo pertenece cada uno y la app te muestra cuánto llevas en cada parte, cuánto te queda sin asignar y dónde conviene ajustar.</p>
+<div class="calc app" data-app="presupuesto-50-30-20"><form id="psf" autocomplete="off">
+<div class="f"><label for="psing">Ingreso líquido del mes (lo que te llega)</label><div class="in"><input id="psing" name="ing" type="number" inputmode="numeric" step="any" min="0" value="1000000"><span>CLP</span></div></div>
+<div class="f"><label for="psregla">Regla que quieres seguir</label><div class="in"><select id="psregla" name="regla"><option value="50-30-20">50/30/20 (la clásica)</option><option value="60-20-20">60/20/20 (arriendo caro)</option><option value="70-20-10">70/20/10 (mes apretado)</option><option value="50-20-30">50/20/30 (ahorro fuerte)</option></select></div></div>
+</form>
+<div class="ps-guia"><span><b class="ps-c n">🏠 Necesidades</b> lo que no puedes dejar de pagar</span><span><b class="ps-c g">🎉 Gustos</b> lo que podrías recortar</span><span><b class="ps-c a">💰 Ahorro y deudas</b> tu futuro</span></div>
+<div class="ps-lista" id="pslista"></div>
+<div class="ps-btns"><button type="button" id="psadd" class="ps-prim">➕ Agregar gasto</button><button type="button" id="pscopy">📋 Copiar resumen</button><button type="button" id="psvacio">🧹 Empezar en blanco</button><button type="button" id="psreset">Restablecer ejemplo</button></div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="psbig">—</strong><span id="pssub"></span></div>
+<canvas id="pscv" class="appcv" aria-label="Gráfico de cómo se reparte tu ingreso"></canvas>
+<p class="appleg"><span><i style="background:#8fb8ff"></i>necesidades</span><span><i style="background:#f59ac0"></i>gustos</span><span><i style="background:#4fd08c"></i>ahorro y deudas</span><span><i style="background:#5a5e66"></i>sin asignar</span><span>anillo de afuera: tu mes · de adentro: la regla</span></p>
+<div class="ps-cats" id="pscats"></div>
+<p class="msg" id="psmsg"></p>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Ingreso líquido = lo que te llega al mes después de descuentos (sueldo líquido, boletas, otros ingresos).<br>Necesidades: lo que no puedes dejar de pagar (arriendo o dividendo, comida, cuentas, transporte, salud, colegio).<br>Gustos: lo que podrías recortar si hace falta (salidas, suscripciones, ropa que no es urgente, viajes).<br>Ahorro y deudas: ahorro, fondo de emergencia, inversión y pagos de deudas por sobre el mínimo.<br>Meta de cada grupo = ingreso × su porcentaje (50 %, 30 % y 20 % en la regla clásica). Sin asignar = ingreso − todos los gastos.</div>
+<h2>Ejemplo</h2>
+<p>Con $1.000.000 líquidos, la regla 50/30/20 da $500.000 para necesidades, $300.000 para gustos y $200.000 para ahorro. Si tus necesidades suman $650.000 (65 %), tus gustos $115.000 (11,5 %) y ahorras $80.000 (8 %), te quedan $155.000 sin asignar. Tus necesidades se pasan por $150.000; si mandas los $155.000 sin asignar al ahorro, llegas a 23,5 %.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué pasa si mi arriendo se lleva más de la mitad?</summary><p>Es muy común en Chile. Usa la regla 60/20/20 o 70/20/10 mientras tanto y trata de ahorrar aunque sea un poco cada mes. Lo importante es que el total no supere tu ingreso.</p></details><details><summary>¿Las deudas van en necesidades o en ahorro?</summary><p>La cuota mínima que estás obligado a pagar puedes ponerla en necesidades. Lo que pagas de más para salir antes de la deuda va en ahorro y deudas, porque mejora tu futuro igual que ahorrar.</p></details><details><summary>¿Y si mi ingreso cambia cada mes?</summary><p>Arma el presupuesto con un mes bajo, no con el mejor. Lo que entre de más en los meses buenos mándalo a ahorro o a un fondo de emergencia.</p></details><details><summary>¿Dónde se guardan mis datos?</summary><p>Solo en tu navegador, para que no los pierdas al cerrar la página. No se envían a ninguna parte. Usa «Empezar en blanco» para borrar el ejemplo.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/presupuesto-50-30-20.js"></script>
+</body>
+</html>

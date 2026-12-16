@@ -1,0 +1,14 @@
+<form id="psf" autocomplete="off">
+<div class="f"><label for="psing">Ingreso líquido del mes (lo que te llega)</label><div class="in"><input id="psing" name="ing" type="number" inputmode="numeric" step="any" min="0" value="1000000"><span>CLP</span></div></div>
+<div class="f"><label for="psregla">Regla que quieres seguir</label><div class="in"><select id="psregla" name="regla"><option value="50-30-20">50/30/20 (la clásica)</option><option value="60-20-20">60/20/20 (arriendo caro)</option><option value="70-20-10">70/20/10 (mes apretado)</option><option value="50-20-30">50/20/30 (ahorro fuerte)</option></select></div></div>
+</form>
+<div class="ps-guia"><span><b class="ps-c n">🏠 Necesidades</b> lo que no puedes dejar de pagar</span><span><b class="ps-c g">🎉 Gustos</b> lo que podrías recortar</span><span><b class="ps-c a">💰 Ahorro y deudas</b> tu futuro</span></div>
+<div class="ps-lista" id="pslista"></div>
+<div class="ps-btns"><button type="button" id="psadd" class="ps-prim">➕ Agregar gasto</button><button type="button" id="pscopy">📋 Copiar resumen</button><button type="button" id="psvacio">🧹 Empezar en blanco</button><button type="button" id="psreset">Restablecer ejemplo</button></div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="psbig">—</strong><span id="pssub"></span></div>
+<canvas id="pscv" class="appcv" aria-label="Gráfico de cómo se reparte tu ingreso"></canvas>
+<p class="appleg"><span><i style="background:#8fb8ff"></i>necesidades</span><span><i style="background:#f59ac0"></i>gustos</span><span><i style="background:#4fd08c"></i>ahorro y deudas</span><span><i style="background:#5a5e66"></i>sin asignar</span><span>anillo de afuera: tu mes · de adentro: la regla</span></p>
+<div class="ps-cats" id="pscats"></div>
+<p class="msg" id="psmsg"></p>
+</div>

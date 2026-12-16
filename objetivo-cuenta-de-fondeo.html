@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objetivo de cuenta de fondeo | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de objetivo de cuenta de fondeo. Calcula cuánto te falta para pasar tu cuenta de fondeo y cuánto ganar por día según tus días de trading, tu riesgo por operación y el límite de pérdida diaria. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula cuánto te falta para pasar tu cuenta de fondeo y cuánto ganar por día según tus días de trading, tu riesgo por operación y el límite de pérdida diaria.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/objetivo-cuenta-de-fondeo.html">
+<meta property="og:title" content="Objetivo de cuenta de fondeo | Calculadora gratis">
+<meta property="og:description" content="Calcula cuánto te falta para pasar tu cuenta de fondeo y cuánto ganar por día según tus días de trading, tu riesgo por operación y el límite de pérdida diaria.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué objetivo y qué límites pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Los de tu evaluación. Cambian según la empresa y el tipo de cuenta (por ejemplo, objetivos de 6 % a 10 % y límites diarios de 2 % a 5 %), y a veces se calculan sobre el saldo del inicio del día o sobre el máximo alcanzado. Revisa las reglas en la página de tu empresa de fondeo."}}, {"@type": "Question", "name": "¿Cuántos días conviene ponerme?", "acceptedAnswer": {"@type": "Answer", "text": "Los suficientes para que la meta diaria sea menos de 1 R y una parte pequeña de tu límite diario. Si tu evaluación no tiene plazo, no hay apuro: muchos días con poco riesgo es más seguro que pocos días con mucho riesgo."}}, {"@type": "Question", "name": "¿Qué es R?", "acceptedAnswer": {"@type": "Answer", "text": "R es lo que arriesgas en una operación (la distancia a tu stop × tu tamaño). Si arriesgas US$250 y ganas US$500, ganaste 2 R. Pensar en R te ayuda a ver si la meta diaria es realista para tu sistema."}}, {"@type": "Question", "name": "¿Esto asegura que voy a pasar la evaluación?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo ordena los números. El resultado depende de tu sistema y de tu disciplina; el trading tiene riesgo y ningún día de ganancia está garantizado."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#trading">Trading</a></div>
+<div class="hero"><div><h1>Calculadora del objetivo de tu cuenta de fondeo: cuánto ganar por día</h1>
+<p class="lead">En una evaluación de fondeo la presión por llegar al objetivo lleva a muchos traders a arriesgar de más y perder la cuenta. Esta calculadora pone la meta en tamaño diario: cuánto te falta, cuánto tendrías que ganar cada día y qué tan exigente es eso comparado con tu riesgo y con el límite de pérdida diaria.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="fondeo" autocomplete="off"><div class="f"><label for="cuenta">Tamaño de la cuenta</label><div class="in"><input id="cuenta" name="cuenta" type="number" inputmode="decimal" step="any" value="50000"><span>USD</span></div></div><div class="f"><label for="obj">Objetivo de ganancia de la evaluación</label><div class="in"><input id="obj" name="obj" type="number" inputmode="decimal" step="any" value="6"><span>%</span></div></div><div class="f"><label for="actual">Ganancia que ya llevas (negativo si vas perdiendo)</label><div class="in"><input id="actual" name="actual" type="number" inputmode="decimal" step="any" value="1000"><span>USD</span></div></div><div class="f"><label for="dias">Días de trading que quieres usar</label><div class="in"><input id="dias" name="dias" type="number" inputmode="decimal" step="1" value="10"><span>días</span></div></div><div class="f"><label for="limite">Límite de pérdida diaria</label><div class="in"><input id="limite" name="limite" type="number" inputmode="decimal" step="any" value="2"><span>%</span></div></div><div class="f"><label for="riesgo">Riesgo por operación</label><div class="in"><input id="riesgo" name="riesgo" type="number" inputmode="decimal" step="any" value="0.5"><span>%</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Meta en dólares = tamaño de la cuenta × objetivo %.<br>Te falta = meta − ganancia que ya llevas.<br>Ganancia diaria necesaria = lo que falta ÷ días de trading que quieres usar.<br>En R = ganancia diaria ÷ riesgo por operación en dólares (cuenta × riesgo %).<br>Meta diaria vs. límite = ganancia diaria ÷ límite de pérdida diaria en dólares. Si pasa del 50 %, la meta es muy exigente.</div>
+<h2>Ejemplo</h2>
+<p>Con una cuenta de US$50.000 y un objetivo de 6 %, la meta es US$3.000. Si ya llevas US$1.000, te faltan US$2.000; repartidos en 10 días son US$200 por día, el 0,4 % de la cuenta. Con un riesgo de 0,5 % (US$250) por operación eso es 0,8 R al día, y equivale al 20 % de tu límite de pérdida diaria de US$1.000.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué objetivo y qué límites pongo?</summary><p>Los de tu evaluación. Cambian según la empresa y el tipo de cuenta (por ejemplo, objetivos de 6 % a 10 % y límites diarios de 2 % a 5 %), y a veces se calculan sobre el saldo del inicio del día o sobre el máximo alcanzado. Revisa las reglas en la página de tu empresa de fondeo.</p></details><details><summary>¿Cuántos días conviene ponerme?</summary><p>Los suficientes para que la meta diaria sea menos de 1 R y una parte pequeña de tu límite diario. Si tu evaluación no tiene plazo, no hay apuro: muchos días con poco riesgo es más seguro que pocos días con mucho riesgo.</p></details><details><summary>¿Qué es R?</summary><p>R es lo que arriesgas en una operación (la distancia a tu stop × tu tamaño). Si arriesgas US$250 y ganas US$500, ganaste 2 R. Pensar en R te ayuda a ver si la meta diaria es realista para tu sistema.</p></details><details><summary>¿Esto asegura que voy a pasar la evaluación?</summary><p>No. Solo ordena los números. El resultado depende de tu sistema y de tu disciplina; el trading tiene riesgo y ningún día de ganancia está garantizado.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="tamano-de-posicion-futuros.html">Tamaño de posición en futuros</a><a href="lotaje-forex.html">Lotaje en Forex</a><a href="riesgo-beneficio.html">Riesgo-beneficio (RR) y breakeven</a><a href="expectativa-matematica-trading.html">Expectativa matemática de un sistema</a><a href="recuperacion-drawdown.html">Recuperación de drawdown</a></div>
+</div></section>
+<section class="band prod" id="bitacora"><div class="wrap">
+<img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
+<div><p class="kick">Producto RACHS</p>
+<h2>Bitácora de Trading: mide tu trading como un profesional</h2>
+<p>Plantilla de Excel y Google Sheets con más de 2.000 fórmulas: anota cada operación y obtén al instante tu R, % de acierto, expectativa, profit factor, drawdown, racha de pérdidas y curva de capital. Incluye una guía PDF paso a paso.</p>
+<p><a class="cta" href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener">Obtener la bitácora por $7.990</a></p>
+<p class="note">Pago seguro con Hotmart. Garantía de 7 días. Herramienta educativa: el trading tiene riesgo.</p></div>
+</div></section><section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>

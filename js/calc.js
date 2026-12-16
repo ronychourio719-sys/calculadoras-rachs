@@ -229,6 +229,26 @@ const C = {
         : fut ? ['Valores del contrato fijados por la bolsa (CME). La ganancia o pérdida real descuenta comisiones.', '']
         : it.px ? ['Como tu cuenta está en dólares, el valor del pip cambia un poco cuando cambia el precio del par.', '']
         : ['Cuentas en dólares. Si tu cuenta está en otra moneda, el valor se convierte al tipo de cambio del momento.', '']};
+  },
+  fondeo(v) {
+    if (!(v.cuenta > 0)) return {big: ['—', ''], msg: ['Escribe el tamaño de la cuenta (por ejemplo 50000).', 'bad']};
+    if (!(v.obj > 0)) return {big: ['—', ''], msg: ['Escribe el objetivo de ganancia en % que pide tu evaluación (por ejemplo 6).', 'bad']};
+    if (!(v.dias >= 1)) return {big: ['—', ''], msg: ['Escribe en cuántos días de trading quieres llegar al objetivo (1 o más).', 'bad']};
+    const dias = Math.floor(v.dias), act = Number.isFinite(v.actual) ? v.actual : 0;
+    const meta = v.cuenta * v.obj / 100, falta = meta - act, avance = Math.max(0, Math.min(1, act / meta));
+    const limite = v.limite > 0 ? v.cuenta * v.limite / 100 : NaN, riesgo = v.riesgo > 0 ? v.cuenta * v.riesgo / 100 : NaN;
+    if (falta <= 0) return {big: [usd(0), 'te falta: ya llegaste al objetivo'], rows: [['Meta de ganancia', usd(meta)], ['Llevas', usd(act) + ' (' + pct(act / v.cuenta, 2) + ')']],
+      bars: [['Avance', 1, pct(act / meta, 0)]], msg: ['¡Objetivo cumplido! Revisa si tu evaluación pide un mínimo de días operados y no arriesgues de más para «asegurar»: una mala operación todavía puede romper la regla de pérdida diaria o máxima.', 'good']};
+    const diaria = falta / dias, rows = [['Meta de ganancia', usd(meta) + ' (' + n(v.obj, 2) + ' %)'], ['Te falta', usd(falta)],
+      ['Ganancia diaria necesaria', pct(diaria / v.cuenta, 2) + ' de la cuenta']];
+    if (riesgo > 0) rows.push(['En R por día (riesgo ' + usd(riesgo) + ')', n(diaria / riesgo, 2) + ' R']);
+    if (limite > 0) rows.push(['Límite de pérdida diaria', usd(limite)]);
+    const bars = [['Avance', avance, pct(act / meta, 0)]];
+    if (limite > 0) bars.push(['Meta diaria vs. límite', Math.min(1, diaria / limite), pct(diaria / limite, 0)]);
+    let msg = ['Cada empresa de fondeo tiene sus propias reglas (objetivo, pérdida diaria, pérdida máxima y días mínimos): revísalas en su página antes de operar.', ''];
+    if ((limite > 0 && diaria > limite * .5) || (riesgo > 0 && diaria / riesgo > 1.5))
+      msg = ['Exiges mucho por día: para lograrlo tendrías que arriesgar fuerte y te acercas al límite de pérdida diaria. Si tu evaluación no tiene plazo, dale más días; ir apurado es la forma más común de perder la cuenta.', 'bad'];
+    return {big: [usd(diaria), 'por día durante ' + dias + (dias === 1 ? ' día' : ' días')], rows, bars, msg};
   }
 };
 globalThis.RACHS_C = C;

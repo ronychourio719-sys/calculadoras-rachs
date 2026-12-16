@@ -48,7 +48,7 @@ Se hacen en orden, 2 por vez.
 - [x] APV régimen A y B (bonificación fiscal 15 % vs. rebaja de impuesto)
 - [x] Horas extra Chile (recargo 50 %)
 - [x] Valor del pip / punto por instrumento (forex, oro, índices)
-- [ ] Objetivo de cuenta de fondeo (días y ganancia diaria necesaria)
+- [x] Objetivo de cuenta de fondeo (días y ganancia diaria necesaria)
 - [ ] Conversor dólar a pesos chilenos (valor editable)
 - [ ] Descuento y precio final
 - [ ] Ahorro para una meta (cuánto ahorrar al mes)
@@ -114,7 +114,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Calculadora de notas Chile (promedio de notas 1 a 7 y nota necesaria para aprobar)
 - [x] Mi primer negocio: juego de la limonada para niños (precio, costos, clima, ganancia)
 - [x] Pivotes y retrocesos de Fibonacci (niveles para el gráfico)
-- [ ] Presupuesto mensual 50/30/20 con gráfico
+- [x] Presupuesto mensual 50/30/20 con gráfico
 - [ ] Entrenador de tablas de multiplicar con cronómetro y récord
 - [ ] Estadística fácil: promedio, mediana, moda y desviación de una lista de números
 - [ ] ¿Vale la pena esta operación? Juego para entrenar el riesgo-beneficio
