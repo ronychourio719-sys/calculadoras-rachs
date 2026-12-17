@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablas de multiplicar con cronómetro | App gratis</title>
+<meta name="claude:search" content="App web gratis: tablas de multiplicar con cronómetro. Juego gratis para practicar las tablas de multiplicar del 1 al 10: contra reloj, 20 preguntas o sin apuro, con récord, mapa de avance y hojas para imprimir.">
+<meta name="description" content="Juego gratis para practicar las tablas de multiplicar del 1 al 10: contra reloj, 20 preguntas o sin apuro, con récord, mapa de avance y hojas para imprimir.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/tablas-de-multiplicar-cronometro.html">
+<meta property="og:title" content="Tablas de multiplicar con cronómetro | App gratis">
+<meta property="og:description" content="Juego gratis para practicar las tablas de multiplicar del 1 al 10: contra reloj, 20 preguntas o sin apuro, con récord, mapa de avance y hojas para imprimir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Página para niños: NUNCA poner anuncios aquí -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Para qué edad es?", "acceptedAnswer": {"@type": "Answer", "text": "Para niños de 7 a 11 años, desde que empiezan a aprender las tablas en 2º o 3º básico. Los más pequeños pueden empezar con las tablas del 1, 2, 5 y 10 en la práctica tranquila."}}, {"@type": "Question", "name": "¿Cómo lo uso en la sala de clases?", "acceptedAnswer": {"@type": "Answer", "text": "Proyéctalo en pantalla completa y deja que el curso responda en voz alta, o haz una competencia por filas en el modo contra reloj. También puedes imprimir una hoja de 30 ejercicios con las respuestas al final, o las tablas para pegar en el cuaderno."}}, {"@type": "Question", "name": "¿Conviene practicar todas las tablas juntas?", "acceptedAnswer": {"@type": "Answer", "text": "Al comienzo es mejor practicar 2 o 3 tablas a la vez. Cuando se vean verdes en el mapa, agrega otra. Practicar un poco cada día rinde más que mucho rato una sola vez."}}, {"@type": "Question", "name": "¿Pide datos o tiene anuncios?", "acceptedAnswer": {"@type": "Answer", "text": "No. No hay anuncios ni registro. El récord y el mapa se guardan solo en este navegador y se borran con el botón «Borrar mi progreso»."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Tablas de multiplicar contra el reloj: practica y bate tu récord</h1>
+<p class="lead">Elige las tablas que quieres practicar y el modo de juego. Responde con el teclado grande de la pantalla (o el del computador) y mira cuántas aciertas. Las multiplicaciones que fallas vuelven a aparecer para que las aprendas, y el mapa de las tablas te muestra cuáles ya dominas. Sin anuncios, sin registro y sin datos personales.</p>
+<div class="calc app" data-app="tablas-de-multiplicar-cronometro"><div class="kids tb">
+<div class="tb-cfg" id="tbcfg">
+<h3>1. ¿Qué tablas quieres practicar?</h3>
+<div class="tb-tablas" id="tbtablas" role="group" aria-label="Tablas a practicar"></div>
+<p class="tb-ayuda" id="tbsel" aria-live="polite"></p>
+<h3>2. ¿Cómo quieres jugar?</h3>
+<div class="tb-modos" id="tbmodos" role="group" aria-label="Modo de juego">
+<button type="button" data-m="reloj" class="on"><b>⏱️ Contra reloj</b><small>¿Cuántas aciertas en 1 minuto?</small></button>
+<button type="button" data-m="veinte"><b>🏁 20 preguntas</b><small>Lo más rápido posible. Cada error suma 5 segundos.</small></button>
+<button type="button" data-m="libre"><b>🐢 Práctica tranquila</b><small>Sin reloj. Terminas cuando quieras.</small></button>
+</div>
+<p class="tb-rec" id="tbrec"></p>
+<button type="button" id="tbgo" class="k-gran tb-go">▶️ ¡Empezar!</button>
+</div>
+<div class="tb-juego" id="tbjuego" hidden>
+<div class="tb-barra">
+<span class="tb-chip" id="tbtiempo">⏱️ 60 s</span><span class="tb-chip" id="tbpts">✅ 0</span><span class="tb-chip" id="tbracha">🔥 0</span>
+<button type="button" id="tbsnd" aria-pressed="true" title="Sonido">🔊</button>
+</div>
+<div class="k-meter"><i id="tbmeter"></i></div>
+<div class="tb-preg" id="tbpreg" aria-live="polite">3</div>
+<div class="k-fb" id="tbfb" aria-live="polite"></div>
+<div class="tb-tecl" id="tbtecl">
+<button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+<button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+<button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+<button type="button" data-k="b" class="tb-borra" aria-label="Borrar">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="ok" class="tb-ok" aria-label="Revisar">✔</button>
+</div>
+<button type="button" id="tbsalir" class="tb-salir">⏹️ Terminar</button>
+</div>
+<div class="k-fin tb-fin" id="tbfin" hidden>
+<div class="k-trofeo" id="tbtrofeo">🏆</div><h3 id="tbfintxt">¡Muy bien!</h3><p id="tbfinsub"></p>
+<div class="tb-res" id="tbres"></div>
+<div class="tb-repaso" id="tbrepaso"></div>
+<div class="tb-finbtn"><button type="button" id="tbotra" class="k-gran">🔁 Jugar otra vez</button><button type="button" id="tbcambiar" class="tb-cambiar">⚙️ Cambiar tablas o modo</button></div>
+</div>
+<details class="tb-mapa" id="tbmapawrap"><summary>🗺️ Mi mapa de las tablas</summary>
+<p>Cada cuadro es una multiplicación. Se pinta según tus respuestas en este equipo:</p>
+<p class="tb-ley"><span class="v0">sin jugar</span><span class="v1">la sabes</span><span class="v2">a veces</span><span class="v3">a repasar</span></p>
+<div class="tb-grid" id="tbgrid"></div>
+<button type="button" id="tbborrar" class="tb-borrar">🧽 Borrar mi progreso</button></details>
+<details class="k-profe"><summary>👩‍🏫 Para profesores y papás: hojas para imprimir y proyector</summary>
+<p>Imprime una hoja de 30 ejercicios con las tablas elegidas (la última página trae las respuestas) o la tabla completa para pegar en el cuaderno. En la sala, usa la pantalla completa y deja que el curso responda en voz alta.</p>
+<button type="button" id="tbhoja">🖨️ Hoja de ejercicios</button> <button type="button" id="tbtabla">🖨️ Tablas para el cuaderno</button> <button type="button" id="tbfull">📽️ Pantalla completa</button></details>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Contra reloj: tienes 1 minuto para acertar todas las que puedas. El récord es la mayor cantidad de aciertos.<br>20 preguntas: responde 20 multiplicaciones lo más rápido posible. Cada error suma 5 segundos a tu tiempo; el récord es el menor tiempo.<br>Práctica tranquila: sin reloj ni apuro. Terminas cuando quieras.<br>Cuando escribes tantas cifras como tiene la respuesta, se revisa sola. Si fallas, ves la respuesta correcta y esa multiplicación vuelve a salir 3 preguntas después.<br>Mapa de las tablas: verde si la respondiste bien siempre, amarillo si a veces te equivocas, rojo si la última vez la fallaste.<br>Los récords se guardan por modo y por grupo de tablas, solo en este equipo. Si terminas antes de tiempo, esa partida no cuenta para el récord.</div>
+<h2>Ejemplo</h2>
+<p>Una niña elige las tablas del 6, 7 y 8 en el modo 20 preguntas y termina en 52,4 segundos con 2 errores, así que su tiempo final es 52,4 + 2 × 5 = 62,4 segundos. Falló 7 × 8 y 6 × 9: la app se las vuelve a preguntar en la misma partida, las anota en «Para repasar» y las pinta de rojo en su mapa. La próxima vez que las responda bien se ponen amarillas.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Para qué edad es?</summary><p>Para niños de 7 a 11 años, desde que empiezan a aprender las tablas en 2º o 3º básico. Los más pequeños pueden empezar con las tablas del 1, 2, 5 y 10 en la práctica tranquila.</p></details><details><summary>¿Cómo lo uso en la sala de clases?</summary><p>Proyéctalo en pantalla completa y deja que el curso responda en voz alta, o haz una competencia por filas en el modo contra reloj. También puedes imprimir una hoja de 30 ejercicios con las respuestas al final, o las tablas para pegar en el cuaderno.</p></details><details><summary>¿Conviene practicar todas las tablas juntas?</summary><p>Al comienzo es mejor practicar 2 o 3 tablas a la vez. Cuando se vean verdes en el mapa, agrega otra. Practicar un poco cada día rinde más que mucho rato una sola vez.</p></details><details><summary>¿Pide datos o tiene anuncios?</summary><p>No. No hay anuncios ni registro. El récord y el mapa se guardan solo en este navegador y se borran con el botón «Borrar mi progreso».</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Gratis para colegios, escuelas y familias</h2>
+<p>Úsalo en la sala con el proyector o en las tablets, e imprime hojas de ejercicios con respuestas. Sin anuncios ni registro. ¿Eres profesor y quieres un tema nuevo? Escríbenos.</p></div>
+<div><a class="cta" href="sobre.html#contacto">Contactar</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/tablas-de-multiplicar-cronometro.js"></script>
+</body>
+</html>

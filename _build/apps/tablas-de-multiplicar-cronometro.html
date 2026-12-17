@@ -1,0 +1,45 @@
+<div class="kids tb">
+<div class="tb-cfg" id="tbcfg">
+<h3>1. ¿Qué tablas quieres practicar?</h3>
+<div class="tb-tablas" id="tbtablas" role="group" aria-label="Tablas a practicar"></div>
+<p class="tb-ayuda" id="tbsel" aria-live="polite"></p>
+<h3>2. ¿Cómo quieres jugar?</h3>
+<div class="tb-modos" id="tbmodos" role="group" aria-label="Modo de juego">
+<button type="button" data-m="reloj" class="on"><b>⏱️ Contra reloj</b><small>¿Cuántas aciertas en 1 minuto?</small></button>
+<button type="button" data-m="veinte"><b>🏁 20 preguntas</b><small>Lo más rápido posible. Cada error suma 5 segundos.</small></button>
+<button type="button" data-m="libre"><b>🐢 Práctica tranquila</b><small>Sin reloj. Terminas cuando quieras.</small></button>
+</div>
+<p class="tb-rec" id="tbrec"></p>
+<button type="button" id="tbgo" class="k-gran tb-go">▶️ ¡Empezar!</button>
+</div>
+<div class="tb-juego" id="tbjuego" hidden>
+<div class="tb-barra">
+<span class="tb-chip" id="tbtiempo">⏱️ 60 s</span><span class="tb-chip" id="tbpts">✅ 0</span><span class="tb-chip" id="tbracha">🔥 0</span>
+<button type="button" id="tbsnd" aria-pressed="true" title="Sonido">🔊</button>
+</div>
+<div class="k-meter"><i id="tbmeter"></i></div>
+<div class="tb-preg" id="tbpreg" aria-live="polite">3</div>
+<div class="k-fb" id="tbfb" aria-live="polite"></div>
+<div class="tb-tecl" id="tbtecl">
+<button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+<button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+<button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+<button type="button" data-k="b" class="tb-borra" aria-label="Borrar">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="ok" class="tb-ok" aria-label="Revisar">✔</button>
+</div>
+<button type="button" id="tbsalir" class="tb-salir">⏹️ Terminar</button>
+</div>
+<div class="k-fin tb-fin" id="tbfin" hidden>
+<div class="k-trofeo" id="tbtrofeo">🏆</div><h3 id="tbfintxt">¡Muy bien!</h3><p id="tbfinsub"></p>
+<div class="tb-res" id="tbres"></div>
+<div class="tb-repaso" id="tbrepaso"></div>
+<div class="tb-finbtn"><button type="button" id="tbotra" class="k-gran">🔁 Jugar otra vez</button><button type="button" id="tbcambiar" class="tb-cambiar">⚙️ Cambiar tablas o modo</button></div>
+</div>
+<details class="tb-mapa" id="tbmapawrap"><summary>🗺️ Mi mapa de las tablas</summary>
+<p>Cada cuadro es una multiplicación. Se pinta según tus respuestas en este equipo:</p>
+<p class="tb-ley"><span class="v0">sin jugar</span><span class="v1">la sabes</span><span class="v2">a veces</span><span class="v3">a repasar</span></p>
+<div class="tb-grid" id="tbgrid"></div>
+<button type="button" id="tbborrar" class="tb-borrar">🧽 Borrar mi progreso</button></details>
+<details class="k-profe"><summary>👩‍🏫 Para profesores y papás: hojas para imprimir y proyector</summary>
+<p>Imprime una hoja de 30 ejercicios con las tablas elegidas (la última página trae las respuestas) o la tabla completa para pegar en el cuaderno. En la sala, usa la pantalla completa y deja que el curso responda en voz alta.</p>
+<button type="button" id="tbhoja">🖨️ Hoja de ejercicios</button> <button type="button" id="tbtabla">🖨️ Tablas para el cuaderno</button> <button type="button" id="tbfull">📽️ Pantalla completa</button></details>
+</div>

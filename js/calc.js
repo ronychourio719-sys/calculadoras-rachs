@@ -249,6 +249,21 @@ const C = {
     if ((limite > 0 && diaria > limite * .5) || (riesgo > 0 && diaria / riesgo > 1.5))
       msg = ['Exiges mucho por día: para lograrlo tendrías que arriesgar fuerte y te acercas al límite de pérdida diaria. Si tu evaluación no tiene plazo, dale más días; ir apurado es la forma más común de perder la cuenta.', 'bad'];
     return {big: [usd(diaria), 'por día durante ' + dias + (dias === 1 ? ' día' : ' días')], rows, bars, msg};
+  },
+  dolar(v) {
+    if (!(v.dolar > 0)) return {big: ['—', ''], msg: ['Escribe el valor del dólar en pesos (por ejemplo 950).', 'bad']};
+    if (!(v.cant > 0)) return {big: ['—', ''], msg: ['Escribe la cantidad que quieres convertir.', 'bad']};
+    const com = Math.max(0, v.com || 0) / 100;
+    if (com >= 1) return {big: ['—', ''], msg: ['La comisión o diferencia debe ser menor que 100 %.', 'bad']};
+    const aPesos = v.modo !== 'pesos', bruto = aPesos ? v.cant * v.dolar : v.cant / v.dolar, neto = bruto * (1 - com);
+    const fmt = aPesos ? clp : usd, real = aPesos ? neto / v.cant : v.cant / neto;
+    const rows = [[aPesos ? 'Dólares que conviertes' : 'Pesos que conviertes', aPesos ? usd(v.cant) : clp(v.cant)],
+      ['Valor del dólar usado', '$' + n(v.dolar, 2)]];
+    if (com > 0) rows.push(['Comisión o diferencia (' + n(com * 100, 2) + ' %)', '−' + fmt(bruto - neto)], ['Sin comisión recibirías', fmt(bruto)], ['Tipo de cambio que te queda en la práctica', '$' + n(real, 2)]);
+    const ref = aPesos ? [1, 10, 100, 1000] : [10000, 50000, 100000, 1000000];
+    rows.push(...ref.map(x => [(aPesos ? usd(x) : clp(x)) + ' son', aPesos ? clp(x * v.dolar * (1 - com)) : usd(x / v.dolar * (1 - com))]));
+    return {big: [fmt(neto), aPesos ? 'pesos chilenos' : 'dólares (US$)'], rows,
+      msg: ['El dólar cambia todos los días y cada casa de cambio, banco o tarjeta usa su propio valor de compra y de venta. Revisa el dólar observado en el Banco Central de Chile y el valor real que te ofrecen antes de cambiar.', '']};
   }
 };
 globalThis.RACHS_C = C;

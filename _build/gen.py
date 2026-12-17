@@ -279,6 +279,21 @@ CALCS = [
        ("¿Qué es R?", "R es lo que arriesgas en una operación (la distancia a tu stop × tu tamaño). Si arriesgas US$250 y ganas US$500, ganaste 2 R. Pensar en R te ayuda a ver si la meta diaria es realista para tu sistema."),
        ("¿Esto asegura que voy a pasar la evaluación?", "No. Solo ordena los números. El resultado depende de tu sistema y de tu disciplina; el trading tiene riesgo y ningún día de ganancia está garantizado.")]),
 
+ dict(slug="conversor-dolar-a-pesos-chilenos", calc="dolar", grupo="Chile", nombre="Conversor dólar a pesos chilenos",
+  h1="Conversor de dólar a pesos chilenos (y de pesos a dólares)",
+  corto="Pasa de dólares a pesos chilenos y de pesos a dólares con el valor del día, y mira cuánto te cobra la casa de cambio.",
+  desc="Convierte dólares a pesos chilenos y pesos a dólares con el valor del dólar que tú eliges, y calcula cuánto pierdes por la comisión de la casa de cambio.",
+  inputs=[num("cant", "Cantidad a convertir", 100), sel("modo", "Convertir", [("usd", "Dólares a pesos chilenos"), ("pesos", "Pesos chilenos a dólares")]),
+          num("dolar", "Valor del dólar (pesos por 1 US$)", 950, "CLP"), num("com", "Comisión o diferencia de la casa de cambio (opcional)", 0, "%")],
+  intro="Sirve para saber cuánto son en pesos tus ganancias en una cuenta en dólares, una compra en una tienda extranjera o el dinero para un viaje. El valor del dólar cambia cada día, por eso aquí lo escribes tú: pon el del día o el que te ofrece tu banco o casa de cambio. Si te cobran una comisión, agrégala y ves cuánto recibes de verdad.",
+  como=["Dólares a pesos: pesos = dólares × valor del dólar.", "Pesos a dólares: dólares = pesos ÷ valor del dólar.",
+        "Con comisión o diferencia: lo que recibes = resultado × (1 − comisión %).",
+        "Tipo de cambio que te queda en la práctica = lo que recibes comparado con lo que entregaste."],
+  ejemplo="Con un dólar a $950, US$100 son $95.000. Si la casa de cambio te cobra o te paga un 2 % menos, recibes $93.100: en la práctica te pagan $931 por dólar y pierdes $1.900. Al revés, $500.000 sin comisión son US$526,32.",
+  faq=[("¿Qué valor del dólar pongo?", "Para una idea general, el dólar observado del día que publica el Banco Central de Chile. Para cambiar dinero de verdad, el valor de compra o de venta que te ofrece tu banco o casa de cambio, que casi siempre es peor que el observado. El valor que trae la calculadora es solo un ejemplo: cámbialo."),
+       ("¿Por qué el banco me da menos pesos que el dólar observado?", "Porque compra dólares más barato de lo que los vende: esa diferencia es su ganancia. Escríbela como comisión para ver cuánto pierdes en el cambio."),
+       ("¿Sirve para compras con tarjeta en el extranjero?", "Sí, como estimación. La tarjeta usa el tipo de cambio de su emisor del día en que se factura la compra y puede sumar comisiones; revisa el valor en tu estado de cuenta."),
+       ("¿Sirve para mis ganancias en una cuenta de trading en dólares?", "Sí: escribe el monto en dólares y el valor al que te cambian al retirar. Recuerda que al retirar suele haber comisiones del bróker o del banco.")]),
 ]
 
 def field(f):
@@ -466,6 +481,22 @@ APPS = [
        ("¿Las deudas van en necesidades o en ahorro?", "La cuota mínima que estás obligado a pagar puedes ponerla en necesidades. Lo que pagas de más para salir antes de la deuda va en ahorro y deudas, porque mejora tu futuro igual que ahorrar."),
        ("¿Y si mi ingreso cambia cada mes?", "Arma el presupuesto con un mes bajo, no con el mejor. Lo que entre de más en los meses buenos mándalo a ahorro o a un fondo de emergencia."),
        ("¿Dónde se guardan mis datos?", "Solo en tu navegador, para que no los pierdas al cerrar la página. No se envían a ninguna parte. Usa «Empezar en blanco» para borrar el ejemplo.")]),
+ dict(slug="tablas-de-multiplicar-cronometro", grupo="Niños", nombre="Tablas de multiplicar con cronómetro",
+  h1="Tablas de multiplicar contra el reloj: practica y bate tu récord",
+  corto="Juego para niños: elige las tablas, responde con un teclado grande contra el reloj, bate tu récord y mira tu mapa de las tablas.",
+  desc="Juego gratis para practicar las tablas de multiplicar del 1 al 10: contra reloj, 20 preguntas o sin apuro, con récord, mapa de avance y hojas para imprimir.",
+  intro="Elige las tablas que quieres practicar y el modo de juego. Responde con el teclado grande de la pantalla (o el del computador) y mira cuántas aciertas. Las multiplicaciones que fallas vuelven a aparecer para que las aprendas, y el mapa de las tablas te muestra cuáles ya dominas. Sin anuncios, sin registro y sin datos personales.",
+  como=["Contra reloj: tienes 1 minuto para acertar todas las que puedas. El récord es la mayor cantidad de aciertos.",
+        "20 preguntas: responde 20 multiplicaciones lo más rápido posible. Cada error suma 5 segundos a tu tiempo; el récord es el menor tiempo.",
+        "Práctica tranquila: sin reloj ni apuro. Terminas cuando quieras.",
+        "Cuando escribes tantas cifras como tiene la respuesta, se revisa sola. Si fallas, ves la respuesta correcta y esa multiplicación vuelve a salir 3 preguntas después.",
+        "Mapa de las tablas: verde si la respondiste bien siempre, amarillo si a veces te equivocas, rojo si la última vez la fallaste.",
+        "Los récords se guardan por modo y por grupo de tablas, solo en este equipo. Si terminas antes de tiempo, esa partida no cuenta para el récord."],
+  ejemplo="Una niña elige las tablas del 6, 7 y 8 en el modo 20 preguntas y termina en 52,4 segundos con 2 errores, así que su tiempo final es 52,4 + 2 × 5 = 62,4 segundos. Falló 7 × 8 y 6 × 9: la app se las vuelve a preguntar en la misma partida, las anota en «Para repasar» y las pinta de rojo en su mapa. La próxima vez que las responda bien se ponen amarillas.",
+  faq=[("¿Para qué edad es?", "Para niños de 7 a 11 años, desde que empiezan a aprender las tablas en 2º o 3º básico. Los más pequeños pueden empezar con las tablas del 1, 2, 5 y 10 en la práctica tranquila."),
+       ("¿Cómo lo uso en la sala de clases?", "Proyéctalo en pantalla completa y deja que el curso responda en voz alta, o haz una competencia por filas en el modo contra reloj. También puedes imprimir una hoja de 30 ejercicios con las respuestas al final, o las tablas para pegar en el cuaderno."),
+       ("¿Conviene practicar todas las tablas juntas?", "Al comienzo es mejor practicar 2 o 3 tablas a la vez. Cuando se vean verdes en el mapa, agrega otra. Practicar un poco cada día rinde más que mucho rato una sola vez."),
+       ("¿Pide datos o tiene anuncios?", "No. No hay anuncios ni registro. El récord y el mapa se guardan solo en este navegador y se borran con el botón «Borrar mi progreso».")]),
 ]
 
 def app_page(a):
