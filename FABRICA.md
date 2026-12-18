@@ -50,7 +50,7 @@ Se hacen en orden, 2 por vez.
 - [x] Valor del pip / punto por instrumento (forex, oro, índices)
 - [x] Objetivo de cuenta de fondeo (días y ganancia diaria necesaria)
 - [x] Conversor dólar a pesos chilenos (valor editable)
-- [ ] Descuento y precio final
+- [x] Descuento y precio final
 - [ ] Ahorro para una meta (cuánto ahorrar al mes)
 - [ ] Inflación: poder de compra del dinero
 - [ ] Boleta de honorarios Chile (retención vigente)
@@ -116,7 +116,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Pivotes y retrocesos de Fibonacci (niveles para el gráfico)
 - [x] Presupuesto mensual 50/30/20 con gráfico
 - [x] Entrenador de tablas de multiplicar con cronómetro y récord
-- [ ] Estadística fácil: promedio, mediana, moda y desviación de una lista de números
+- [x] Estadística fácil: promedio, mediana, moda y desviación de una lista de números
 - [ ] ¿Vale la pena esta operación? Juego para entrenar el riesgo-beneficio
 - [ ] Aprender a leer la hora (reloj para niños)
 - [ ] Plan para salir de deudas: bola de nieve vs. avalancha

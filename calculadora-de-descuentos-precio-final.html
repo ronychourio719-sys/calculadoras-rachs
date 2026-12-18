@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descuento y precio final | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de descuento y precio final. Calcula el precio final con uno o dos descuentos, como 30 % + 10 % extra, cuánto ahorras y el descuento total real. También saca el precio antes de la rebaja. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula el precio final con uno o dos descuentos, como 30 % + 10 % extra, cuánto ahorras y el descuento total real. También saca el precio antes de la rebaja.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/calculadora-de-descuentos-precio-final.html">
+<meta property="og:title" content="Descuento y precio final | Calculadora gratis">
+<meta property="og:description" content="Calcula el precio final con uno o dos descuentos, como 30 % + 10 % extra, cuánto ahorras y el descuento total real. También saca el precio antes de la rebaja.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué 30 % + 10 % no es 40 %?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el segundo descuento se calcula sobre el precio que ya bajó con el primero. Pagas el 70 % y luego el 90 % de eso: 0,7 × 0,9 = 0,63, o sea el 63 % del precio. El descuento total es 37 %."}}, {"@type": "Question", "name": "¿El descuento adicional siempre se aplica después?", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre, pero depende de cada tienda: algunas suman los porcentajes o ponen un tope en pesos al descuento con tarjeta. Revisa las condiciones de la promoción o pregunta en caja."}}, {"@type": "Question", "name": "¿Cómo sé si una oferta es real?", "acceptedAnswer": {"@type": "Answer", "text": "Compara con el precio que tenía el producto unas semanas antes, en la misma tienda y en otras. Si el precio normal subió justo antes de la oferta, el descuento real es menor que el anunciado."}}, {"@type": "Question", "name": "¿Los precios incluyen IVA?", "acceptedAnswer": {"@type": "Answer", "text": "En Chile los precios que se muestran al público ya incluyen el IVA, así que el resultado es lo que pagas. Si compras con factura, tu precio neto es el precio final dividido por 1,19."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#finanzas">Finanzas y Chile</a></div>
+<div class="hero"><div><h1>Calculadora de descuentos: precio final y cuánto ahorras</h1>
+<p class="lead">En liquidaciones, Cyber y ofertas con tarjeta es fácil enredarse: ¿cuánto queda algo con 30 % más 10 % extra? Escribe el precio y los descuentos y ves al tiro el precio final, cuánto ahorras y el descuento total real. Si ya sabes lo que pagaste, también te dice cuál era el precio antes de la rebaja.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="descuento" autocomplete="off"><div class="f"><label for="precio">Precio (el normal, o el que pagaste si buscas el precio original)</label><div class="in"><input id="precio" name="precio" type="number" inputmode="decimal" step="any" value="49990"><span>CLP</span></div></div><div class="f"><label for="d1">Descuento</label><div class="in"><input id="d1" name="d1" type="number" inputmode="decimal" step="any" value="30"><span>%</span></div></div><div class="f"><label for="d2">Descuento adicional (opcional, ej.: tarjeta o cupón)</label><div class="in"><input id="d2" name="d2" type="number" inputmode="decimal" step="any" value="10"><span>%</span></div></div><div class="f"><label for="cant">Unidades</label><div class="in"><input id="cant" name="cant" type="number" inputmode="decimal" step="1" value="1"></div></div><div class="f"><label for="modo">Qué quieres saber</label><div class="in"><select id="modo" name="modo"><option value="final" selected>El precio final con descuento</option><option value="original">El precio original (antes del descuento)</option></select></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Precio con descuento = precio × (1 − descuento %).<br>Descuento adicional: se aplica sobre el precio ya rebajado, no sobre el precio normal. Precio final = precio × (1 − descuento 1) × (1 − descuento 2).<br>Descuento total equivalente = 1 − (1 − descuento 1) × (1 − descuento 2). Por eso 30 % + 10 % da 37 %, no 40 %.<br>Ahorro = precio normal − precio final. Con varias unidades se multiplica por la cantidad.<br>Precio original = precio pagado ÷ ((1 − descuento 1) × (1 − descuento 2)).</div>
+<h2>Ejemplo</h2>
+<p>Unas zapatillas cuestan $49.990 y tienen 30 % de descuento: quedan en $34.993. Si además pagas con una tarjeta que da 10 % extra, ese 10 % se calcula sobre $34.993, o sea $3.499 menos, y pagas $31.494. Ahorras $18.496, un descuento total de 37 %. Al revés: si pagaste $31.494 con esos dos descuentos, el precio original era $49.990.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Por qué 30 % + 10 % no es 40 %?</summary><p>Porque el segundo descuento se calcula sobre el precio que ya bajó con el primero. Pagas el 70 % y luego el 90 % de eso: 0,7 × 0,9 = 0,63, o sea el 63 % del precio. El descuento total es 37 %.</p></details><details><summary>¿El descuento adicional siempre se aplica después?</summary><p>Casi siempre, pero depende de cada tienda: algunas suman los porcentajes o ponen un tope en pesos al descuento con tarjeta. Revisa las condiciones de la promoción o pregunta en caja.</p></details><details><summary>¿Cómo sé si una oferta es real?</summary><p>Compara con el precio que tenía el producto unas semanas antes, en la misma tienda y en otras. Si el precio normal subió justo antes de la oferta, el descuento real es menor que el anunciado.</p></details><details><summary>¿Los precios incluyen IVA?</summary><p>En Chile los precios que se muestran al público ya incluyen el IVA, así que el resultado es lo que pagas. Si compras con factura, tu precio neto es el precio final dividido por 1,19.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="interes-compuesto.html">Interés compuesto</a><a href="calculadora-iva-chile.html">IVA Chile (19 %)</a><a href="conversor-uf-pesos.html">Conversor UF a pesos</a><a href="simulador-credito-cuota.html">Simulador de crédito y cuota</a><a href="sueldo-liquido-chile.html">Sueldo líquido Chile</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>

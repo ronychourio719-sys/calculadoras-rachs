@@ -264,6 +264,28 @@ const C = {
     rows.push(...ref.map(x => [(aPesos ? usd(x) : clp(x)) + ' son', aPesos ? clp(x * v.dolar * (1 - com)) : usd(x / v.dolar * (1 - com))]));
     return {big: [fmt(neto), aPesos ? 'pesos chilenos' : 'dólares (US$)'], rows,
       msg: ['El dólar cambia todos los días y cada casa de cambio, banco o tarjeta usa su propio valor de compra y de venta. Revisa el dólar observado en el Banco Central de Chile y el valor real que te ofrecen antes de cambiar.', '']};
+  },
+  descuento(v) {
+    if (!(v.precio > 0)) return {big: ['—', ''], msg: ['Escribe el precio (mayor que 0).', 'bad']};
+    const d1 = (v.d1 || 0) / 100, d2 = (v.d2 || 0) / 100, cant = v.cant > 0 ? Math.floor(v.cant) : 1;
+    if (d1 < 0 || d2 < 0 || d1 >= 1 || d2 >= 1) return {big: ['—', ''], msg: ['Cada descuento debe estar entre 0 y 99 %.', 'bad']};
+    const f = (1 - d1) * (1 - d2), tot = 1 - f;
+    if (v.modo === 'original') {
+      const orig = v.precio / f;
+      const rows = [['Pagaste o vas a pagar', clp(v.precio)], ['Descuento total equivalente', pct(tot, 2)], ['Te descontaron', clp(orig - v.precio)]];
+      if (cant > 1) rows.push(['Precio normal de ' + cant + ' unidades', clp(orig * cant)], ['Ahorro en ' + cant + ' unidades', clp((orig - v.precio) * cant)]);
+      return {big: [clp(orig), 'precio normal (antes del descuento)'], rows, bars: [['Pagas', f, pct(f, 1)], ['Descuento', tot, pct(tot, 1)]],
+        msg: ['Si el precio normal que muestra la tienda es mayor que este, revisa: puede que el descuento anunciado no sea real o que tenga condiciones.', '']};
+    }
+    const p1 = v.precio * (1 - d1), fin = p1 * (1 - d2);
+    const rows = [['Precio normal', clp(v.precio)], ['Con el primer descuento (' + n(d1 * 100, 2) + ' %)', clp(p1)]];
+    if (d2 > 0) rows.push(['Descuento adicional (' + n(d2 * 100, 2) + ' % sobre ' + clp(p1) + ')', '−' + clp(p1 - fin)]);
+    rows.push(['Ahorras', clp(v.precio - fin)], ['Descuento total equivalente', pct(tot, 2)]);
+    if (cant > 1) rows.push(['Total por ' + cant + ' unidades', clp(fin * cant)], ['Ahorro total en ' + cant + ' unidades', clp((v.precio - fin) * cant)]);
+    const msg = d1 > 0 && d2 > 0
+      ? ['Ojo: un ' + n(d1 * 100, 2) + ' % más un ' + n(d2 * 100, 2) + ' % adicional no es un ' + n((d1 + d2) * 100, 2) + ' %. El segundo se aplica sobre el precio ya rebajado, así que el descuento total es ' + pct(tot, 2) + '.', '']
+      : ['Antes de comprar, compara con el precio que tenía el producto unas semanas antes: así sabes si el descuento es real.', ''];
+    return {big: [clp(fin), cant > 1 ? 'precio final por unidad' : 'precio final'], rows, bars: [['Pagas', f, pct(f, 1)], ['Ahorras', tot, pct(tot, 1)]], msg};
   }
 };
 globalThis.RACHS_C = C;

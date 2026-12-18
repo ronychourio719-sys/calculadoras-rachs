@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estadística fácil: promedio, mediana y moda | App gratis</title>
+<meta name="claude:search" content="App web gratis: estadística fácil: promedio, mediana y moda. Pega tus números y calcula gratis promedio, mediana, moda, rango, desviación estándar y cuartiles, con gráfico, cálculo paso a paso y un desafío para practicar.">
+<meta name="description" content="Pega tus números y calcula gratis promedio, mediana, moda, rango, desviación estándar y cuartiles, con gráfico, cálculo paso a paso y un desafío para practicar.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/estadistica-promedio-mediana-moda.html">
+<meta property="og:title" content="Estadística fácil: promedio, mediana y moda | App gratis">
+<meta property="og:description" content="Pega tus números y calcula gratis promedio, mediana, moda, rango, desviación estándar y cuartiles, con gráfico, cálculo paso a paso y un desafío para practicar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuándo uso el promedio y cuándo la mediana?", "acceptedAnswer": {"@type": "Answer", "text": "El promedio usa todos los datos, pero un valor muy alto o muy bajo lo mueve mucho. La mediana no se deja llevar por esos extremos. Por ejemplo, para sueldos o precios de casas la mediana suele representar mejor a la mayoría."}}, {"@type": "Question", "name": "¿Elijo población o muestra?", "acceptedAnswer": {"@type": "Answer", "text": "Población (÷ n) si tienes todos los casos que te interesan, como las notas de todo tu curso. Muestra (÷ n − 1) si tus datos son solo una parte de un grupo más grande y quieres estimar cómo es el grupo completo. Si es una tarea del colegio y no dice nada, pregunta a tu profesor: en básica y media lo más común es población."}}, {"@type": "Question", "name": "¿Cómo escribo los decimales?", "acceptedAnswer": {"@type": "Answer", "text": "Elige arriba si usas coma (5,5) o punto (5.5). Con coma, separa los números con espacios, punto y coma o en líneas distintas. Si un dato no se entiende, la app te avisa cuál es y no lo cuenta."}}, {"@type": "Question", "name": "¿Sirve para analizar mis operaciones de trading?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, como orden de números: pega tus resultados en R o en dinero y verás el promedio, la mediana y qué tanto varían. Eso no predice resultados futuros; el trading siempre tiene riesgo."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Estadística fácil: promedio, mediana, moda y desviación estándar</h1>
+<p class="lead">Escribe o pega una lista de números (notas, goles, ventas, resultados de tus operaciones) y al tiro ves sus medidas principales, un gráfico de puntos con su diagrama de caja y el cálculo explicado paso a paso, ideal para revisar tareas. En la pestaña Desafío puedes practicar calculando tú el promedio, la mediana, la moda o el rango.</p>
+<div class="calc app" data-app="estadistica-promedio-mediana-moda"><div class="nt-tabs" role="tablist">
+<button type="button" role="tab" data-tab="calc" class="on" aria-selected="true">📊 Calcular</button>
+<button type="button" role="tab" data-tab="des" aria-selected="false">🎯 Desafío</button>
+</div>
+<div class="es-panel" data-panel="calc">
+<div class="es-top">
+<div class="f es-area"><label for="esdatos">Escribe o pega tus números (separados por espacios, punto y coma o en líneas)</label>
+<textarea id="esdatos" rows="4" spellcheck="false" autocomplete="off" inputmode="decimal"></textarea></div>
+<div class="es-op">
+<div class="f"><label for="esdec">Los decimales se escriben con</label><div class="in"><select id="esdec"><option value="coma" selected>Coma (5,5)</option><option value="punto">Punto (5.5)</option></select></div></div>
+<div class="f"><label for="estipo">Tus datos son</label><div class="in"><select id="estipo"><option value="pob" selected>Todos los casos (población, ÷ n)</option><option value="mue">Una muestra (÷ n − 1)</option></select></div></div>
+</div>
+</div>
+<div class="es-ej"><span>Ejemplos:</span>
+<button type="button" data-ej="notas">📒 Notas de un curso</button>
+<button type="button" data-ej="goles">⚽ Goles por partido</button>
+<button type="button" data-ej="r">📈 Operaciones en R</button>
+<button type="button" data-ej="azar">🎲 Al azar</button>
+<button type="button" id="esborrar">🧹 Borrar</button>
+</div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="esbig">—</strong><span id="essub"></span></div>
+<div class="rows" id="esrows"></div>
+<canvas id="escv" class="appcv" aria-label="Gráfico de puntos y diagrama de caja de tus datos"></canvas>
+<p class="appleg" id="esleg"><span><i style="background:#e3b24f"></i>promedio</span><span><i style="background:#4fd08c"></i>mediana</span><span><i style="background:#8fb8ff"></i>caja: del cuartil 1 al cuartil 3</span><span><i style="background:#ff8a80"></i>dato atípico</span></p>
+<p class="msg" id="esmsg"></p>
+<div class="es-orden" id="esorden"></div>
+</div>
+<div class="es-mas">
+<details id="espaso"><summary>🧮 Ver el cálculo paso a paso</summary><div id="espasos"></div></details>
+<details id="esfrec"><summary>📋 Tabla de frecuencias</summary><div id="establa"></div></details>
+</div>
+<div class="nt-btns"><button type="button" id="escopy" class="nt-prim">📋 Copiar resultados</button></div>
+</div>
+<div class="es-panel" data-panel="des" hidden>
+<div class="es-des">
+<p class="es-q" id="esq">—</p>
+<div class="es-lista" id="eslista"></div>
+<div class="es-resp"><label for="esresp" class="es-lbl">Tu respuesta</label>
+<input id="esresp" type="text" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="?">
+<button type="button" id="esok" class="nt-prim">Revisar</button></div>
+<p class="es-fb" id="esfb" aria-live="polite"></p>
+<div class="es-marc"><span>✅ Aciertos: <b id="esac">0</b></span><span>🔥 Racha: <b id="esra">0</b></span><span>🏆 Mejor racha: <b id="esbest">0</b></span></div>
+<div class="nt-btns es-dbtn"><button type="button" id="esotra">➡️ Otra pregunta</button>
+<div class="in es-niv"><select id="esniv" aria-label="Qué practicar"><option value="mix" selected>De todo un poco</option><option value="prom">Solo promedio</option><option value="med">Solo mediana</option><option value="moda">Solo moda</option><option value="rango">Solo rango</option></select></div></div>
+</div>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Promedio (media) = suma de todos los datos ÷ cantidad de datos.<br>Mediana = el dato del centro cuando los ordenas de menor a mayor. Si la cantidad es par, es el promedio de los dos del centro.<br>Moda = el dato que más se repite. Puede haber más de una; si todos se repiten igual, no hay moda.<br>Rango = máximo − mínimo.<br>Desviación estándar = raíz de la suma de (dato − promedio)² dividida por n (todos los casos) o por n − 1 (una muestra). Varianza = desviación al cuadrado.<br>Cuartiles: Q1 es la mediana de la mitad de abajo y Q3 la de la mitad de arriba (si n es impar, sin contar el dato del centro).<br>Dato atípico: el que queda bajo Q1 − 1,5 × (Q3 − Q1) o sobre Q3 + 1,5 × (Q3 − Q1). Se revisa desde 4 datos.</div>
+<h2>Ejemplo</h2>
+<p>Las notas de un grupo son 5,5 · 6,2 · 4,8 · 6,2 · 3,9 · 7,0 · 5,1 · 6,2 · 4,5 · 5,8. Suman 55,2, así que el promedio es 55,2 ÷ 10 = 5,52. Ordenadas, los dos datos del centro son 5,5 y 5,8: la mediana es 5,65. La moda es 6,2 (aparece 3 veces) y el rango es 7,0 − 3,9 = 3,1. Tomando las 10 notas como todos los casos, la desviación estándar es 0,8953, y los cuartiles son Q1 = 4,8 y Q3 = 6,2.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuándo uso el promedio y cuándo la mediana?</summary><p>El promedio usa todos los datos, pero un valor muy alto o muy bajo lo mueve mucho. La mediana no se deja llevar por esos extremos. Por ejemplo, para sueldos o precios de casas la mediana suele representar mejor a la mayoría.</p></details><details><summary>¿Elijo población o muestra?</summary><p>Población (÷ n) si tienes todos los casos que te interesan, como las notas de todo tu curso. Muestra (÷ n − 1) si tus datos son solo una parte de un grupo más grande y quieres estimar cómo es el grupo completo. Si es una tarea del colegio y no dice nada, pregunta a tu profesor: en básica y media lo más común es población.</p></details><details><summary>¿Cómo escribo los decimales?</summary><p>Elige arriba si usas coma (5,5) o punto (5.5). Con coma, separa los números con espacios, punto y coma o en líneas distintas. Si un dato no se entiende, la app te avisa cuál es y no lo cuenta.</p></details><details><summary>¿Sirve para analizar mis operaciones de trading?</summary><p>Sí, como orden de números: pega tus resultados en R o en dinero y verás el promedio, la mediana y qué tanto varían. Eso no predice resultados futuros; el trading siempre tiene riesgo.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/estadistica-promedio-mediana-moda.js"></script>
+</body>
+</html>

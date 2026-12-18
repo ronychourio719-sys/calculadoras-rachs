@@ -1,0 +1,47 @@
+<div class="nt-tabs" role="tablist">
+<button type="button" role="tab" data-tab="calc" class="on" aria-selected="true">📊 Calcular</button>
+<button type="button" role="tab" data-tab="des" aria-selected="false">🎯 Desafío</button>
+</div>
+<div class="es-panel" data-panel="calc">
+<div class="es-top">
+<div class="f es-area"><label for="esdatos">Escribe o pega tus números (separados por espacios, punto y coma o en líneas)</label>
+<textarea id="esdatos" rows="4" spellcheck="false" autocomplete="off" inputmode="decimal"></textarea></div>
+<div class="es-op">
+<div class="f"><label for="esdec">Los decimales se escriben con</label><div class="in"><select id="esdec"><option value="coma" selected>Coma (5,5)</option><option value="punto">Punto (5.5)</option></select></div></div>
+<div class="f"><label for="estipo">Tus datos son</label><div class="in"><select id="estipo"><option value="pob" selected>Todos los casos (población, ÷ n)</option><option value="mue">Una muestra (÷ n − 1)</option></select></div></div>
+</div>
+</div>
+<div class="es-ej"><span>Ejemplos:</span>
+<button type="button" data-ej="notas">📒 Notas de un curso</button>
+<button type="button" data-ej="goles">⚽ Goles por partido</button>
+<button type="button" data-ej="r">📈 Operaciones en R</button>
+<button type="button" data-ej="azar">🎲 Al azar</button>
+<button type="button" id="esborrar">🧹 Borrar</button>
+</div>
+<div class="res" aria-live="polite">
+<div class="big"><strong id="esbig">—</strong><span id="essub"></span></div>
+<div class="rows" id="esrows"></div>
+<canvas id="escv" class="appcv" aria-label="Gráfico de puntos y diagrama de caja de tus datos"></canvas>
+<p class="appleg" id="esleg"><span><i style="background:#e3b24f"></i>promedio</span><span><i style="background:#4fd08c"></i>mediana</span><span><i style="background:#8fb8ff"></i>caja: del cuartil 1 al cuartil 3</span><span><i style="background:#ff8a80"></i>dato atípico</span></p>
+<p class="msg" id="esmsg"></p>
+<div class="es-orden" id="esorden"></div>
+</div>
+<div class="es-mas">
+<details id="espaso"><summary>🧮 Ver el cálculo paso a paso</summary><div id="espasos"></div></details>
+<details id="esfrec"><summary>📋 Tabla de frecuencias</summary><div id="establa"></div></details>
+</div>
+<div class="nt-btns"><button type="button" id="escopy" class="nt-prim">📋 Copiar resultados</button></div>
+</div>
+<div class="es-panel" data-panel="des" hidden>
+<div class="es-des">
+<p class="es-q" id="esq">—</p>
+<div class="es-lista" id="eslista"></div>
+<div class="es-resp"><label for="esresp" class="es-lbl">Tu respuesta</label>
+<input id="esresp" type="text" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="?">
+<button type="button" id="esok" class="nt-prim">Revisar</button></div>
+<p class="es-fb" id="esfb" aria-live="polite"></p>
+<div class="es-marc"><span>✅ Aciertos: <b id="esac">0</b></span><span>🔥 Racha: <b id="esra">0</b></span><span>🏆 Mejor racha: <b id="esbest">0</b></span></div>
+<div class="nt-btns es-dbtn"><button type="button" id="esotra">➡️ Otra pregunta</button>
+<div class="in es-niv"><select id="esniv" aria-label="Qué practicar"><option value="mix" selected>De todo un poco</option><option value="prom">Solo promedio</option><option value="med">Solo mediana</option><option value="moda">Solo moda</option><option value="rango">Solo rango</option></select></div></div>
+</div>
+</div>
