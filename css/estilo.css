@@ -303,3 +303,45 @@ footer p{margin:.3em 0}
 .es-fb{min-height:48px;font-size:17px;margin:14px auto 6px;max-width:560px}.es-fb.good{color:var(--good)}.es-fb.bad{color:var(--bad)}
 .es-marc{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:16px;color:var(--soft)}.es-marc b{color:var(--ink)}
 .es-dbtn{justify-content:center}.es-niv{min-width:210px}
+/* App: ¿Vale la pena esta operación? (rb-) */
+.rb{padding:18px 20px 20px}
+.rb h3{margin:0 0 10px}
+.rb-niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.rb-niveles button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;min-height:86px;border-radius:12px;border:2px solid var(--line)}
+.rb-niveles button b{font-size:18px}.rb-niveles button small{color:var(--soft);font-size:14px;line-height:1.35}
+.rb-niveles button.on{border-color:var(--acc);background:var(--accbg)}
+.rb-rec{color:var(--soft);font-size:15px;margin:12px 0}
+.rb-go{display:block;width:100%;min-height:58px;font-size:19px;font-weight:700;background:#e3b24f;color:#111214;border-color:#e3b24f;margin-top:12px}
+.rb-go:hover{background:#f0c56a}
+.rb-barra{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:15px;color:var(--soft)}
+.rb-barra span:first-child{color:var(--ink);margin-right:auto}
+.rb-meter{height:8px;border-radius:99px;background:var(--bg);margin:8px 0 14px;overflow:hidden}.rb-meter i{display:block;height:100%;width:0;background:#e3b24f;transition:width .3s}
+.rb-ins{font-size:18px;font-weight:600;margin:0 0 10px;max-width:none}
+.rb .up{color:var(--good)}.rb .dn{color:var(--bad)}
+.rb-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.rb-datos div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rb-datos div.ancho{grid-column:1/-1}
+.rb-datos small{display:block;font-size:13px;color:var(--soft)}
+.rb-datos b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rb-datos div.up b{color:var(--good)}.rb-datos div.dn b{color:var(--bad)}
+.rb-q{font-size:21px;font-weight:700;text-align:center;margin:14px auto 4px;max-width:none}
+.rb-cv{margin:8px 0 12px}
+.rb-dec{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rb-dec button{min-height:64px;font-size:clamp(17px,4.6vw,21px);font-weight:700;border-width:2px}
+.rb-si{border-color:var(--good)!important}.rb-no{border-color:var(--bad)!important}
+.rb-dec button.bien{background:var(--good);color:#fff}.rb-dec button.mal{background:var(--bad);color:#fff}
+.rb-pista{margin-top:10px;width:100%;color:var(--soft)}
+.rb-fb{margin-top:12px;border-radius:12px;padding:12px 16px;background:var(--bg);border:2px solid var(--line);font-size:16px}
+.rb-fb.good{border-color:var(--good)}.rb-fb.bad{border-color:var(--bad)}
+.rb-fb p{margin:0 0 6px;max-width:none}.rb-fb ul{margin:4px 0 8px;padding-left:20px}.rb-fb li{margin-bottom:4px}
+.rb-ver{font-size:20px;font-weight:700}.rb-ver.good{color:var(--good)}.rb-ver.bad{color:var(--bad)}
+.rb-sale{color:var(--soft)}
+.rb-fin{text-align:center}
+.rb-trofeo{font-size:64px;line-height:1}
+.rb-fin p{margin-inline:auto}
+.rb-resumen{background:var(--dark);color:#f3f3f3;border-radius:12px;padding:14px;text-align:left;margin:12px 0}
+.rb-tw{overflow-x:auto}.rb-tw table{border-collapse:collapse;width:100%;font-size:15px}
+.rb-tw th,.rb-tw td{border-bottom:1px solid var(--line);padding:6px;text-align:left;white-space:nowrap}
+.rb-tw small{color:var(--bad)}
+.rb-finbtn{display:grid;gap:8px;margin-top:10px}
+.rb-ayuda{margin-top:16px}.rb-ayuda p{font-size:15px}

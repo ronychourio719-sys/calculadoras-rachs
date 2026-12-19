@@ -1,0 +1,40 @@
+<div class="rb">
+<div class="rb-cfg" id="rbcfg">
+<h3>Elige tu nivel</h3>
+<div class="rb-niveles" id="rbniv" role="group" aria-label="Nivel">
+<button type="button" data-n="facil" class="on"><b>🟢 Fácil</b><small>Te damos el riesgo-beneficio y el % de acierto. Tú decides.</small></button>
+<button type="button" data-n="normal"><b>🟡 Normal</b><small>Ves la entrada, el stop y el objetivo. El riesgo-beneficio lo calculas tú.</small></button>
+<button type="button" data-n="experto"><b>🔴 Experto</b><small>Además revisa si el tamaño de la posición respeta tu plan: máximo 1 % de la cuenta.</small></button>
+</div>
+<p class="rb-rec" id="rbrec"></p>
+<button type="button" id="rbgo" class="rb-go">▶️ Empezar 10 operaciones</button>
+</div>
+<div class="rb-juego" id="rbjuego" hidden>
+<div class="rb-barra"><span id="rbnum">Operación 1 de 10</span><span id="rbpts">✅ 0</span><span id="rbracha">🔥 0</span></div>
+<div class="rb-meter"><i id="rbmeter"></i></div>
+<div class="rb-caso" id="rbcaso"></div>
+<canvas id="rbcv" class="appcv rb-cv" aria-label="Dibujo de la operación: entrada, stop y objetivo"></canvas>
+<div class="rb-dec" id="rbdec">
+<button type="button" id="rbsi" class="rb-si">✅ La tomo</button>
+<button type="button" id="rbno" class="rb-no">🚫 La dejo pasar</button>
+</div>
+<button type="button" id="rbpista" class="rb-pista">💡 Pista</button>
+<div class="rb-fb" id="rbfb" aria-live="polite" hidden></div>
+<button type="button" id="rbsig" class="rb-go" hidden>Siguiente ➜</button>
+</div>
+<div class="rb-fin" id="rbfin" hidden>
+<div class="rb-trofeo" id="rbtrofeo">🏆</div>
+<h3 id="rbfintxt"></h3>
+<p id="rbfinsub"></p>
+<div class="rows rb-resumen" id="rbresumen"></div>
+<div class="rb-tw"><table><thead><tr><th>#</th><th>RR</th><th>Acierto</th><th>Expectativa</th><th>Tú</th><th></th></tr></thead><tbody id="rbtabla"></tbody></table></div>
+<div class="rb-finbtn"><button type="button" id="rbotra" class="rb-go">🔁 Jugar otra vez</button><button type="button" id="rbcambiar">⚙️ Cambiar nivel</button></div>
+</div>
+<details class="rb-ayuda"><summary>📘 La regla para decidir</summary>
+<p><b>Riesgo-beneficio (RR)</b> = distancia al objetivo ÷ distancia al stop. Si arriesgas 8 puntos para ganar 20, el RR es 1 : 2,5.</p>
+<p><b>Acierto mínimo</b> = 1 ÷ (1 + RR). Con RR 2,5 necesitas acertar más del 28,6 % de las veces para no perder.</p>
+<p><b>Expectativa</b> = % de acierto × RR − % de fallo × 1. Si es mayor que 0, la operación vale la pena a la larga; si es menor, pierde dinero aunque a veces salga bien.</p>
+<p><b>Nivel experto:</b> riesgo en dinero = puntos de stop × valor del punto × contratos. Si supera el 1 % de la cuenta, se deja pasar aunque la expectativa sea buena: el plan manda.</p>
+<p>En el juego el % de acierto es un dato inventado. En la vida real solo lo puedes estimar con tu bitácora y muchas operaciones, y puede cambiar. El trading tiene riesgo.</p>
+</details>
+</div>

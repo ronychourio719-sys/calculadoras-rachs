@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Vale la pena esta operación? (juego) | App gratis</title>
+<meta name="claude:search" content="App web gratis: ¿vale la pena esta operación? (juego). Juego gratis de trading: decide si cada operación vale la pena según su riesgo-beneficio, su % de acierto y tu plan de riesgo. Entrena en R, sin dinero real.">
+<meta name="description" content="Juego gratis de trading: decide si cada operación vale la pena según su riesgo-beneficio, su % de acierto y tu plan de riesgo. Entrena en R, sin dinero real.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/juego-riesgo-beneficio-trading.html">
+<meta property="og:title" content="¿Vale la pena esta operación? (juego) | App gratis">
+<meta property="og:description" content="Juego gratis de trading: decide si cada operación vale la pena según su riesgo-beneficio, su % de acierto y tu plan de riesgo. Entrena en R, sin dinero real.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De dónde sale el % de acierto en la vida real?", "acceptedAnswer": {"@type": "Answer", "text": "De tu bitácora: anotas cada operación de un mismo tipo de entrada y cuentas cuántas llegaron al objetivo. Necesitas muchas operaciones (idealmente más de 100) para que el número sea confiable, y aun así puede cambiar con el mercado. En el juego el % es un dato inventado para practicar."}}, {"@type": "Question", "name": "¿Por qué perdí si mi decisión era buena?", "acceptedAnswer": {"@type": "Answer", "text": "Porque una operación con expectativa positiva igual pierde muchas veces. Lo que se cumple es el promedio de muchas operaciones. El juego te muestra las dos cosas para que no cambies una buena regla por una mala racha."}}, {"@type": "Question", "name": "¿Por qué dejar pasar una operación buena en el nivel experto?", "acceptedAnswer": {"@type": "Answer", "text": "Porque si arriesgas más de lo que dice tu plan, una racha normal de pérdidas puede hacer mucho daño a la cuenta. Una buena operación con un tamaño demasiado grande deja de ser una buena operación; la alternativa es bajar la cantidad de contratos."}}, {"@type": "Question", "name": "¿Esto me asegura ganar en el trading?", "acceptedAnswer": {"@type": "Answer", "text": "No. El juego entrena una forma de pensar: riesgo definido, riesgo-beneficio y expectativa. El trading real tiene riesgo, comisiones y deslizamiento, y ningún resultado está garantizado."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>¿Vale la pena esta operación? Juego para entrenar el riesgo-beneficio</h1>
+<p class="lead">Cada ronda te muestra una operación de futuros con su entrada, su stop, su objetivo y cuántas veces acierta ese tipo de entrada según tu bitácora. Tú decides: la tomas o la dejas pasar. Después ves si la decisión era buena, el cálculo explicado y cómo habría salido esta vez, para que aprendas a separar una buena decisión de un resultado con suerte. Es un juego educativo, sin dinero real.</p>
+<div class="calc app" data-app="juego-riesgo-beneficio-trading"><div class="rb">
+<div class="rb-cfg" id="rbcfg">
+<h3>Elige tu nivel</h3>
+<div class="rb-niveles" id="rbniv" role="group" aria-label="Nivel">
+<button type="button" data-n="facil" class="on"><b>🟢 Fácil</b><small>Te damos el riesgo-beneficio y el % de acierto. Tú decides.</small></button>
+<button type="button" data-n="normal"><b>🟡 Normal</b><small>Ves la entrada, el stop y el objetivo. El riesgo-beneficio lo calculas tú.</small></button>
+<button type="button" data-n="experto"><b>🔴 Experto</b><small>Además revisa si el tamaño de la posición respeta tu plan: máximo 1 % de la cuenta.</small></button>
+</div>
+<p class="rb-rec" id="rbrec"></p>
+<button type="button" id="rbgo" class="rb-go">▶️ Empezar 10 operaciones</button>
+</div>
+<div class="rb-juego" id="rbjuego" hidden>
+<div class="rb-barra"><span id="rbnum">Operación 1 de 10</span><span id="rbpts">✅ 0</span><span id="rbracha">🔥 0</span></div>
+<div class="rb-meter"><i id="rbmeter"></i></div>
+<div class="rb-caso" id="rbcaso"></div>
+<canvas id="rbcv" class="appcv rb-cv" aria-label="Dibujo de la operación: entrada, stop y objetivo"></canvas>
+<div class="rb-dec" id="rbdec">
+<button type="button" id="rbsi" class="rb-si">✅ La tomo</button>
+<button type="button" id="rbno" class="rb-no">🚫 La dejo pasar</button>
+</div>
+<button type="button" id="rbpista" class="rb-pista">💡 Pista</button>
+<div class="rb-fb" id="rbfb" aria-live="polite" hidden></div>
+<button type="button" id="rbsig" class="rb-go" hidden>Siguiente ➜</button>
+</div>
+<div class="rb-fin" id="rbfin" hidden>
+<div class="rb-trofeo" id="rbtrofeo">🏆</div>
+<h3 id="rbfintxt"></h3>
+<p id="rbfinsub"></p>
+<div class="rows rb-resumen" id="rbresumen"></div>
+<div class="rb-tw"><table><thead><tr><th>#</th><th>RR</th><th>Acierto</th><th>Expectativa</th><th>Tú</th><th></th></tr></thead><tbody id="rbtabla"></tbody></table></div>
+<div class="rb-finbtn"><button type="button" id="rbotra" class="rb-go">🔁 Jugar otra vez</button><button type="button" id="rbcambiar">⚙️ Cambiar nivel</button></div>
+</div>
+<details class="rb-ayuda"><summary>📘 La regla para decidir</summary>
+<p><b>Riesgo-beneficio (RR)</b> = distancia al objetivo ÷ distancia al stop. Si arriesgas 8 puntos para ganar 20, el RR es 1 : 2,5.</p>
+<p><b>Acierto mínimo</b> = 1 ÷ (1 + RR). Con RR 2,5 necesitas acertar más del 28,6 % de las veces para no perder.</p>
+<p><b>Expectativa</b> = % de acierto × RR − % de fallo × 1. Si es mayor que 0, la operación vale la pena a la larga; si es menor, pierde dinero aunque a veces salga bien.</p>
+<p><b>Nivel experto:</b> riesgo en dinero = puntos de stop × valor del punto × contratos. Si supera el 1 % de la cuenta, se deja pasar aunque la expectativa sea buena: el plan manda.</p>
+<p>En el juego el % de acierto es un dato inventado. En la vida real solo lo puedes estimar con tu bitácora y muchas operaciones, y puede cambiar. El trading tiene riesgo.</p>
+</details>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Riesgo-beneficio (RR) = distancia de la entrada al objetivo ÷ distancia de la entrada al stop.<br>Acierto mínimo para no perder = 1 ÷ (1 + RR).<br>Expectativa por operación = % de acierto × RR − % de fallo × 1R. Vale la pena si es mayor que 0.<br>Nivel experto: riesgo en dinero = puntos de stop × valor del punto × contratos. Si supera el 1 % de la cuenta, la respuesta correcta es dejarla pasar aunque la expectativa sea buena.<br>Cada partida tiene 10 operaciones, más o menos la mitad buenas y la mitad malas. Se cuenta un punto por cada decisión correcta y se guarda tu récord por nivel en este equipo.<br>El resultado de cada operación se sortea con su % de acierto: por eso a veces una buena decisión pierde y una mala gana.</div>
+<h2>Ejemplo</h2>
+<p>Una compra en Micro Oro entra en 4.200,0 con stop en 4.192,0 (8 puntos) y objetivo en 4.220,0 (20 puntos): el RR es 1 : 2,5 y para no perder basta acertar más de 28,6 %. Si ese tipo de entrada acierta 40 %, la expectativa es 0,4 × 2,5 − 0,6 × 1 = +0,40 R: vale la pena. En el nivel experto, con 3 contratos (US$10 por punto) el riesgo es 8 × 10 × 3 = US$240; en una cuenta de US$25.000 es el 0,96 %, dentro del plan. Con 4 contratos serían US$320, el 1,28 %, y habría que dejarla pasar o bajar a 3.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿De dónde sale el % de acierto en la vida real?</summary><p>De tu bitácora: anotas cada operación de un mismo tipo de entrada y cuentas cuántas llegaron al objetivo. Necesitas muchas operaciones (idealmente más de 100) para que el número sea confiable, y aun así puede cambiar con el mercado. En el juego el % es un dato inventado para practicar.</p></details><details><summary>¿Por qué perdí si mi decisión era buena?</summary><p>Porque una operación con expectativa positiva igual pierde muchas veces. Lo que se cumple es el promedio de muchas operaciones. El juego te muestra las dos cosas para que no cambies una buena regla por una mala racha.</p></details><details><summary>¿Por qué dejar pasar una operación buena en el nivel experto?</summary><p>Porque si arriesgas más de lo que dice tu plan, una racha normal de pérdidas puede hacer mucho daño a la cuenta. Una buena operación con un tamaño demasiado grande deja de ser una buena operación; la alternativa es bajar la cantidad de contratos.</p></details><details><summary>¿Esto me asegura ganar en el trading?</summary><p>No. El juego entrena una forma de pensar: riesgo definido, riesgo-beneficio y expectativa. El trading real tiene riesgo, comisiones y deslizamiento, y ningún resultado está garantizado.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band prod" id="bitacora"><div class="wrap">
+<img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
+<div><p class="kick">Producto RACHS</p>
+<h2>Bitácora de Trading: mide tu trading como un profesional</h2>
+<p>Plantilla de Excel y Google Sheets con más de 2.000 fórmulas: anota cada operación y obtén al instante tu R, % de acierto, expectativa, profit factor, drawdown, racha de pérdidas y curva de capital. Incluye una guía PDF paso a paso.</p>
+<p><a class="cta" href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener">Obtener la bitácora por $7.990</a></p>
+<p class="note">Pago seguro con Hotmart. Garantía de 7 días. Herramienta educativa: el trading tiene riesgo.</p></div>
+</div></section><section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/juego-riesgo-beneficio-trading.js"></script>
+</body>
+</html>

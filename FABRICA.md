@@ -51,7 +51,7 @@ Se hacen en orden, 2 por vez.
 - [x] Objetivo de cuenta de fondeo (días y ganancia diaria necesaria)
 - [x] Conversor dólar a pesos chilenos (valor editable)
 - [x] Descuento y precio final
-- [ ] Ahorro para una meta (cuánto ahorrar al mes)
+- [x] Ahorro para una meta (cuánto ahorrar al mes)
 - [ ] Inflación: poder de compra del dinero
 - [ ] Boleta de honorarios Chile (retención vigente)
 - [ ] Crédito hipotecario en UF (dividendo)
@@ -117,7 +117,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Presupuesto mensual 50/30/20 con gráfico
 - [x] Entrenador de tablas de multiplicar con cronómetro y récord
 - [x] Estadística fácil: promedio, mediana, moda y desviación de una lista de números
-- [ ] ¿Vale la pena esta operación? Juego para entrenar el riesgo-beneficio
+- [x] ¿Vale la pena esta operación? Juego para entrenar el riesgo-beneficio
 - [ ] Aprender a leer la hora (reloj para niños)
 - [ ] Plan para salir de deudas: bola de nieve vs. avalancha
 - [ ] Probabilidades: lanzar dados y monedas miles de veces (ley de los grandes números)

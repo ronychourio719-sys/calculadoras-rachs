@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahorro para una meta | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de ahorro para una meta. Calcula cuánto debes ahorrar al mes para juntar tu meta en el plazo que elijas, con lo que ya tienes, la rentabilidad de tu ahorro y la inflación si quieres. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula cuánto debes ahorrar al mes para juntar tu meta en el plazo que elijas, con lo que ya tienes, la rentabilidad de tu ahorro y la inflación si quieres.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/ahorro-para-una-meta.html">
+<meta property="og:title" content="Ahorro para una meta | Calculadora gratis">
+<meta property="og:description" content="Calcula cuánto debes ahorrar al mes para juntar tu meta en el plazo que elijas, con lo que ya tienes, la rentabilidad de tu ahorro y la inflación si quieres.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué rentabilidad pongo?", "acceptedAnswer": {"@type": "Answer", "text": "La de donde vas a guardar el dinero: una cuenta de ahorro, un depósito a plazo o un fondo mutuo. Las tasas cambian, así que revisa la tasa vigente en tu banco o en la ficha del fondo. Si no sabes, pon 0 %: así el resultado es seguro y cualquier rentabilidad será un extra."}}, {"@type": "Question", "name": "¿Para qué sirve la inflación?", "acceptedAnswer": {"@type": "Answer", "text": "Si tu meta es comprar algo, es probable que en dos años cueste más. Al poner una inflación estimada, la calculadora sube la meta a pesos del futuro. Puedes mirar la inflación de los últimos 12 meses que publica el INE como referencia; no es un valor fijo."}}, {"@type": "Question", "name": "¿Y si me sale un aporte muy alto?", "acceptedAnswer": {"@type": "Answer", "text": "Prueba con más meses, empieza con una meta más chica o busca gastos que puedas recortar. Un ahorro pequeño que cumples todos los meses rinde más que uno grande que abandonas."}}, {"@type": "Question", "name": "¿Sirve para ahorrar en UF o en dólares?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, siempre que todos los montos estén en la misma moneda. El resultado se muestra con signo $, pero el cálculo es el mismo; la rentabilidad debe ser la de esa moneda."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#finanzas">Finanzas y Chile</a></div>
+<div class="hero"><div><h1>Ahorro para una meta: cuánto ahorrar al mes para juntar lo que quieres</h1>
+<p class="lead">Un viaje, el pie de un departamento, un auto, la matrícula o un fondo de emergencia: cualquier meta se hace más fácil cuando sabes cuánto apartar cada mes. Escribe cuánto quieres juntar, lo que ya tienes y en cuánto tiempo, y la calculadora te dice el aporte mensual, semanal y diario, cuánto pones tú y cuánto aporta la rentabilidad.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="ahorro" autocomplete="off"><div class="f"><label for="meta">¿Cuánto quieres juntar? (meta)</label><div class="in"><input id="meta" name="meta" type="number" inputmode="decimal" step="any" value="3000000"><span>CLP</span></div></div><div class="f"><label for="ini">Lo que ya tienes ahorrado</label><div class="in"><input id="ini" name="ini" type="number" inputmode="decimal" step="any" value="200000"><span>CLP</span></div></div><div class="f"><label for="meses">¿En cuántos meses?</label><div class="in"><input id="meses" name="meses" type="number" inputmode="decimal" step="1" value="24"><span>meses</span></div></div><div class="f"><label for="tasa">Rentabilidad anual estimada del ahorro</label><div class="in"><input id="tasa" name="tasa" type="number" inputmode="decimal" step="any" value="4"><span>%</span></div></div><div class="f"><label for="inf">Inflación anual estimada (opcional)</label><div class="in"><input id="inf" name="inf" type="number" inputmode="decimal" step="any" value="0"><span>%</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Tasa mensual = rentabilidad anual ÷ 12.<br>Lo que ya tienes crece: ahorro inicial × (1 + tasa mensual)^meses.<br>Aporte mensual = (meta − ahorro inicial crecido) × tasa mensual ÷ ((1 + tasa mensual)^meses − 1). Se supone que depositas al final de cada mes.<br>Sin rentabilidad (0 %): aporte mensual = (meta − ahorro inicial) ÷ meses.<br>Con inflación: la meta se ajusta a pesos del futuro = meta × (1 + inflación)^(meses ÷ 12).<br>Por semana = aporte mensual × 12 ÷ 52. Por día = aporte mensual × 12 ÷ 365.</div>
+<h2>Ejemplo</h2>
+<p>Quieres juntar $3.000.000 en 24 meses y ya tienes $200.000. Con una rentabilidad de 4 % anual necesitas ahorrar $111.590 al mes (unos $25.751 por semana). En total aportas $2.878.155 y la rentabilidad pone $121.845. Si guardaras la plata sin rentabilidad, tendrías que ahorrar $116.667 al mes.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué rentabilidad pongo?</summary><p>La de donde vas a guardar el dinero: una cuenta de ahorro, un depósito a plazo o un fondo mutuo. Las tasas cambian, así que revisa la tasa vigente en tu banco o en la ficha del fondo. Si no sabes, pon 0 %: así el resultado es seguro y cualquier rentabilidad será un extra.</p></details><details><summary>¿Para qué sirve la inflación?</summary><p>Si tu meta es comprar algo, es probable que en dos años cueste más. Al poner una inflación estimada, la calculadora sube la meta a pesos del futuro. Puedes mirar la inflación de los últimos 12 meses que publica el INE como referencia; no es un valor fijo.</p></details><details><summary>¿Y si me sale un aporte muy alto?</summary><p>Prueba con más meses, empieza con una meta más chica o busca gastos que puedas recortar. Un ahorro pequeño que cumples todos los meses rinde más que uno grande que abandonas.</p></details><details><summary>¿Sirve para ahorrar en UF o en dólares?</summary><p>Sí, siempre que todos los montos estén en la misma moneda. El resultado se muestra con signo $, pero el cálculo es el mismo; la rentabilidad debe ser la de esa moneda.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="interes-compuesto.html">Interés compuesto</a><a href="calculadora-iva-chile.html">IVA Chile (19 %)</a><a href="conversor-uf-pesos.html">Conversor UF a pesos</a><a href="simulador-credito-cuota.html">Simulador de crédito y cuota</a><a href="sueldo-liquido-chile.html">Sueldo líquido Chile</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>

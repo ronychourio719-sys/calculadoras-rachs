@@ -286,6 +286,29 @@ const C = {
       ? ['Ojo: un ' + n(d1 * 100, 2) + ' % más un ' + n(d2 * 100, 2) + ' % adicional no es un ' + n((d1 + d2) * 100, 2) + ' %. El segundo se aplica sobre el precio ya rebajado, así que el descuento total es ' + pct(tot, 2) + '.', '']
       : ['Antes de comprar, compara con el precio que tenía el producto unas semanas antes: así sabes si el descuento es real.', ''];
     return {big: [clp(fin), cant > 1 ? 'precio final por unidad' : 'precio final'], rows, bars: [['Pagas', f, pct(f, 1)], ['Ahorras', tot, pct(tot, 1)]], msg};
+  },
+  ahorro(v) {
+    if (!(v.meta > 0)) return {big: ['—', ''], msg: ['Escribe cuánto dinero quieres juntar (la meta).', 'bad']};
+    if (!(v.meses >= 1)) return {big: ['—', ''], msg: ['Escribe en cuántos meses quieres lograrlo (1 o más).', 'bad']};
+    const m = Math.round(v.meses), ini = Math.max(0, v.ini || 0), tasa = v.tasa || 0, inf = Math.max(0, v.inf || 0) / 100;
+    if (tasa <= -100) return {big: ['—', ''], msg: ['La rentabilidad anual debe ser mayor que −100 %.', 'bad']};
+    const r = tasa / 100 / 12, g = (1 + r) ** m, meta = v.meta * (1 + inf) ** (m / 12);
+    const fin = (k, a) => r === 0 ? ini + a * k : ini * (1 + r) ** k + a * ((1 + r) ** k - 1) / r;
+    const plazo = m === 1 ? '1 mes' : m + ' meses';
+    if (fin(m, 0) >= meta) return {big: [clp(0), 'al mes'], rows: [['Lo que ya tienes llegaría a', clp(fin(m, 0))], ['Meta', clp(meta)]],
+      msg: ['¡Ya tienes lo suficiente! Con lo ahorrado y la rentabilidad que escribiste llegas a la meta en ' + plazo + ' sin aportar más.', 'good']};
+    const a = r === 0 ? (meta - ini) / m : (meta - ini * g) * r / (g - 1), apor = ini + a * m;
+    const rows = [['Por semana (aprox.)', clp(a * 12 / 52)], ['Por día (aprox.)', clp(a * 12 / 365)],
+      ['Total que aportas', clp(apor)], ['Intereses o rentabilidad ganada', clp(meta - apor)]];
+    if (r !== 0) rows.push(['Sin rentabilidad necesitarías al mes', clp((meta - ini) / m)]);
+    if (inf > 0) rows.push(['Meta ajustada por inflación', clp(meta) + ' (hoy ' + clp(v.meta) + ')']);
+    const step = Math.max(1, Math.ceil(m / 6)), pts = [];
+    for (let k = step; k < m; k += step) pts.push(k); pts.push(m);
+    const bars = pts.map(k => ['Mes ' + k, fin(k, a) / meta, clp(fin(k, a))]);
+    const msg = a > v.meta * .25
+      ? ['Es un aporte alto para la meta. Si te cuesta, prueba con más meses o una meta por etapas: es mejor un ahorro que puedas cumplir todos los meses.', 'bad']
+      : ['Tip: programa una transferencia automática el día que te pagan, así ahorras antes de gastar. La rentabilidad no está asegurada: revisa la tasa real de tu cuenta de ahorro, depósito o fondo.', ''];
+    return {big: [clp(a), 'al mes durante ' + plazo], rows, bars, msg};
   }
 };
 globalThis.RACHS_C = C;
