@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inflación y poder de compra | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de inflación y poder de compra. Calcula cuánto poder de compra pierde tu dinero con la inflación, cuánto necesitarás en el futuro y si tu ahorro le gana al alza de precios. Gratis y simple. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula cuánto poder de compra pierde tu dinero con la inflación, cuánto necesitarás en el futuro y si tu ahorro le gana al alza de precios. Gratis y simple.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/inflacion-poder-de-compra.html">
+<meta property="og:title" content="Inflación y poder de compra | Calculadora gratis">
+<meta property="og:description" content="Calcula cuánto poder de compra pierde tu dinero con la inflación, cuánto necesitarás en el futuro y si tu ahorro le gana al alza de precios. Gratis y simple.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué inflación pongo?", "acceptedAnswer": {"@type": "Answer", "text": "La inflación cambia todos los años, así que el valor es una estimación. Como referencia puedes mirar la variación del IPC de los últimos 12 meses que publica el INE y la meta de inflación del Banco Central de Chile. Prueba con varios valores para ver un escenario bueno y uno malo."}}, {"@type": "Question", "name": "¿Qué es la rentabilidad real?", "acceptedAnswer": {"@type": "Answer", "text": "Es lo que realmente crece tu dinero después de descontar el alza de los precios. Si tu ahorro gana 5 % y la inflación es 4 %, la rentabilidad real es cerca de 1 %: tienes más pesos y también puedes comprar un poco más."}}, {"@type": "Question", "name": "¿Por qué una cuenta sin intereses pierde plata?", "acceptedAnswer": {"@type": "Answer", "text": "Porque los pesos que tienes no cambian, pero las cosas suben de precio. No pierdes pesos, pierdes lo que puedes comprar con ellos. Por eso los ahorros de largo plazo suelen ir a instrumentos que se reajustan o que tienen rentabilidad, siempre revisando su riesgo."}}, {"@type": "Question", "name": "¿Qué tiene que ver la UF con esto?", "acceptedAnswer": {"@type": "Answer", "text": "La UF se reajusta cada día según la inflación (IPC) del mes anterior. Un ahorro o una deuda en UF mantiene su poder de compra: por eso muchos créditos, arriendos y depósitos en Chile se expresan en UF."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#finanzas">Finanzas y Chile</a></div>
+<div class="hero"><div><h1>Inflación: cuánto valdrá tu dinero y cuánto poder de compra pierdes</h1>
+<p class="lead">Con el tiempo los precios suben y la misma plata alcanza para menos. Escribe un monto, la inflación que esperas y los años, y ves al tiro cuánto valdrá ese dinero en pesos de hoy, cuánto necesitarás para comprar lo mismo y cuántos años tardan los precios en duplicarse. Si pones la rentabilidad de tu ahorro, sabrás si le gana o no a la inflación.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="inflacion" autocomplete="off"><div class="f"><label for="monto">Dinero que tienes hoy</label><div class="in"><input id="monto" name="monto" type="number" inputmode="decimal" step="any" value="1000000"><span>CLP</span></div></div><div class="f"><label for="inf">Inflación anual estimada (IPC)</label><div class="in"><input id="inf" name="inf" type="number" inputmode="decimal" step="any" value="4"><span>%</span></div></div><div class="f"><label for="anos">¿Cuántos años quieres mirar?</label><div class="in"><input id="anos" name="anos" type="number" inputmode="decimal" step="any" value="10"><span>años</span></div></div><div class="f"><label for="tasa">Rentabilidad anual de tu ahorro (opcional)</label><div class="in"><input id="tasa" name="tasa" type="number" inputmode="decimal" step="any" value="0"><span>%</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Factor de inflación = (1 + inflación anual)^años.<br>Poder de compra futuro (en pesos de hoy) = dinero de hoy ÷ factor de inflación.<br>Para comprar lo mismo necesitarás = dinero de hoy × factor de inflación.<br>Pérdida de poder de compra = 1 − 1 ÷ factor de inflación.<br>Años para que los precios se dupliquen = ln(2) ÷ ln(1 + inflación anual).<br>Con rentabilidad: tu ahorro llega a dinero × (1 + rentabilidad)^años. Rentabilidad real anual = (1 + rentabilidad) ÷ (1 + inflación) − 1.</div>
+<h2>Ejemplo</h2>
+<p>Tienes $1.000.000 guardado sin rentabilidad y la inflación promedio es 4 % al año. En 10 años los precios suben 48 %: para comprar lo mismo vas a necesitar $1.480.244, y tu millón solo comprará lo que hoy compran $675.564 (pierde 32,4 % de poder de compra). Si en cambio lo ahorras al 5 % anual, llegas a $1.628.895, que en pesos de hoy son $1.100.423: una rentabilidad real de 0,96 % al año.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué inflación pongo?</summary><p>La inflación cambia todos los años, así que el valor es una estimación. Como referencia puedes mirar la variación del IPC de los últimos 12 meses que publica el INE y la meta de inflación del Banco Central de Chile. Prueba con varios valores para ver un escenario bueno y uno malo.</p></details><details><summary>¿Qué es la rentabilidad real?</summary><p>Es lo que realmente crece tu dinero después de descontar el alza de los precios. Si tu ahorro gana 5 % y la inflación es 4 %, la rentabilidad real es cerca de 1 %: tienes más pesos y también puedes comprar un poco más.</p></details><details><summary>¿Por qué una cuenta sin intereses pierde plata?</summary><p>Porque los pesos que tienes no cambian, pero las cosas suben de precio. No pierdes pesos, pierdes lo que puedes comprar con ellos. Por eso los ahorros de largo plazo suelen ir a instrumentos que se reajustan o que tienen rentabilidad, siempre revisando su riesgo.</p></details><details><summary>¿Qué tiene que ver la UF con esto?</summary><p>La UF se reajusta cada día según la inflación (IPC) del mes anterior. Un ahorro o una deuda en UF mantiene su poder de compra: por eso muchos créditos, arriendos y depósitos en Chile se expresan en UF.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="interes-compuesto.html">Interés compuesto</a><a href="calculadora-iva-chile.html">IVA Chile (19 %)</a><a href="conversor-uf-pesos.html">Conversor UF a pesos</a><a href="simulador-credito-cuota.html">Simulador de crédito y cuota</a><a href="sueldo-liquido-chile.html">Sueldo líquido Chile</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>

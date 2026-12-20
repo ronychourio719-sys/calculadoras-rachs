@@ -345,3 +345,41 @@ footer p{margin:.3em 0}
 .rb-tw small{color:var(--bad)}
 .rb-finbtn{display:grid;gap:8px;margin-top:10px}
 .rb-ayuda{margin-top:16px}.rb-ayuda p{font-size:15px}
+/* App: aprender a leer la hora (rl-) */
+.rl-top{display:grid;gap:10px}
+.rl-card{margin-top:16px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 0 #d7e2ef;text-align:center}
+.rl-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rl-chip{background:#eef4ff;border-radius:99px;padding:6px 12px;font-size:17px;font-weight:700}
+.rl-barra #rlsnd{margin-left:auto;background:#fff;padding:6px 10px;box-shadow:0 2px 0 #c9d3e0}
+.rl-q{font-size:clamp(20px,5.4vw,26px);font-weight:700;margin:6px auto 4px;max-width:none;line-height:1.3}
+.rl-q small{display:block;font-size:17px;font-weight:600;color:#4a5a6e}
+.rl-meta{font-size:1.5em;color:#2b6fd6}
+.rl-reloj{max-width:340px;margin:0 auto}
+.rl-reloj svg{display:block;width:100%;height:auto;border-radius:50%;outline-offset:4px}
+.rl-reloj svg.mueve{cursor:grab;touch-action:none}
+.rl-ley{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin:6px auto;font-size:15px;font-weight:700;max-width:none}
+.rl-ley .c{color:#d63a5f}.rl-ley .l{color:#2b6fd6}
+.rl-dig{font-size:clamp(46px,13vw,64px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:#1d2a3a;letter-spacing:.02em}
+.rl-pal{margin:4px auto 8px;max-width:none;font-size:20px}.rl-pal b{display:block}.rl-pal small{display:block;font-size:16px;color:#4a5a6e}
+.rl-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:10px auto 0}
+.rl-ctrl button{background:#eef4ff;color:#1d2a3a;font-size:20px;font-weight:700;min-height:56px;box-shadow:0 4px 0 #bfd0ea;touch-action:manipulation}
+.rl-ctrl button:active{transform:translateY(3px);box-shadow:0 1px 0 #bfd0ea}
+.rl-ctrl .rl-uno{display:none}.rl.n3 .rl-ctrl .rl-uno{display:block}
+.rl-tip{font-size:15px;color:#4a5a6e;margin:8px auto;max-width:none}
+.rl-pista{background:#fff8e6;border-radius:14px;padding:6px 14px;margin:10px auto 0;max-width:520px;text-align:left;font-size:16px}
+.rl-pista p{margin:6px 0;max-width:none}.rl-pista .rl-24{color:#4a5a6e}
+.rl-pista:empty{display:none}
+.rl .k-opc button{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rl .k-opc button small{font-size:14px;font-weight:600;line-height:1.25}
+.rl .k-opc button:disabled{cursor:default}
+.rl-acc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.rl-sec{background:#fff6d6;color:#1d2a3a;padding:12px 16px;font-weight:700;box-shadow:0 3px 0 #e0c36a}
+.rl-sig{margin-top:10px}
+.rl-min{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px;font-size:15px;color:#4a5a6e}
+.rl-min input{width:22px;height:22px;accent-color:#3a86ff}
+.rl-estrellas{font-size:30px;letter-spacing:2px;margin:8px 0;color:#c9d3e0;overflow-wrap:anywhere}
+.rl-finbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.rl [hidden]{display:none!important}
+.rl .k-modos,.rl .k-niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rl .k-modos button,.rl .k-niveles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;font-size:16px;line-height:1.2;text-align:center;min-height:58px}
+.rl .k-modos button b{font-size:22px}.rl .k-niveles button small{font-size:13px;font-weight:600;opacity:.85}

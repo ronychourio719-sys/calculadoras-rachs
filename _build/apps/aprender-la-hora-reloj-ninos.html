@@ -1,0 +1,52 @@
+<div class="kids rl">
+<div class="rl-top">
+<div class="k-modos" id="rlmodos" role="group" aria-label="Qué quieres hacer">
+<button type="button" data-m="explorar" class="on"><b>🔍</b>Explorar</button>
+<button type="button" data-m="leer"><b>❓</b>¿Qué hora es?</button>
+<button type="button" data-m="poner"><b>✋</b>Pon la hora</button>
+</div>
+<div class="k-niveles" id="rlniveles" role="group" aria-label="Nivel">
+<button type="button" data-n="1" class="on"><b>🐣 Fácil</b><small>en punto y media</small></button>
+<button type="button" data-n="2"><b>🐥 Medio</b><small>cuartos y de 5 en 5</small></button>
+<button type="button" data-n="3"><b>🦉 Difícil</b><small>minuto a minuto</small></button>
+</div>
+</div>
+<div class="rl-card" id="rlcard">
+<div class="rl-barra" id="rlbarra" hidden>
+<span class="rl-chip" id="rlnum">Pregunta 1 de 10</span><span class="rl-chip" id="rlest">⭐ 0</span>
+<button type="button" id="rlsnd" aria-pressed="true" title="Sonido">🔊</button>
+</div>
+<div class="k-meter" id="rlmeterw" hidden><i id="rlmeter"></i></div>
+<p class="rl-q" id="rlq" aria-live="polite"></p>
+<div class="rl-reloj"><svg id="rlsvg" tabindex="0" viewBox="-130 -130 260 260" role="img" aria-label="Reloj"></svg></div>
+<p class="rl-ley"><span class="c">▬ corta: la hora</span><span class="l">▬ larga: los minutos</span></p>
+<div class="rl-dig" id="rldig"></div>
+<p class="rl-pal" id="rlpal"></p>
+<div class="rl-ctrl" id="rlctrl">
+<button type="button" data-d="-60">⏪ Hora</button><button type="button" data-d="60">Hora ⏩</button>
+<button type="button" data-d="-5">➖ 5 min</button><button type="button" data-d="5">➕ 5 min</button>
+<button type="button" data-d="-1" class="rl-uno">➖ 1 min</button><button type="button" data-d="1" class="rl-uno">➕ 1 min</button>
+</div>
+<p class="rl-tip" id="rltip">👆 También puedes arrastrar la manecilla larga con el dedo o el mouse.</p>
+<div class="rl-pista" id="rlpista" aria-live="polite"></div>
+<div class="k-opc" id="rlopc"></div>
+<div class="rl-acc" id="rlacc">
+<button type="button" id="rllisto" class="k-gran">✅ ¡Listo!</button>
+<button type="button" id="rlverpista" class="rl-sec">💡 Pista</button>
+<button type="button" id="rlahora" class="rl-sec">🕰️ La hora de verdad</button>
+<button type="button" id="rlazar" class="rl-sec">🎲 Una hora al azar</button>
+<button type="button" id="rljugar" class="k-gran">🎮 ¡A jugar!</button>
+</div>
+<div class="k-fb" id="rlfb" aria-live="polite"></div>
+<button type="button" id="rlsig" class="k-gran rl-sig" hidden>Siguiente ➡️</button>
+<label class="rl-min"><input type="checkbox" id="rlmin" checked> Ver los minutos alrededor del reloj</label>
+</div>
+<div class="k-fin" id="rlfin" hidden>
+<div class="k-trofeo" id="rltrofeo">🏆</div><h3 id="rlfintxt">¡Muy bien!</h3><p id="rlfinsub"></p>
+<div class="rl-estrellas" id="rlestrellas"></div>
+<div class="rl-finbtn"><button type="button" id="rlotra" class="k-gran">🔁 Jugar otra vez</button><button type="button" id="rlexp" class="rl-sec">🔍 Explorar el reloj</button></div>
+</div>
+<details class="k-profe"><summary>👩‍🏫 Para profesores y papás: hojas para imprimir y proyector</summary>
+<p>Imprime una hoja con 9 relojes para escribir la hora y 3 relojes vacíos para dibujar las manecillas, del nivel elegido. La segunda página trae las respuestas. En la sala, usa la pantalla completa y el modo Explorar: mueve las manecillas y pregunta al curso qué hora es.</p>
+<button type="button" id="rlhoja">🖨️ Hoja de ejercicios</button> <button type="button" id="rlfull">📽️ Pantalla completa</button></details>
+</div>

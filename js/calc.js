@@ -309,6 +309,29 @@ const C = {
       ? ['Es un aporte alto para la meta. Si te cuesta, prueba con más meses o una meta por etapas: es mejor un ahorro que puedas cumplir todos los meses.', 'bad']
       : ['Tip: programa una transferencia automática el día que te pagan, así ahorras antes de gastar. La rentabilidad no está asegurada: revisa la tasa real de tu cuenta de ahorro, depósito o fondo.', ''];
     return {big: [clp(a), 'al mes durante ' + plazo], rows, bars, msg};
+  },
+  inflacion(v) {
+    if (!(v.monto > 0)) return {big: ['—', ''], msg: ['Escribe un monto de dinero (mayor que 0).', 'bad']};
+    if (!(v.anos > 0)) return {big: ['—', ''], msg: ['Escribe cuántos años quieres mirar (mayor que 0).', 'bad']};
+    const i = (v.inf || 0) / 100, t = (v.tasa || 0) / 100;
+    if (i <= -1 || t <= -1) return {big: ['—', ''], msg: ['La inflación y la rentabilidad deben ser mayores que −100 %.', 'bad']};
+    const anos = v.anos, f = (1 + i) ** anos, hoy = v.monto / f;
+    const plazo = anos === 1 ? '1 año' : n(anos, 1) + ' años';
+    const rows = [['Para comprar lo mismo que hoy necesitarás', clp(v.monto * f)],
+      ['Los precios suben en total', pct(f - 1)], ['Tu dinero pierde poder de compra', pct(1 - 1 / f)]];
+    if (i > 0) rows.push(['Con esta inflación los precios se duplican en', n(Math.log(2) / Math.log(1 + i), 1) + ' años']);
+    let msg;
+    if (t !== 0) {
+      const nom = v.monto * (1 + t) ** anos, real = nom / f, rr = (1 + t) / (1 + i) - 1;
+      rows.push(['Con tu ahorro al ' + n(v.tasa, 2) + ' % anual tendrás', clp(nom)], ['Eso, en pesos de hoy, equivale a', clp(real)],
+        ['Rentabilidad real anual (descontando la inflación)', pct(rr, 2)]);
+      msg = rr >= 0 ? ['Tu ahorro le gana a la inflación que escribiste: crece ' + pct(rr, 2) + ' al año en poder de compra. La rentabilidad no está asegurada; revisa la tasa real de tu cuenta, depósito o fondo.', 'good']
+        : ['Tu ahorro crece menos que los precios: aunque tengas más pesos, cada año compras menos. Busca una alternativa que al menos se reajuste por inflación (por ejemplo, en UF).', 'bad'];
+    } else msg = ['El dinero guardado sin rentabilidad pierde valor con la inflación. La inflación cambia todos los años: revisa el IPC de los últimos 12 meses que publica el INE y usa un valor estimado, no una certeza.', ''];
+    const yrs = Math.max(1, Math.round(anos)), step = Math.ceil(yrs / 8), pts = [];
+    for (let y = step; y < yrs; y += step) pts.push(y); pts.push(anos);
+    const bars = [['Hoy', 1, clp(v.monto)], ...pts.map(y => ['Año ' + n(y, 1), 1 / (1 + i) ** y, clp(v.monto / (1 + i) ** y)])];
+    return {big: [clp(hoy), 'es lo que valdrán ' + clp(v.monto) + ' en ' + plazo + ' (en pesos de hoy)'], rows, bars, msg};
   }
 };
 globalThis.RACHS_C = C;

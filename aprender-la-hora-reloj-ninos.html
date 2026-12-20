@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprender a leer la hora (reloj para niños) | App gratis</title>
+<meta name="claude:search" content="App web gratis: aprender a leer la hora (reloj para niños). Juego gratis: aprende a leer la hora en un reloj de agujas. Explora el reloj, adivina qué hora es y pon la hora tú. Con pistas, estrellas y hojas imprimibles.">
+<meta name="description" content="Juego gratis: aprende a leer la hora en un reloj de agujas. Explora el reloj, adivina qué hora es y pon la hora tú. Con pistas, estrellas y hojas imprimibles.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/aprender-la-hora-reloj-ninos.html">
+<meta property="og:title" content="Aprender a leer la hora (reloj para niños) | App gratis">
+<meta property="og:description" content="Juego gratis: aprende a leer la hora en un reloj de agujas. Explora el reloj, adivina qué hora es y pon la hora tú. Con pistas, estrellas y hojas imprimibles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Página para niños: NUNCA poner anuncios aquí -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Para qué edad es?", "acceptedAnswer": {"@type": "Answer", "text": "Para niños de 6 a 9 años, desde 1º básico. El nivel Fácil sirve para empezar con las horas en punto y las medias; el Difícil, para cuando ya cuentan de 5 en 5 y quieren leer cualquier minuto."}}, {"@type": "Question", "name": "¿Cómo lo uso en la sala de clases?", "acceptedAnswer": {"@type": "Answer", "text": "Proyecta el modo Explorar en pantalla completa, mueve las manecillas y pide al curso que diga la hora en voz alta. También puedes imprimir una hoja con 9 relojes para escribir la hora y 3 para dibujar las manecillas, con las respuestas en la segunda página."}}, {"@type": "Question", "name": "¿Por qué muestra los minutos alrededor del reloj?", "acceptedAnswer": {"@type": "Answer", "text": "Para que los niños vean que cada número vale 5 minutos para la manecilla larga. Cuando ya lo dominen, desmarca «Ver los minutos alrededor del reloj» para practicar como en un reloj de verdad."}}, {"@type": "Question", "name": "¿Pide datos o tiene anuncios?", "acceptedAnswer": {"@type": "Answer", "text": "No. No hay anuncios ni registro. Las estrellas y los récords se guardan solo en este navegador."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Aprender a leer la hora: reloj interactivo para niños</h1>
+<p class="lead">Un reloj grande y colorido para aprender la hora jugando. En Explorar los niños mueven la manecilla larga con el dedo y ven al tiro la hora en números y en palabras, con una explicación de dónde está cada manecilla. Después pueden jugar a adivinar qué hora marca el reloj o a ponerlo en la hora que se pide. Sin anuncios, sin registro y sin datos personales.</p>
+<div class="calc app" data-app="aprender-la-hora-reloj-ninos"><div class="kids rl">
+<div class="rl-top">
+<div class="k-modos" id="rlmodos" role="group" aria-label="Qué quieres hacer">
+<button type="button" data-m="explorar" class="on"><b>🔍</b>Explorar</button>
+<button type="button" data-m="leer"><b>❓</b>¿Qué hora es?</button>
+<button type="button" data-m="poner"><b>✋</b>Pon la hora</button>
+</div>
+<div class="k-niveles" id="rlniveles" role="group" aria-label="Nivel">
+<button type="button" data-n="1" class="on"><b>🐣 Fácil</b><small>en punto y media</small></button>
+<button type="button" data-n="2"><b>🐥 Medio</b><small>cuartos y de 5 en 5</small></button>
+<button type="button" data-n="3"><b>🦉 Difícil</b><small>minuto a minuto</small></button>
+</div>
+</div>
+<div class="rl-card" id="rlcard">
+<div class="rl-barra" id="rlbarra" hidden>
+<span class="rl-chip" id="rlnum">Pregunta 1 de 10</span><span class="rl-chip" id="rlest">⭐ 0</span>
+<button type="button" id="rlsnd" aria-pressed="true" title="Sonido">🔊</button>
+</div>
+<div class="k-meter" id="rlmeterw" hidden><i id="rlmeter"></i></div>
+<p class="rl-q" id="rlq" aria-live="polite"></p>
+<div class="rl-reloj"><svg id="rlsvg" tabindex="0" viewBox="-130 -130 260 260" role="img" aria-label="Reloj"></svg></div>
+<p class="rl-ley"><span class="c">▬ corta: la hora</span><span class="l">▬ larga: los minutos</span></p>
+<div class="rl-dig" id="rldig"></div>
+<p class="rl-pal" id="rlpal"></p>
+<div class="rl-ctrl" id="rlctrl">
+<button type="button" data-d="-60">⏪ Hora</button><button type="button" data-d="60">Hora ⏩</button>
+<button type="button" data-d="-5">➖ 5 min</button><button type="button" data-d="5">➕ 5 min</button>
+<button type="button" data-d="-1" class="rl-uno">➖ 1 min</button><button type="button" data-d="1" class="rl-uno">➕ 1 min</button>
+</div>
+<p class="rl-tip" id="rltip">👆 También puedes arrastrar la manecilla larga con el dedo o el mouse.</p>
+<div class="rl-pista" id="rlpista" aria-live="polite"></div>
+<div class="k-opc" id="rlopc"></div>
+<div class="rl-acc" id="rlacc">
+<button type="button" id="rllisto" class="k-gran">✅ ¡Listo!</button>
+<button type="button" id="rlverpista" class="rl-sec">💡 Pista</button>
+<button type="button" id="rlahora" class="rl-sec">🕰️ La hora de verdad</button>
+<button type="button" id="rlazar" class="rl-sec">🎲 Una hora al azar</button>
+<button type="button" id="rljugar" class="k-gran">🎮 ¡A jugar!</button>
+</div>
+<div class="k-fb" id="rlfb" aria-live="polite"></div>
+<button type="button" id="rlsig" class="k-gran rl-sig" hidden>Siguiente ➡️</button>
+<label class="rl-min"><input type="checkbox" id="rlmin" checked> Ver los minutos alrededor del reloj</label>
+</div>
+<div class="k-fin" id="rlfin" hidden>
+<div class="k-trofeo" id="rltrofeo">🏆</div><h3 id="rlfintxt">¡Muy bien!</h3><p id="rlfinsub"></p>
+<div class="rl-estrellas" id="rlestrellas"></div>
+<div class="rl-finbtn"><button type="button" id="rlotra" class="k-gran">🔁 Jugar otra vez</button><button type="button" id="rlexp" class="rl-sec">🔍 Explorar el reloj</button></div>
+</div>
+<details class="k-profe"><summary>👩‍🏫 Para profesores y papás: hojas para imprimir y proyector</summary>
+<p>Imprime una hoja con 9 relojes para escribir la hora y 3 relojes vacíos para dibujar las manecillas, del nivel elegido. La segunda página trae las respuestas. En la sala, usa la pantalla completa y el modo Explorar: mueve las manecillas y pregunta al curso qué hora es.</p>
+<button type="button" id="rlhoja">🖨️ Hoja de ejercicios</button> <button type="button" id="rlfull">📽️ Pantalla completa</button></details>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">La manecilla corta (roja) marca la hora y la larga (azul) marca los minutos.<br>Cada número del reloj vale 5 minutos para la manecilla larga: si apunta al 3 son 3 × 5 = 15 minutos. Las rayitas chicas son de 1 minuto.<br>Cuando ya pasó la hora pero no llega la siguiente, la corta queda entre dos números: la hora es el número más chico (entre el 3 y el 4 son «las tres y algo»).<br>Fácil: solo en punto y y media. Medio: y cuarto, menos cuarto y de 5 en 5 minutos. Difícil: cualquier minuto.<br>¿Qué hora es?: 10 relojes con 4 respuestas. Pon la hora: 10 horas para marcar con los botones o arrastrando la manecilla larga. Cada acierto es una estrella y se guarda el récord por nivel en este equipo.<br>Las respuestas equivocadas se parecen a los errores más comunes, como confundir la corta con la larga o leer la hora siguiente.</div>
+<h2>Ejemplo</h2>
+<p>El reloj marca la manecilla larga en el 9 y la corta casi llegando al 4. La larga en el 9 son 9 × 5 = 45 minutos, y como la corta todavía no llega al 4, la hora es 3. Son las 3:45: «las tres y cuarenta y cinco», que en Chile también decimos «un cuarto para las cuatro». Un error típico es responder 4:45 por ver la corta tan cerca del 4; la pista de la app explica justo eso. En la tarde, en un reloj digital de 24 horas, esa misma hora se escribe 15:45.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Para qué edad es?</summary><p>Para niños de 6 a 9 años, desde 1º básico. El nivel Fácil sirve para empezar con las horas en punto y las medias; el Difícil, para cuando ya cuentan de 5 en 5 y quieren leer cualquier minuto.</p></details><details><summary>¿Cómo lo uso en la sala de clases?</summary><p>Proyecta el modo Explorar en pantalla completa, mueve las manecillas y pide al curso que diga la hora en voz alta. También puedes imprimir una hoja con 9 relojes para escribir la hora y 3 para dibujar las manecillas, con las respuestas en la segunda página.</p></details><details><summary>¿Por qué muestra los minutos alrededor del reloj?</summary><p>Para que los niños vean que cada número vale 5 minutos para la manecilla larga. Cuando ya lo dominen, desmarca «Ver los minutos alrededor del reloj» para practicar como en un reloj de verdad.</p></details><details><summary>¿Pide datos o tiene anuncios?</summary><p>No. No hay anuncios ni registro. Las estrellas y los récords se guardan solo en este navegador.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Gratis para colegios, escuelas y familias</h2>
+<p>Úsalo en la sala con el proyector o en las tablets, e imprime hojas de ejercicios con respuestas. Sin anuncios ni registro. ¿Eres profesor y quieres un tema nuevo? Escríbenos.</p></div>
+<div><a class="cta" href="sobre.html#contacto">Contactar</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/aprender-la-hora-reloj-ninos.js"></script>
+</body>
+</html>
