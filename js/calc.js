@@ -332,6 +332,20 @@ const C = {
     for (let y = step; y < yrs; y += step) pts.push(y); pts.push(anos);
     const bars = [['Hoy', 1, clp(v.monto)], ...pts.map(y => ['Año ' + n(y, 1), 1 / (1 + i) ** y, clp(v.monto / (1 + i) ** y)])];
     return {big: [clp(hoy), 'es lo que valdrán ' + clp(v.monto) + ' en ' + plazo + ' (en pesos de hoy)'], rows, bars, msg};
+  },
+  honorarios(v) {
+    const t = v.tasa / 100, alLiq = v.modo === 'bruto', num = v.num >= 1 ? Math.floor(v.num) : 1;
+    if (!(v.monto > 0)) return {big: ['—', ''], msg: ['Escribe el monto de la boleta (mayor que 0).', 'bad']};
+    if (!(t >= 0 && t < 1)) return {big: ['—', ''], msg: ['Escribe la retención en % (entre 0 y 99).', 'bad']};
+    const calc = x => { const b = Math.round(alLiq ? v.monto : v.monto / (1 - x)), r = Math.round(b * x); return {b, r, l: b - r}; };
+    const {b, r, l} = calc(t);
+    const rows = [['Total honorarios (bruto)', clp(b)], ['Retención (' + n(v.tasa, 2) + ' %)', '−' + clp(r)], ['Recibes en tu cuenta (líquido)', clp(l)]];
+    if (num > 1) rows.push(['Líquido por ' + num + ' boletas iguales', clp(l * num)], ['Total retenido en esas ' + num + ' boletas', clp(r * num)]);
+    const anos = [['2026', .1525], ['2027', .16], ['2028', .17]].map(([a, x]) => { const c = calc(x); return [a + ' · ' + n(x * 100, 2) + '\u00a0%', alLiq ? c.l : c.b]; });
+    const max = Math.max(...anos.map(a => a[1]));
+    return {big: [clp(alLiq ? l : b), alLiq ? 'líquido que recibes' : 'bruto que debes poner en la boleta'], rows,
+      bars: anos.map(([a, x]) => [a, x / max, clp(x)]),
+      msg: ['Las barras comparan ' + (alLiq ? 'el líquido' : 'el bruto necesario') + ' según el año de emisión de la boleta. La retención es un pago adelantado: se ajusta en tu declaración de renta de abril, donde también se descuentan las cotizaciones previsionales si te corresponden.', '']};
   }
 };
 globalThis.RACHS_C = C;

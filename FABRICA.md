@@ -53,7 +53,7 @@ Se hacen en orden, 2 por vez.
 - [x] Descuento y precio final
 - [x] Ahorro para una meta (cuánto ahorrar al mes)
 - [x] Inflación: poder de compra del dinero
-- [ ] Boleta de honorarios Chile (retención vigente)
+- [x] Boleta de honorarios Chile (retención vigente)
 - [ ] Crédito hipotecario en UF (dividendo)
 - [ ] Rentabilidad anualizada (CAGR)
 - [ ] Margen y apalancamiento en futuros
@@ -119,7 +119,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Estadística fácil: promedio, mediana, moda y desviación de una lista de números
 - [x] ¿Vale la pena esta operación? Juego para entrenar el riesgo-beneficio
 - [x] Aprender a leer la hora (reloj para niños)
-- [ ] Plan para salir de deudas: bola de nieve vs. avalancha
+- [x] Plan para salir de deudas: bola de nieve vs. avalancha
 - [ ] Probabilidades: lanzar dados y monedas miles de veces (ley de los grandes números)
 - [ ] Fracciones con pizzas (niños)
 - [ ] Planificador de cuenta de fondeo día a día

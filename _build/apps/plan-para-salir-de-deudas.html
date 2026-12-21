@@ -1,0 +1,18 @@
+<div class="dd-lista" id="ddlista"></div>
+<div class="ps-btns dd-btns"><button type="button" id="ddadd" class="ps-prim">➕ Agregar deuda</button><button type="button" id="ddvacio">🧹 Empezar en blanco</button><button type="button" id="ddreset">Restablecer ejemplo</button></div>
+<form id="ddf" autocomplete="off" class="dd-extra">
+<div class="f"><label for="ddext">¿Cuánto más puedes pagar al mes, además de las cuotas?</label><div class="in"><input id="ddext" name="ext" type="number" inputmode="numeric" step="any" min="0" value="80000"><span>CLP</span></div></div>
+<div class="dd-mas" role="group" aria-label="Cambiar el pago extra"><button type="button" data-mas="-10000">− $10.000</button><button type="button" data-mas="10000">+ $10.000</button><button type="button" data-mas="50000">+ $50.000</button></div>
+</form>
+<div class="res">
+<div id="ddres">
+<div class="big" aria-live="polite"><strong id="ddbig">—</strong><span id="ddsub"></span></div>
+<p class="dd-t" id="ddelige">Elige tu método (toca uno para ver su plan)</p>
+<div class="dd-met" id="ddmet"></div>
+<canvas id="ddcv" class="appcv" role="img" aria-label="Gráfico de cuánto debes cada mes con cada método"></canvas>
+<p class="appleg" id="ddleg"><span><i style="background:#8fb8ff"></i>bola de nieve</span><span><i style="background:#e3b24f"></i>avalancha</span><span><i style="background:#8b9098"></i>solo cuotas mínimas</span></p>
+</div>
+<p class="msg" id="ddmsg" aria-live="polite"></p>
+<div id="ddplan"></div>
+<div class="dd-acc"><button type="button" id="ddcopy">📋 Copiar mi plan</button></div>
+</div>

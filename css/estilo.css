@@ -383,3 +383,37 @@ footer p{margin:.3em 0}
 .rl .k-modos,.rl .k-niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .rl .k-modos button,.rl .k-niveles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;font-size:16px;line-height:1.2;text-align:center;min-height:58px}
 .rl .k-modos button b{font-size:22px}.rl .k-niveles button small{font-size:13px;font-weight:600;opacity:.85}
+/* App: plan para salir de deudas (dd-) */
+.dd-lista{display:grid;gap:10px;padding:20px 20px 0}
+.dd-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 48px;gap:8px;align-items:end;background:var(--bg);border:1px solid var(--line);border-left:5px solid #e3b24f;border-radius:12px;padding:10px}
+.dd-n{grid-column:1/4;font:inherit;font-size:17px;font-weight:600;min-height:44px;width:100%;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.dd-x{min-height:44px;padding:0;color:var(--soft)}
+.dd-c{display:grid;gap:3px}.dd-c small{font-size:13px;color:var(--soft)}.dd-c:last-child{grid-column:3/5}
+.dd-in{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.dd-in:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.dd-in i{font-style:normal;color:var(--soft);padding:0 8px;font-size:15px}.dd-in i:first-child{padding-right:0}
+.dd-in input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;font-weight:600;min-height:44px;width:100%;padding:6px;-moz-appearance:textfield}
+.dd-in input::-webkit-inner-spin-button,.dd-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:480px){.dd-lista{padding:12px 12px 0}.dd-fila{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.75fr) 44px;gap:6px;padding:8px}.dd-in i{padding:0 5px}.dd-in input{font-size:16px;padding:6px 3px}}
+.app form.dd-extra{border-top:1px solid var(--line);align-items:end}
+.dd-mas{display:flex;gap:8px}.dd-mas button{flex:1;min-height:48px;padding:0 6px;font-weight:600;touch-action:manipulation}
+.dd-t{font-weight:600;font-size:17px;margin:20px 0 10px}.big+.dd-t{margin-top:4px}
+.dd-met{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dd-m{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px;background:#17181b;color:#c9ccd1;border:2px solid #33363b;border-radius:12px;font-size:14px;line-height:1.35}
+.dd-m small{color:#a3a7ad;font-size:13px}.dd-m b{font-size:20px;font-weight:600;color:#f3f3f3;margin-top:4px}.dd-m strong{color:#f3f3f3;font-weight:600}
+.dd-mt{font-weight:600;font-size:16px;color:#8fb8ff}.dd-m.avalancha .dd-mt{color:#e3b24f}
+.dd-m.on{border-color:#8fb8ff;background:#1b2230}.dd-m.avalancha.on{border-color:#e3b24f;background:#2a2314}
+.dd-pasos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.app .dd-pasos li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid #33363b;border-radius:12px;padding:10px 12px;margin:0}
+.dd-pasos li>b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e3b24f;color:#111214}
+.dd-pasos .fin>b{background:none;font-size:24px}.dd-pasos .fin{background:#14271d;border-color:#2c5a40}
+.dd-pasos strong{display:block;font-weight:600;overflow-wrap:anywhere}.dd-pasos small{display:block;color:#a3a7ad;font-size:13px;font-weight:400}
+.dd-pasos em{font-style:normal;font-weight:600;text-align:right;color:#7ee0a8}
+.dd-det{border-color:#33363b;margin-top:14px}.dd-det summary{min-height:44px;display:flex;align-items:center;color:#e3b24f}
+.dd-tab{overflow:auto;max-height:420px;border:1px solid #33363b;border-radius:10px}
+.dd-tab table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dd-tab th,.dd-tab td{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #2a2c30}
+.dd-tab th{position:sticky;top:0;background:#24262a;color:#c9ccd1;font-weight:600}.dd-tab th:first-child,.dd-tab td:first-child{text-align:left}
+.dd-tab .ok{color:#7ee0a8;font-weight:600}.dd-nota{display:block;color:#a3a7ad;font-size:13px;margin-top:8px}
+.dd-acc{margin-top:16px}.dd-acc button{width:100%;min-height:52px;font-weight:600;background:#e3b24f;color:#111214;border-color:#e3b24f}
+.app[data-app="plan-para-salir-de-deudas"] [hidden]{display:none!important}

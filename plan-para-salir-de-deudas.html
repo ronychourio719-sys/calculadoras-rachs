@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan para salir de deudas | App gratis</title>
+<meta name="claude:search" content="App web gratis: plan para salir de deudas. Arma gratis tu plan para salir de deudas: compara bola de nieve y avalancha, mira qué deuda pagar primero, en cuántos meses terminas y cuánto interés ahorras.">
+<meta name="description" content="Arma gratis tu plan para salir de deudas: compara bola de nieve y avalancha, mira qué deuda pagar primero, en cuántos meses terminas y cuánto interés ahorras.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/plan-para-salir-de-deudas.html">
+<meta property="og:title" content="Plan para salir de deudas | App gratis">
+<meta property="og:description" content="Arma gratis tu plan para salir de deudas: compara bola de nieve y avalancha, mira qué deuda pagar primero, en cuántos meses terminas y cuánto interés ahorras.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál de los dos métodos es mejor?", "acceptedAnswer": {"@type": "Answer", "text": "Con los números, avalancha: ataca la tasa más cara y normalmente pagas menos intereses. Bola de nieve suele terminar antes con la primera deuda, y eso ayuda a no abandonar. Si la diferencia en pesos es chica, elige el que de verdad vas a cumplir."}}, {"@type": "Question", "name": "¿Dónde encuentro la tasa mensual y la cuota mínima?", "acceptedAnswer": {"@type": "Answer", "text": "En el estado de cuenta de tu tarjeta o en el detalle de tu crédito. Si solo aparece la tasa anual, divídela por 12 para tener una mensual aproximada. En una tarjeta el pago mínimo cambia cada mes: anota el de este mes y trata de mantener ese monto aunque baje."}}, {"@type": "Question", "name": "¿Por qué el resultado puede ser distinto al del banco?", "acceptedAnswer": {"@type": "Answer", "text": "Porque es una estimación: no incluye comisiones, seguros, intereses por mora ni compras nuevas. Si vas a prepagar un crédito, pide primero el certificado de liquidación o de prepago, donde sale el monto exacto."}}, {"@type": "Question", "name": "¿Y si no me alcanza ni para las cuotas mínimas?", "acceptedAnswer": {"@type": "Answer", "text": "No tomes otro crédito para tapar el hoyo sin comparar el costo total. Habla con cada institución antes de atrasarte y pide opciones por escrito. En Chile también existe un procedimiento de renegociación de deudas para personas en la Superintendencia de Insolvencia y Reemprendimiento: revisa los requisitos en su sitio oficial."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Plan para salir de deudas: ¿bola de nieve o avalancha?</h1>
+<p class="lead">Cuando debes en varias partes, lo difícil es saber por dónde empezar. Anota cada deuda y cuánto puedes poner al mes además de las cuotas mínimas. La app prueba los dos métodos más conocidos, te dice cuántos meses y cuántos intereses te cuesta cada uno y te deja un plan simple: qué pagar cada mes, en qué orden y cuándo quedas libre.</p>
+<div class="calc app" data-app="plan-para-salir-de-deudas"><div class="dd-lista" id="ddlista"></div>
+<div class="ps-btns dd-btns"><button type="button" id="ddadd" class="ps-prim">➕ Agregar deuda</button><button type="button" id="ddvacio">🧹 Empezar en blanco</button><button type="button" id="ddreset">Restablecer ejemplo</button></div>
+<form id="ddf" autocomplete="off" class="dd-extra">
+<div class="f"><label for="ddext">¿Cuánto más puedes pagar al mes, además de las cuotas?</label><div class="in"><input id="ddext" name="ext" type="number" inputmode="numeric" step="any" min="0" value="80000"><span>CLP</span></div></div>
+<div class="dd-mas" role="group" aria-label="Cambiar el pago extra"><button type="button" data-mas="-10000">− $10.000</button><button type="button" data-mas="10000">+ $10.000</button><button type="button" data-mas="50000">+ $50.000</button></div>
+</form>
+<div class="res">
+<div id="ddres">
+<div class="big" aria-live="polite"><strong id="ddbig">—</strong><span id="ddsub"></span></div>
+<p class="dd-t" id="ddelige">Elige tu método (toca uno para ver su plan)</p>
+<div class="dd-met" id="ddmet"></div>
+<canvas id="ddcv" class="appcv" role="img" aria-label="Gráfico de cuánto debes cada mes con cada método"></canvas>
+<p class="appleg" id="ddleg"><span><i style="background:#8fb8ff"></i>bola de nieve</span><span><i style="background:#e3b24f"></i>avalancha</span><span><i style="background:#8b9098"></i>solo cuotas mínimas</span></p>
+</div>
+<p class="msg" id="ddmsg" aria-live="polite"></p>
+<div id="ddplan"></div>
+<div class="dd-acc"><button type="button" id="ddcopy">📋 Copiar mi plan</button></div>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Cada mes: saldo nuevo = saldo × (1 + tasa mensual) − lo que pagas.<br>Presupuesto mensual = suma de las cuotas mínimas + tu pago extra. Se mantiene igual hasta terminar.<br>Primero se paga la cuota mínima de todas las deudas. Lo que sobra va completo a una sola: la deuda en la mira.<br>Bola de nieve: la mira va a la deuda con el saldo más chico, para eliminar una rápido y motivarte.<br>Avalancha: la mira va a la deuda con la tasa más alta, para pagar menos intereses.<br>Cuando una deuda muere, su cuota se suma al ataque de la siguiente. «Solo cuotas mínimas» es pagar siempre la misma cuota de cada deuda, sin extra y sin pasar esa plata a otra.</div>
+<h2>Ejemplo</h2>
+<p>Debes $4.650.000 en cuatro partes: tarjeta de crédito $1.200.000 al 2,9 % mensual, tienda comercial $350.000 al 2,4 %, línea de crédito $600.000 al 2 % y crédito de consumo $2.500.000 al 1,5 %. Las cuotas mínimas suman $215.000 y puedes poner $80.000 más: $295.000 al mes. Con avalancha terminas en 19 meses y pagas $882.039 en intereses; con bola de nieve también son 19 meses, pero pagas $922.056. La diferencia es $40.017 a favor de avalancha, aunque con bola de nieve la primera deuda queda lista en el mes 4 y no en el 10. Pagando solo las cuotas mínimas tardarías 34 meses y pagarías $1.548.585 en intereses.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuál de los dos métodos es mejor?</summary><p>Con los números, avalancha: ataca la tasa más cara y normalmente pagas menos intereses. Bola de nieve suele terminar antes con la primera deuda, y eso ayuda a no abandonar. Si la diferencia en pesos es chica, elige el que de verdad vas a cumplir.</p></details><details><summary>¿Dónde encuentro la tasa mensual y la cuota mínima?</summary><p>En el estado de cuenta de tu tarjeta o en el detalle de tu crédito. Si solo aparece la tasa anual, divídela por 12 para tener una mensual aproximada. En una tarjeta el pago mínimo cambia cada mes: anota el de este mes y trata de mantener ese monto aunque baje.</p></details><details><summary>¿Por qué el resultado puede ser distinto al del banco?</summary><p>Porque es una estimación: no incluye comisiones, seguros, intereses por mora ni compras nuevas. Si vas a prepagar un crédito, pide primero el certificado de liquidación o de prepago, donde sale el monto exacto.</p></details><details><summary>¿Y si no me alcanza ni para las cuotas mínimas?</summary><p>No tomes otro crédito para tapar el hoyo sin comparar el costo total. Habla con cada institución antes de atrasarte y pide opciones por escrito. En Chile también existe un procedimiento de renegociación de deudas para personas en la Superintendencia de Insolvencia y Reemprendimiento: revisa los requisitos en su sitio oficial.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/plan-para-salir-de-deudas.js"></script>
+</body>
+</html>
