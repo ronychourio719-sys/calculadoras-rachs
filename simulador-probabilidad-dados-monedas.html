@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilidades con dados y monedas | App gratis</title>
+<meta name="claude:search" content="App web gratis: probabilidades con dados y monedas. Lanza dados y monedas miles de veces y mira la ley de los grandes números en acción, con gráficos y un juego para adivinar qué es más probable. App gratis.">
+<meta name="description" content="Lanza dados y monedas miles de veces y mira la ley de los grandes números en acción, con gráficos y un juego para adivinar qué es más probable. App gratis.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/simulador-probabilidad-dados-monedas.html">
+<meta property="og:title" content="Probabilidades con dados y monedas | App gratis">
+<meta property="og:description" content="Lanza dados y monedas miles de veces y mira la ley de los grandes números en acción, con gráficos y un juego para adivinar qué es más probable. App gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Si salieron 5 caras seguidas, ¿ahora toca sello?", "acceptedAnswer": {"@type": "Answer", "text": "No. La moneda no tiene memoria: en el próximo lanzamiento la probabilidad de cara sigue siendo 50 %. El porcentaje se acerca a la mitad porque los lanzamientos nuevos son muchísimos más, no porque la moneda «compense» lo que ya salió."}}, {"@type": "Question", "name": "¿Por qué el porcentaje se acerca, pero la diferencia en veces no llega a cero?", "acceptedAnswer": {"@type": "Answer", "text": "Porque son dos cosas distintas. En 100 lanzamientos puedes tener 5 caras de más (5 puntos de diferencia) y en 10.000 puedes tener 50 de más, que son solo 0,5 puntos. La diferencia en veces puede crecer mientras el porcentaje se hace más exacto."}}, {"@type": "Question", "name": "¿Cómo lo uso en clases?", "acceptedAnswer": {"@type": "Answer", "text": "Pide a cada estudiante que lance una moneda real 10 veces y anote sus caras. Junten los resultados del curso y compárenlos con la app en 10, 100 y 10.000 lanzamientos. Después jueguen «¿Qué es más probable?» votando a mano alzada antes de tocar la respuesta."}}, {"@type": "Question", "name": "¿Qué tiene que ver esto con las rachas?", "acceptedAnswer": {"@type": "Answer", "text": "Las rachas son normales en el azar: mira el dato «Racha más larga» después de lanzar 1.000 monedas. Por eso, en cualquier cosa con azar, pocos resultados dicen muy poco y una racha no permite predecir lo que viene."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Probabilidades: lanza dados y monedas miles de veces</h1>
+<p class="lead">¿Sale cara la mitad de las veces? Lanza 10 monedas y quizás no. Lanza 10.000 y verás algo sorprendente. Elige una moneda, un dado, dos dados o tres monedas, toca cuántas veces lanzar y compara lo que salió con lo que dice la teoría. En la otra pestaña, pon a prueba tu intuición con 10 preguntas. Sirve para tareas de probabilidad y para proyectar en la sala.</p>
+<div class="calc app" data-app="simulador-probabilidad-dados-monedas"><div class="nt-tabs" role="tablist">
+<button type="button" role="tab" data-tab="exp" class="on" aria-selected="true">🎲 Lanzar</button>
+<button type="button" role="tab" data-tab="des" aria-selected="false">🤔 ¿Qué es más probable?</button>
+</div>
+<div data-panel="exp">
+<p class="pb-paso">1. Elige qué vas a lanzar</p>
+<div class="pb-modos" id="pbmodos">
+<button type="button" data-modo="moneda">🪙 Una moneda</button>
+<button type="button" data-modo="dado">🎲 Un dado</button>
+<button type="button" data-modo="dados2">🎲🎲 Suma de dos dados</button>
+<button type="button" data-modo="monedas3">🪙🪙🪙 Caras en tres monedas</button>
+</div>
+<p class="pb-paso">2. ¿Cuántas veces?</p>
+<div class="pb-tirar" id="pbtirar">
+<button type="button" data-n="1">1 vez</button>
+<button type="button" data-n="10">10</button>
+<button type="button" data-n="100">100</button>
+<button type="button" data-n="1000">1.000</button>
+<button type="button" data-n="10000">10.000</button>
+<button type="button" id="pbcero">🧹 Empezar de cero</button>
+</div>
+<div class="res">
+<div class="pb-ult" id="pbult"></div>
+<div class="big"><strong id="pbbig">—</strong><span id="pbsub"></span></div>
+<p class="pb-tit">Lo que salió (barra) y lo esperado (línea blanca). Toca una fila para seguirla.</p>
+<div class="pb-barras" id="pbbarras"></div>
+<div class="rows" id="pbrows"></div>
+<p class="pb-tit" id="pbgt"></p>
+<canvas id="pbcv" class="appcv" role="img" aria-label="Gráfico de cómo el porcentaje se acerca a la probabilidad teórica"></canvas>
+<p class="appleg"><span><i style="background:#e3b24f"></i>tu porcentaje</span><span><i style="background:#fff"></i>probabilidad teórica</span><span><i style="background:#3f5f8f;height:10px"></i>variación normal (95 %)</span></p>
+<p class="msg" id="pbmsg" aria-live="polite"></p>
+</div>
+</div>
+<div data-panel="des" hidden>
+<div class="pb-des">
+<div class="pb-marc"><span id="pbnum"></span><span>✅ <b id="pbac">0</b></span><span>🏆 Récord: <b id="pbrec">0</b></span></div>
+<div id="pbjuego">
+<h3 class="pb-q">¿Qué es más probable?</h3>
+<div class="pb-opc" id="pbopc"></div>
+<div class="pb-fb" id="pbfb" aria-live="polite"></div>
+<button type="button" class="nt-prim pb-sig" id="pbsig" hidden>Siguiente ➡️</button>
+</div>
+<div id="pbfin" class="pb-fin" hidden></div>
+</div>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Probabilidad teórica = casos que sirven ÷ todos los casos posibles (si todos son igual de probables).<br>Frecuencia relativa = veces que salió ÷ cantidad de lanzamientos. Es el porcentaje que ves en grande.<br>Ley de los grandes números: mientras más lanzas, más se acerca la frecuencia relativa a la probabilidad teórica.<br>Variación normal (zona azul del gráfico) = p ± 1,96 × √(p × (1 − p) ÷ n). En un momento dado, cerca del 95 % de los experimentos queda ahí. Es una aproximación que funciona mejor con muchos lanzamientos.<br>El gráfico avanza de 1 a 10, de 10 a 100, de 100 a 1.000…, para que se vea bien el comienzo, donde el porcentaje más salta.<br>Los lanzamientos usan números al azar de tu navegador, con dados y monedas justos. Máximo: 1.000.000 por experimento.</div>
+<h2>Ejemplo</h2>
+<p>Al lanzar dos dados hay 6 × 6 = 36 combinaciones. La suma 7 sale con 6 de ellas (1+6, 2+5, 3+4, 4+3, 5+2 y 6+1): su probabilidad es 6 ÷ 36 = 16,67 %. La suma 12 sale solo con 6+6: 1 ÷ 36 = 2,78 %. Si lanzas 36 veces esperas unos seis 7, pero es normal que salgan 3 o 9. Si lanzas 10.000 veces esperas unos 1.667, y lo normal es quedar entre 15,9 % y 17,4 %. Pruébalo: elige «Suma de dos dados», toca la fila del 7 y lanza.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>Si salieron 5 caras seguidas, ¿ahora toca sello?</summary><p>No. La moneda no tiene memoria: en el próximo lanzamiento la probabilidad de cara sigue siendo 50 %. El porcentaje se acerca a la mitad porque los lanzamientos nuevos son muchísimos más, no porque la moneda «compense» lo que ya salió.</p></details><details><summary>¿Por qué el porcentaje se acerca, pero la diferencia en veces no llega a cero?</summary><p>Porque son dos cosas distintas. En 100 lanzamientos puedes tener 5 caras de más (5 puntos de diferencia) y en 10.000 puedes tener 50 de más, que son solo 0,5 puntos. La diferencia en veces puede crecer mientras el porcentaje se hace más exacto.</p></details><details><summary>¿Cómo lo uso en clases?</summary><p>Pide a cada estudiante que lance una moneda real 10 veces y anote sus caras. Junten los resultados del curso y compárenlos con la app en 10, 100 y 10.000 lanzamientos. Después jueguen «¿Qué es más probable?» votando a mano alzada antes de tocar la respuesta.</p></details><details><summary>¿Qué tiene que ver esto con las rachas?</summary><p>Las rachas son normales en el azar: mira el dato «Racha más larga» después de lanzar 1.000 monedas. Por eso, en cualquier cosa con azar, pocos resultados dicen muy poco y una racha no permite predecir lo que viene.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/simulador-probabilidad-dados-monedas.js"></script>
+</body>
+</html>

@@ -346,6 +346,28 @@ const C = {
     return {big: [clp(alLiq ? l : b), alLiq ? 'líquido que recibes' : 'bruto que debes poner en la boleta'], rows,
       bars: anos.map(([a, x]) => [a, x / max, clp(x)]),
       msg: ['Las barras comparan ' + (alLiq ? 'el líquido' : 'el bruto necesario') + ' según el año de emisión de la boleta. La retención es un pago adelantado: se ajusta en tu declaración de renta de abril, donde también se descuentan las cotizaciones previsionales si te corresponden.', '']};
+  },
+  hipotecario(v) {
+    const pie = v.pie || 0, seg = v.seg || 0, k = Math.round(v.anos * 12), i = v.tasa / 100 / 12;
+    if (!(v.precio > 0)) return {big: ['—', ''], msg: ['Escribe el precio de la vivienda en UF (mayor que 0).', 'bad']};
+    if (!(pie >= 0 && pie < 100)) return {big: ['—', ''], msg: ['El pie debe estar entre 0 y 99 %.', 'bad']};
+    if (!(k > 0 && v.anos <= 40)) return {big: ['—', ''], msg: ['Escribe un plazo entre 1 y 40 años.', 'bad']};
+    if (!(i >= 0 && v.tasa < 100)) return {big: ['—', ''], msg: ['Escribe la tasa anual del crédito (por ejemplo 4,1).', 'bad']};
+    if (!(v.uf > 0)) return {big: ['—', ''], msg: ['Escribe el valor de la UF del día.', 'bad']};
+    if (!(seg >= 0)) return {big: ['—', ''], msg: ['Los seguros no pueden ser negativos.', 'bad']};
+    const uf = x => n(x, 2) + ' UF', P = v.precio * (1 - pie / 100);
+    const cuota = (m, r) => r === 0 ? P / m : P * r / (1 - (1 + r) ** -m), c = cuota(k, i), div = c + seg;
+    const saldo = m => m >= k ? 0 : i === 0 ? P - c * m : P * (1 + i) ** m - c * ((1 + i) ** m - 1) / i;
+    const rows = [['Dividendo en UF', uf(div)], ['Pie que pagas tú', uf(v.precio - P) + ' (' + clp((v.precio - P) * v.uf) + ')'],
+      ['Monto del crédito', uf(P) + ' (' + clp(P * v.uf) + ')'], ['Cuota sin seguros', uf(c) + ' (' + clp(c * v.uf) + ')'],
+      ['Intereses en todo el plazo', uf(c * k - P)], ['Total a pagar con seguros (sin el pie)', uf(div * k)],
+      ['Si la tasa fuera 1 punto más alta', clp((cuota(k, i + .01 / 12) + seg) * v.uf) + ' al mes'],
+      ['Ingreso líquido para que sea el 25 %', clp(div * 4 * v.uf)]];
+    const anos = k / 12, paso = Math.max(1, Math.ceil(anos / 6)), pts = [0];
+    for (let y = paso; y < anos; y += paso) pts.push(y); pts.push(anos);
+    const bars = pts.map(y => [y ? 'Año ' + n(y, 1) : 'Hoy', saldo(Math.round(y * 12)) / P, uf(Math.max(0, saldo(Math.round(y * 12))))]);
+    return {big: [clp(div * v.uf), 'dividendo mensual aprox.'], rows, bars,
+      msg: ['Las barras muestran cuánto te falta por pagar del crédito. En UF la cuota no cambia, pero en pesos sube junto con la UF. No incluye gastos iniciales (tasación, notaría, impuesto de timbres, Conservador). Compara la CAE entre bancos.', '']};
   }
 };
 globalThis.RACHS_C = C;

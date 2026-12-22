@@ -1,0 +1,45 @@
+<div class="nt-tabs" role="tablist">
+<button type="button" role="tab" data-tab="exp" class="on" aria-selected="true">🎲 Lanzar</button>
+<button type="button" role="tab" data-tab="des" aria-selected="false">🤔 ¿Qué es más probable?</button>
+</div>
+<div data-panel="exp">
+<p class="pb-paso">1. Elige qué vas a lanzar</p>
+<div class="pb-modos" id="pbmodos">
+<button type="button" data-modo="moneda">🪙 Una moneda</button>
+<button type="button" data-modo="dado">🎲 Un dado</button>
+<button type="button" data-modo="dados2">🎲🎲 Suma de dos dados</button>
+<button type="button" data-modo="monedas3">🪙🪙🪙 Caras en tres monedas</button>
+</div>
+<p class="pb-paso">2. ¿Cuántas veces?</p>
+<div class="pb-tirar" id="pbtirar">
+<button type="button" data-n="1">1 vez</button>
+<button type="button" data-n="10">10</button>
+<button type="button" data-n="100">100</button>
+<button type="button" data-n="1000">1.000</button>
+<button type="button" data-n="10000">10.000</button>
+<button type="button" id="pbcero">🧹 Empezar de cero</button>
+</div>
+<div class="res">
+<div class="pb-ult" id="pbult"></div>
+<div class="big"><strong id="pbbig">—</strong><span id="pbsub"></span></div>
+<p class="pb-tit">Lo que salió (barra) y lo esperado (línea blanca). Toca una fila para seguirla.</p>
+<div class="pb-barras" id="pbbarras"></div>
+<div class="rows" id="pbrows"></div>
+<p class="pb-tit" id="pbgt"></p>
+<canvas id="pbcv" class="appcv" role="img" aria-label="Gráfico de cómo el porcentaje se acerca a la probabilidad teórica"></canvas>
+<p class="appleg"><span><i style="background:#e3b24f"></i>tu porcentaje</span><span><i style="background:#fff"></i>probabilidad teórica</span><span><i style="background:#3f5f8f;height:10px"></i>variación normal (95 %)</span></p>
+<p class="msg" id="pbmsg" aria-live="polite"></p>
+</div>
+</div>
+<div data-panel="des" hidden>
+<div class="pb-des">
+<div class="pb-marc"><span id="pbnum"></span><span>✅ <b id="pbac">0</b></span><span>🏆 Récord: <b id="pbrec">0</b></span></div>
+<div id="pbjuego">
+<h3 class="pb-q">¿Qué es más probable?</h3>
+<div class="pb-opc" id="pbopc"></div>
+<div class="pb-fb" id="pbfb" aria-live="polite"></div>
+<button type="button" class="nt-prim pb-sig" id="pbsig" hidden>Siguiente ➡️</button>
+</div>
+<div id="pbfin" class="pb-fin" hidden></div>
+</div>
+</div>

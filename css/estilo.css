@@ -417,3 +417,43 @@ footer p{margin:.3em 0}
 .dd-tab .ok{color:#7ee0a8;font-weight:600}.dd-nota{display:block;color:#a3a7ad;font-size:13px;margin-top:8px}
 .dd-acc{margin-top:16px}.dd-acc button{width:100%;min-height:52px;font-weight:600;background:#e3b24f;color:#111214;border-color:#e3b24f}
 .app[data-app="plan-para-salir-de-deudas"] [hidden]{display:none!important}
+/* App: Probabilidades con dados y monedas */
+.pb-paso{margin:16px 20px 8px;font-weight:600}
+.pb-modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:0 20px}
+.pb-modos button{min-height:54px;font-weight:600;padding:8px 10px}
+.pb-modos button.on{background:var(--dark);color:#e3b24f;border-color:var(--dark)}
+.pb-tirar{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;padding:0 20px 20px}
+.pb-tirar button{min-height:54px;font-size:18px;font-weight:600;padding:4px 8px}
+.pb-tirar [data-n]{background:#e3b24f;color:#111214;border-color:#e3b24f}
+.pb-tirar [data-n]:active{transform:translateY(2px)}
+.pb-tirar button:disabled{opacity:.45;cursor:not-allowed}
+.pb-tirar #pbcero{grid-column:1/-1;font-size:15px;min-height:44px}
+.pb-ult{min-height:84px;margin-bottom:14px}
+.pb-ult small{display:block;color:#a3a7ad;font-size:13px;margin-bottom:6px}
+.pb-ult div{display:flex;flex-wrap:wrap;gap:6px 10px}
+.pb-ult span{display:inline-flex;align-items:center;gap:3px}
+.pb-dado{font-style:normal;font-size:46px;line-height:1;color:#fff}
+.pb-mon{font-style:normal;font-size:12px;font-weight:600;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e3b24f;color:#111214}
+.pb-mon.s{background:#c9ccd1}
+.pb-tit{margin:16px 0 8px;font-size:14px;color:#c9ccd1;max-width:none}
+.pb-barras{display:grid;gap:4px;margin-bottom:16px}
+.pb-barras button{display:grid;grid-template-columns:4em minmax(0,1fr) 4.2em 4em;gap:8px;align-items:center;min-height:44px;padding:4px 8px;background:transparent;color:#f3f3f3;border-color:transparent;text-align:left;font-size:15px}
+.pb-barras button.on{border-color:#e3b24f;background:#2c2414}
+.pb-barras u{position:relative;display:block;height:20px;border-radius:4px;background:#25282c;text-decoration:none}
+.pb-barras u i{display:block;height:100%;border-radius:4px;background:#e3b24f}
+.pb-barras u s{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-3px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #111214}
+.pb-barras b,.pb-barras small{text-align:right;font-weight:600;white-space:nowrap}
+.pb-barras small{color:#a3a7ad;font-weight:400;font-size:13px}
+.pb-des{padding:20px}
+.pb-marc{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft)}
+.pb-q{font-size:24px;margin:16px 0 12px}
+.pb-opc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pb-opc button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;padding:14px;font-size:18px;font-weight:600;text-align:center}
+.pb-opc em{font-style:normal;font-size:30px;line-height:1.1}
+.pb-opc .ig{grid-column:1/-1;min-height:56px}
+.pb-opc button.bien{border:2px solid var(--good);color:var(--good)}
+.pb-opc button.mal{border:2px solid var(--bad);color:var(--bad)}
+.pb-fb p{font-weight:600;margin:14px 0 6px}.pb-fb .ok{color:var(--good);font-size:20px}.pb-fb .no{color:var(--bad);font-size:20px}
+.pb-fb ul{margin:0;padding-left:20px}.pb-fb li{margin-bottom:6px}
+.pb-sig,.pb-fin button{min-height:54px;font-size:18px;font-weight:600;margin-top:14px}
+.pb-fin{text-align:center;padding:20px 0}.pb-fin h3{font-size:32px}.pb-fin p{margin-inline:auto}
