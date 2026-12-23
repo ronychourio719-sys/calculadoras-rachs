@@ -457,3 +457,28 @@ footer p{margin:.3em 0}
 .pb-fb ul{margin:0;padding-left:20px}.pb-fb li{margin-bottom:6px}
 .pb-sig,.pb-fin button{min-height:54px;font-size:18px;font-weight:600;margin-top:14px}
 .pb-fin{text-align:center;padding:20px 0}.pb-fin h3{font-size:32px}.pb-fin p{margin-inline:auto}
+
+/* App: fracciones con pizzas (niños) */
+.fp .k-modos{grid-template-columns:repeat(4,1fr)}
+@media(max-width:620px){.fp .k-modos{grid-template-columns:1fr 1fr}}
+.fp-uno{max-width:300px;margin:6px auto}
+.fp-uno svg{display:block;width:100%;height:auto}
+.fp svg.mueve .fp-t{cursor:pointer}
+.fp-f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-weight:800;line-height:1.1;min-width:1.3em;font-variant-numeric:tabular-nums}
+.fp-f i{font-style:normal;padding:.06em .2em;color:#c22f52}
+.fp-f i+i{border-top:.1em solid #1d2a3a;color:#2560c4}
+.fp-res .fp-f{font-size:46px}.fp-res .rl-pal{margin-top:8px}
+.fp .rl-q .fp-f{font-size:1.5em;margin:0 .15em}
+.fp .rl-ctrl button{font-size:17px;padding:8px 6px}
+.fp .rl-ctrl button:disabled{opacity:.45;cursor:default}
+.fp .k-opc button.bien .fp-f i,.fp .k-opc button.mal .fp-f i,.fp-dos button.bien .fp-f i,.fp-dos button.mal .fp-f i{color:inherit;border-color:currentColor}
+.fp .k-opc button.bien,.fp-dos button.bien{background:#0a7d5c!important;color:#fff!important;box-shadow:0 4px 0 #065c43!important}
+.fp-dos button.mal{background:var(--k4);color:#fff;box-shadow:0 4px 0 #c22f52}
+.fp-dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:10px auto 0}
+.fp-dos button{background:#eef4ff;color:#1d2a3a;padding:12px 8px;box-shadow:0 4px 0 #bfd0ea;display:flex;flex-direction:column;align-items:center;gap:8px}
+.fp-dos svg{width:100%;max-width:180px;height:auto}.fp-dos .fp-f{font-size:34px}.fp-dos small{font-size:15px;font-weight:600}
+.fp-dos.tapa svg{display:none}
+.fp-dos .ig{grid-column:1/-1;font-size:20px;font-weight:700;min-height:56px;justify-content:center}
+.fp-eq{margin-top:14px;font-size:16px}.fp-eq p{margin:0 auto 8px;max-width:none}
+.fp-eq div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.fp-eq span:not(.fp-f){display:flex;flex-direction:column;align-items:center;gap:4px}.fp-eq svg{width:76px;height:76px}.fp-eq .fp-f{font-size:22px}

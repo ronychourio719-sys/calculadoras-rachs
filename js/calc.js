@@ -368,6 +368,27 @@ const C = {
     const bars = pts.map(y => [y ? 'Año ' + n(y, 1) : 'Hoy', saldo(Math.round(y * 12)) / P, uf(Math.max(0, saldo(Math.round(y * 12))))]);
     return {big: [clp(div * v.uf), 'dividendo mensual aprox.'], rows, bars,
       msg: ['Las barras muestran cuánto te falta por pagar del crédito. En UF la cuota no cambia, pero en pesos sube junto con la UF. No incluye gastos iniciales (tasación, notaría, impuesto de timbres, Conservador). Compara la CAE entre bancos.', '']};
+  },
+  cagr(v) {
+    const f = v.mon === 'USD' ? usd : clp, inf = (v.inf || 0) / 100;
+    if (!(v.ini > 0)) return {big: ['—', ''], msg: ['Escribe el valor inicial (mayor que 0).', 'bad']};
+    if (!(v.fin > 0)) return {big: ['—', ''], msg: ['Escribe el valor final (mayor que 0).', 'bad']};
+    if (!(v.plazo > 0)) return {big: ['—', ''], msg: ['Escribe cuánto tiempo pasó (mayor que 0).', 'bad']};
+    if (!(inf > -1)) return {big: ['—', ''], msg: ['La inflación debe ser mayor que −100 %.', 'bad']};
+    const anos = v.plazo / ({meses: 12, dias: 365}[v.uni] || 1), x = v.fin / v.ini, r = x ** (1 / anos) - 1;
+    if (!(Number.isFinite(r) && r < 1e4)) return {big: ['—', ''], msg: ['El plazo es muy corto para llevar este resultado a un año. Mira solo la rentabilidad total: ' + pct(x - 1, 2) + '.', 'bad']};
+    const rows = [['Rentabilidad total del período', pct(x - 1, 2)], [v.fin >= v.ini ? 'Ganancia' : 'Pérdida', f(Math.abs(v.fin - v.ini))],
+      ['Equivale cada mes a', pct((1 + r) ** (1 / 12) - 1, 2)]];
+    if (anos > 1) rows.push(['Promedio simple (total ÷ años), solo para comparar', pct((x - 1) / anos, 2)]);
+    if (inf !== 0) rows.push(['Rentabilidad real anual (sin inflación)', pct((1 + r) / (1 + inf) - 1, 2)]);
+    if (r > 0 && anos >= 1) rows.push(['A ese ritmo se duplicaría en', n(Math.log(2) / Math.log(1 + r), 1) + ' años']);
+    const paso = anos / Math.min(8, Math.max(2, Math.ceil(anos))), pts = []; for (let t = 0; t < anos - paso / 2; t += paso) pts.push(t); pts.push(anos);
+    const max = Math.max(v.ini, v.fin), bars = pts.map(t => [t ? (anos < 2 ? 'Mes ' + n(t * 12, 1) : 'Año ' + n(t, 1)) : 'Inicio', x ** (t / anos) * v.ini / max, f(x ** (t / anos) * v.ini)]);
+    const msg = anos < 1 ? ['Ojo: es menos de un año. Anualizar supone que ese resultado se repite todo el año, y eso casi nunca pasa. Mira también la rentabilidad total del período.', 'bad']
+      : r < 0 ? ['La inversión perdió valor en el período: ' + pct(-r, 2) + ' por año en promedio.', 'bad']
+      : inf !== 0 && r < inf ? ['Tu dinero creció menos que la inflación que escribiste: con ese monto hoy compras menos que al empezar.', 'bad']
+      : ['Las barras muestran un crecimiento parejo. En la vida real hay años buenos y malos, y lo que pasó antes no asegura lo que viene.', ''];
+    return {big: [pct(r, 2), 'de rentabilidad anualizada (CAGR)'], rows, bars, msg};
   }
 };
 globalThis.RACHS_C = C;

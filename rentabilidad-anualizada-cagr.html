@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentabilidad anualizada (CAGR) | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de rentabilidad anualizada (cagr). Calcula gratis la rentabilidad anualizada (CAGR) de una inversión con su valor inicial, valor final y plazo. Compara alternativas y descuenta la inflación. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula gratis la rentabilidad anualizada (CAGR) de una inversión con su valor inicial, valor final y plazo. Compara alternativas y descuenta la inflación.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/rentabilidad-anualizada-cagr.html">
+<meta property="og:title" content="Rentabilidad anualizada (CAGR) | Calculadora gratis">
+<meta property="og:description" content="Calcula gratis la rentabilidad anualizada (CAGR) de una inversión con su valor inicial, valor final y plazo. Compara alternativas y descuenta la inflación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no basta con dividir la ganancia por los años?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cada año se gana también sobre lo ganado antes. Un 55 % en 5 años dividido por 5 da 11 %, pero si de verdad ganaras 11 % cada año terminarías con 68,5 % y no con 55 %. El CAGR sí llega justo al valor final."}}, {"@type": "Question", "name": "¿Sirve si fui agregando o sacando plata?", "acceptedAnswer": {"@type": "Answer", "text": "No directamente. Esta fórmula supone una sola inversión al principio y ningún movimiento después. Si hiciste aportes, parte del valor final es plata tuya y el resultado saldría inflado. En ese caso se usa la tasa interna de retorno (TIR), que considera la fecha de cada movimiento."}}, {"@type": "Question", "name": "¿Tengo que descontar comisiones e impuestos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si quieres ver lo que de verdad ganaste. En valor final pon lo que recibirías en tu cuenta después de comisiones e impuestos, y en valor inicial todo lo que pagaste para entrar."}}, {"@type": "Question", "name": "¿Un buen CAGR pasado asegura el futuro?", "acceptedAnswer": {"@type": "Answer", "text": "No. Resume lo que ya ocurrió y además esconde los altibajos: dos inversiones con el mismo CAGR pueden haber tenido caídas muy distintas en el camino. Úsalo para comparar, no para predecir."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#finanzas">Finanzas y Chile</a></div>
+<div class="hero"><div><h1>Calculadora de rentabilidad anualizada (CAGR)</h1>
+<p class="lead">«Gané un 55 %» suena bien, pero ¿en cuánto tiempo? No es lo mismo lograrlo en 2 años que en 10. La rentabilidad anualizada, o CAGR por su sigla en inglés, convierte el resultado total en un porcentaje por año. Así puedes comparar un depósito a plazo, un fondo, una propiedad o un negocio con la misma vara.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="cagr" autocomplete="off"><div class="f"><label for="ini">Valor inicial</label><div class="in"><input id="ini" name="ini" type="number" inputmode="decimal" step="any" value="2000000"></div></div><div class="f"><label for="fin">Valor final</label><div class="in"><input id="fin" name="fin" type="number" inputmode="decimal" step="any" value="3100000"></div></div><div class="f"><label for="plazo">Tiempo que pasó</label><div class="in"><input id="plazo" name="plazo" type="number" inputmode="decimal" step="any" value="5"></div></div><div class="f"><label for="uni">Medido en</label><div class="in"><select id="uni" name="uni"><option value="anos" selected>Años</option><option value="meses">Meses</option><option value="dias">Días</option></select></div></div><div class="f"><label for="inf">Inflación anual del período (opcional)</label><div class="in"><input id="inf" name="inf" type="number" inputmode="decimal" step="any" value="4"><span>%</span></div></div><div class="f"><label for="mon">Moneda</label><div class="in"><select id="mon" name="mon"><option value="CLP" selected>Pesos chilenos</option><option value="USD">Dólares</option></select></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Años = tiempo que pasó (meses ÷ 12 o días ÷ 365).<br>Rentabilidad total = valor final ÷ valor inicial − 1.<br>CAGR = (valor final ÷ valor inicial)^(1 ÷ años) − 1.<br>Rentabilidad real = (1 + CAGR) ÷ (1 + inflación) − 1.<br>Años para duplicar = ln(2) ÷ ln(1 + CAGR), si se mantuviera el mismo ritmo.<br>La inflación inicial (4 %) es solo un ejemplo, no un dato oficial: cámbiala por el promedio anual de tu período, que puedes revisar con el IPC del INE (ine.gob.cl). Si no la quieres usar, pon 0.</div>
+<h2>Ejemplo</h2>
+<p>Invertiste $2.000.000 y después de 5 años tienes $3.100.000. Ganaste $1.100.000, un 55 % en total. La rentabilidad anualizada es 9,16 %, que equivale a 0,73 % cada mes. Si la inflación promedio fue de 4 % al año, tu ganancia real fue de 4,96 % anual. Ahora compara: si esos mismos $3.100.000 hubieran tardado 8 años en juntarse, la rentabilidad anualizada sería de solo 5,63 %, aunque el total siga siendo 55 %.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Por qué no basta con dividir la ganancia por los años?</summary><p>Porque cada año se gana también sobre lo ganado antes. Un 55 % en 5 años dividido por 5 da 11 %, pero si de verdad ganaras 11 % cada año terminarías con 68,5 % y no con 55 %. El CAGR sí llega justo al valor final.</p></details><details><summary>¿Sirve si fui agregando o sacando plata?</summary><p>No directamente. Esta fórmula supone una sola inversión al principio y ningún movimiento después. Si hiciste aportes, parte del valor final es plata tuya y el resultado saldría inflado. En ese caso se usa la tasa interna de retorno (TIR), que considera la fecha de cada movimiento.</p></details><details><summary>¿Tengo que descontar comisiones e impuestos?</summary><p>Sí, si quieres ver lo que de verdad ganaste. En valor final pon lo que recibirías en tu cuenta después de comisiones e impuestos, y en valor inicial todo lo que pagaste para entrar.</p></details><details><summary>¿Un buen CAGR pasado asegura el futuro?</summary><p>No. Resume lo que ya ocurrió y además esconde los altibajos: dos inversiones con el mismo CAGR pueden haber tenido caídas muy distintas en el camino. Úsalo para comparar, no para predecir.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="interes-compuesto.html">Interés compuesto</a><a href="calculadora-iva-chile.html">IVA Chile (19 %)</a><a href="conversor-uf-pesos.html">Conversor UF a pesos</a><a href="simulador-credito-cuota.html">Simulador de crédito y cuota</a><a href="sueldo-liquido-chile.html">Sueldo líquido Chile</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>

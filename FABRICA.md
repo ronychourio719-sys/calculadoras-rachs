@@ -55,7 +55,7 @@ Se hacen en orden, 2 por vez.
 - [x] Inflación: poder de compra del dinero
 - [x] Boleta de honorarios Chile (retención vigente)
 - [x] Crédito hipotecario en UF (dividendo)
-- [ ] Rentabilidad anualizada (CAGR)
+- [x] Rentabilidad anualizada (CAGR)
 - [ ] Margen y apalancamiento en futuros
 - [ ] Promedio de entrada (varias entradas)
 - [ ] Punto de equilibrio de un negocio
@@ -121,7 +121,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Aprender a leer la hora (reloj para niños)
 - [x] Plan para salir de deudas: bola de nieve vs. avalancha
 - [x] Probabilidades: lanzar dados y monedas miles de veces (ley de los grandes números)
-- [ ] Fracciones con pizzas (niños)
+- [x] Fracciones con pizzas (niños)
 - [ ] Planificador de cuenta de fondeo día a día
 - [ ] Fondo de emergencia: cuántos meses tengo cubiertos
 - [ ] La tienda: comprar con monedas y calcular el vuelto (niños)
