@@ -1,0 +1,40 @@
+<details class="cf-cfg" id="cfcfg">
+<summary><span>⚙️ Reglas de tu evaluación</span><small id="cfsum"></small><b>Tocar para cambiarlas</b></summary>
+<form id="cff" autocomplete="off">
+<div class="f"><label for="cfcta">Tamaño de la cuenta</label><div class="in"><input id="cfcta" name="cta" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cfobj">Objetivo de ganancia</label><div class="in"><input id="cfobj" name="obj" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cfmax">Pérdida máxima</label><div class="in"><input id="cfmax" name="max" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cftipo">Tipo de pérdida máxima</label><div class="in"><select id="cftipo" name="tipo"><option value="tope">Móvil al cierre, para en el saldo inicial</option><option value="movil">Móvil al cierre, sube siempre</option><option value="fija">Fija</option></select></div></div>
+<div class="f"><label for="cfdia">Límite de pérdida diaria (0 = no hay)</label><div class="in"><input id="cfdia" name="dia" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cfpausa">Si tocas el límite diario</label><div class="in"><select id="cfpausa" name="pausa"><option value="falla">Pierdes la cuenta</option><option value="pausa">Solo paras ese día</option></select></div></div>
+<div class="f"><label for="cfcons">Consistencia: mejor día máximo (0 = no hay)</label><div class="in"><input id="cfcons" name="cons" type="number" inputmode="decimal" min="0" max="100" step="any"><span>%</span></div></div>
+<div class="f"><label for="cfmin">Mínimo de días operados</label><div class="in"><input id="cfmin" name="min" type="number" inputmode="numeric" min="0" step="1"><span>días</span></div></div>
+<p class="cf-sub">Tu plan personal</p>
+<div class="f"><label for="cfrie">Riesgo por operación</label><div class="in"><input id="cfrie" name="rie" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cfops">Pérdidas que te permites por día</label><div class="in"><input id="cfops" name="ops" type="number" inputmode="numeric" min="1" step="1"><span>ops.</span></div></div>
+<div class="f"><label for="cfplan">Días de trading de tu plan</label><div class="in"><input id="cfplan" name="plan" type="number" inputmode="numeric" min="1" step="1"><span>días</span></div></div>
+</form>
+</details>
+<div class="cf-dia">
+<p class="cf-ej" id="cfej">👀 Estás viendo un ejemplo. <button type="button" id="cfnuevo">Empezar mi plan</button></p>
+<form id="cfd" autocomplete="off">
+<label for="cfmonto" id="cflab">¿Cómo cerró el día?</label>
+<div class="in"><input id="cfmonto" type="number" inputmode="decimal" min="0" step="any" placeholder="Monto, por ejemplo 200"><span>USD</span></div>
+<div class="cf-gp"><button type="button" class="g" data-s="1">+ Gané</button><button type="button" class="p" data-s="-1">− Perdí</button><button type="button" data-s="0">Quedé en cero</button></div>
+<p class="cf-av" id="cfav" aria-live="polite"></p>
+</form>
+<div class="cf-chips" id="cfchips"></div>
+</div>
+<div class="res">
+<div id="cfres">
+<p class="cf-luz" id="cfluz" aria-live="polite"></p>
+<div class="big"><strong id="cfbig">—</strong><span id="cfsub"></span></div>
+<div class="cf-av2"><div class="cf-m"><i id="cfbar"></i></div><small id="cfbart"></small></div>
+<div class="rows" id="cfrows"></div>
+<canvas id="cfcv" class="appcv" role="img" aria-label="Gráfico del saldo de cada día, el piso que no puedes tocar y la meta"></canvas>
+<p class="appleg"><span><i style="background:#e3b24f"></i>tu saldo</span><span><i style="background:#4fd08c"></i>meta</span><span><i style="background:#ff8a80"></i>piso</span><span><i style="background:#8b9098"></i>ruta que falta</span></p>
+<div id="cfextra"></div>
+</div>
+<p class="msg" id="cfmsg" aria-live="polite"></p>
+<div class="cf-acc"><button type="button" id="cfcopy">📋 Copiar mi plan de hoy</button><button type="button" id="cfmas">+5 días al plan</button><button type="button" id="cfreset">Ver ejemplo</button></div>
+</div>

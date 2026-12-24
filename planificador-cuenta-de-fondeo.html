@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador de cuenta de fondeo día a día | App gratis</title>
+<meta name="claude:search" content="App web gratis: planificador de cuenta de fondeo día a día. Planifica gratis tu cuenta de fondeo día a día: colchón antes del límite, tope de pérdida para hoy, meta diaria, drawdown fijo o móvil y regla de consistencia.">
+<meta name="description" content="Planifica gratis tu cuenta de fondeo día a día: colchón antes del límite, tope de pérdida para hoy, meta diaria, drawdown fijo o móvil y regla de consistencia.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/planificador-cuenta-de-fondeo.html">
+<meta property="og:title" content="Planificador de cuenta de fondeo día a día | App gratis">
+<meta property="og:description" content="Planifica gratis tu cuenta de fondeo día a día: colchón antes del límite, tope de pérdida para hoy, meta diaria, drawdown fijo o móvil y regla de consistencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué tipo de pérdida máxima tengo que elegir?", "acceptedAnswer": {"@type": "Answer", "text": "El que diga el reglamento de tu cuenta. «Fija» no se mueve nunca. «Móvil al cierre» sube cuando cierras un día con un nuevo saldo máximo y nunca baja. Si tu empresa usa pérdida móvil en tiempo real, que cuenta también la ganancia abierta que no cerraste, el piso verdadero puede estar más arriba que el de esta app: confía siempre en el panel de tu empresa."}}, {"@type": "Question", "name": "¿Qué es la regla de consistencia?", "acceptedAnswer": {"@type": "Answer", "text": "Algunas empresas no aceptan que casi toda la ganancia venga de un solo día. Si el máximo es 50 % y tu mejor día fue de US$2.000, necesitas al menos US$4.000 en total aunque el objetivo sea US$3.000. La app recalcula la meta sola. Si tu cuenta no tiene esa regla, pon 0."}}, {"@type": "Question", "name": "¿Tengo que llegar al ritmo diario todos los días?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un promedio para saber si el plan es realista, no una cuota. Habrá días sin entradas y días perdedores. Si el ritmo sube mucho, lo sano es darse más días cuando la evaluación lo permite, no aumentar el riesgo."}}, {"@type": "Question", "name": "¿Usar el planificador asegura pasar la evaluación?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo ordena los números. El resultado depende de tu sistema, tu disciplina y el mercado. Operar tiene riesgo, y también puedes perder lo que pagaste por la evaluación."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Planificador de cuenta de fondeo: tu plan día a día</h1>
+<p class="lead">Muchas evaluaciones de fondeo no se pierden por un mal sistema, sino por no saber cuánto espacio queda. Anota el resultado de cada día y el planificador te dice qué hacer mañana: cuánto puedes perder sin romper una regla, cuántas operaciones perdedoras aguantas y qué ritmo necesitas. Escribe las reglas de tu propia empresa; las que vienen puestas son solo un ejemplo.</p>
+<div class="calc app" data-app="planificador-cuenta-de-fondeo"><details class="cf-cfg" id="cfcfg">
+<summary><span>⚙️ Reglas de tu evaluación</span><small id="cfsum"></small><b>Tocar para cambiarlas</b></summary>
+<form id="cff" autocomplete="off">
+<div class="f"><label for="cfcta">Tamaño de la cuenta</label><div class="in"><input id="cfcta" name="cta" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cfobj">Objetivo de ganancia</label><div class="in"><input id="cfobj" name="obj" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cfmax">Pérdida máxima</label><div class="in"><input id="cfmax" name="max" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cftipo">Tipo de pérdida máxima</label><div class="in"><select id="cftipo" name="tipo"><option value="tope">Móvil al cierre, para en el saldo inicial</option><option value="movil">Móvil al cierre, sube siempre</option><option value="fija">Fija</option></select></div></div>
+<div class="f"><label for="cfdia">Límite de pérdida diaria (0 = no hay)</label><div class="in"><input id="cfdia" name="dia" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cfpausa">Si tocas el límite diario</label><div class="in"><select id="cfpausa" name="pausa"><option value="falla">Pierdes la cuenta</option><option value="pausa">Solo paras ese día</option></select></div></div>
+<div class="f"><label for="cfcons">Consistencia: mejor día máximo (0 = no hay)</label><div class="in"><input id="cfcons" name="cons" type="number" inputmode="decimal" min="0" max="100" step="any"><span>%</span></div></div>
+<div class="f"><label for="cfmin">Mínimo de días operados</label><div class="in"><input id="cfmin" name="min" type="number" inputmode="numeric" min="0" step="1"><span>días</span></div></div>
+<p class="cf-sub">Tu plan personal</p>
+<div class="f"><label for="cfrie">Riesgo por operación</label><div class="in"><input id="cfrie" name="rie" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="cfops">Pérdidas que te permites por día</label><div class="in"><input id="cfops" name="ops" type="number" inputmode="numeric" min="1" step="1"><span>ops.</span></div></div>
+<div class="f"><label for="cfplan">Días de trading de tu plan</label><div class="in"><input id="cfplan" name="plan" type="number" inputmode="numeric" min="1" step="1"><span>días</span></div></div>
+</form>
+</details>
+<div class="cf-dia">
+<p class="cf-ej" id="cfej">👀 Estás viendo un ejemplo. <button type="button" id="cfnuevo">Empezar mi plan</button></p>
+<form id="cfd" autocomplete="off">
+<label for="cfmonto" id="cflab">¿Cómo cerró el día?</label>
+<div class="in"><input id="cfmonto" type="number" inputmode="decimal" min="0" step="any" placeholder="Monto, por ejemplo 200"><span>USD</span></div>
+<div class="cf-gp"><button type="button" class="g" data-s="1">+ Gané</button><button type="button" class="p" data-s="-1">− Perdí</button><button type="button" data-s="0">Quedé en cero</button></div>
+<p class="cf-av" id="cfav" aria-live="polite"></p>
+</form>
+<div class="cf-chips" id="cfchips"></div>
+</div>
+<div class="res">
+<div id="cfres">
+<p class="cf-luz" id="cfluz" aria-live="polite"></p>
+<div class="big"><strong id="cfbig">—</strong><span id="cfsub"></span></div>
+<div class="cf-av2"><div class="cf-m"><i id="cfbar"></i></div><small id="cfbart"></small></div>
+<div class="rows" id="cfrows"></div>
+<canvas id="cfcv" class="appcv" role="img" aria-label="Gráfico del saldo de cada día, el piso que no puedes tocar y la meta"></canvas>
+<p class="appleg"><span><i style="background:#e3b24f"></i>tu saldo</span><span><i style="background:#4fd08c"></i>meta</span><span><i style="background:#ff8a80"></i>piso</span><span><i style="background:#8b9098"></i>ruta que falta</span></p>
+<div id="cfextra"></div>
+</div>
+<p class="msg" id="cfmsg" aria-live="polite"></p>
+<div class="cf-acc"><button type="button" id="cfcopy">📋 Copiar mi plan de hoy</button><button type="button" id="cfmas">+5 días al plan</button><button type="button" id="cfreset">Ver ejemplo</button></div>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Piso = saldo que no puedes tocar. Fijo: cuenta − pérdida máxima. Móvil: saldo de cierre más alto − pérdida máxima (según la empresa, deja de subir al llegar al saldo inicial).<br>Colchón = saldo actual − piso.<br>Tope para hoy = riesgo por operación × pérdidas que te permites en el día. Si ese monto toca el límite diario o el piso, la app baja el número de operaciones.<br>Ritmo necesario = lo que falta para la meta ÷ días que quedan en tu plan.<br>Consistencia: si tu mejor día no puede pasar de un % de la ganancia total, la meta efectiva es la mayor entre el objetivo y mejor día ÷ ese %.<br>Semáforo rojo: aguantas menos de 5 pérdidas seguidas, necesitas más de 3 R por día o una sola pérdida rompe una regla. Amarillo: menos de 8 pérdidas, más de 1,5 R por día o hay que bajar las operaciones de hoy. Verde: el resto.<br>Se calcula con el resultado de cierre de cada día. No ve lo que pasó dentro del día.</div>
+<h2>Ejemplo</h2>
+<p>Cuenta de US$50.000, objetivo US$3.000, pérdida máxima US$2.000 móvil al cierre y riesgo de US$150 por operación. En cinco días cerraste +320, −150, +450, −300 y +280: llevas US$600 y el saldo es US$50.600. Tu cierre más alto fue US$50.620, así que el piso subió a US$48.620 y el colchón es US$1.980: aguantas 13 pérdidas seguidas de US$150. Faltan US$2.400 y te quedan 15 de los 20 días del plan: US$160 por día, cerca de 1,07 R. Con 2 pérdidas permitidas, tu tope para hoy es US$300.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué tipo de pérdida máxima tengo que elegir?</summary><p>El que diga el reglamento de tu cuenta. «Fija» no se mueve nunca. «Móvil al cierre» sube cuando cierras un día con un nuevo saldo máximo y nunca baja. Si tu empresa usa pérdida móvil en tiempo real, que cuenta también la ganancia abierta que no cerraste, el piso verdadero puede estar más arriba que el de esta app: confía siempre en el panel de tu empresa.</p></details><details><summary>¿Qué es la regla de consistencia?</summary><p>Algunas empresas no aceptan que casi toda la ganancia venga de un solo día. Si el máximo es 50 % y tu mejor día fue de US$2.000, necesitas al menos US$4.000 en total aunque el objetivo sea US$3.000. La app recalcula la meta sola. Si tu cuenta no tiene esa regla, pon 0.</p></details><details><summary>¿Tengo que llegar al ritmo diario todos los días?</summary><p>No. Es un promedio para saber si el plan es realista, no una cuota. Habrá días sin entradas y días perdedores. Si el ritmo sube mucho, lo sano es darse más días cuando la evaluación lo permite, no aumentar el riesgo.</p></details><details><summary>¿Usar el planificador asegura pasar la evaluación?</summary><p>No. Solo ordena los números. El resultado depende de tu sistema, tu disciplina y el mercado. Operar tiene riesgo, y también puedes perder lo que pagaste por la evaluación.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band prod" id="bitacora"><div class="wrap">
+<img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
+<div><p class="kick">Producto RACHS</p>
+<h2>Bitácora de Trading: mide tu trading como un profesional</h2>
+<p>Plantilla de Excel y Google Sheets con más de 2.000 fórmulas: anota cada operación y obtén al instante tu R, % de acierto, expectativa, profit factor, drawdown, racha de pérdidas y curva de capital. Incluye una guía PDF paso a paso.</p>
+<p><a class="cta" href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener">Obtener la bitácora por $7.990</a></p>
+<p class="note">Pago seguro con Hotmart. Garantía de 7 días. Herramienta educativa: el trading tiene riesgo.</p></div>
+</div></section><section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/planificador-cuenta-de-fondeo.js"></script>
+</body>
+</html>

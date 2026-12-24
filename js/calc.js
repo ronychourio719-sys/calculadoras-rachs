@@ -389,6 +389,24 @@ const C = {
       : inf !== 0 && r < inf ? ['Tu dinero creció menos que la inflación que escribiste: con ese monto hoy compras menos que al empezar.', 'bad']
       : ['Las barras muestran un crecimiento parejo. En la vida real hay años buenos y malos, y lo que pasó antes no asegura lo que viene.', ''];
     return {big: [pct(r, 2), 'de rentabilidad anualizada (CAGR)'], rows, bars, msg};
+  },
+  margen(v) {
+    if (!(v.precio > 0)) return {big: ['—', ''], msg: ['Escribe el precio actual del contrato (mayor que 0).', 'bad']};
+    if (!(v.cts >= 1)) return {big: ['—', ''], msg: ['Escribe cuántos contratos quieres operar (1 o más).', 'bad']};
+    if (!(v.margen > 0)) return {big: ['—', ''], msg: ['Escribe el margen por contrato que pide tu bróker (mayor que 0).', 'bad']};
+    if (!(v.cap > 0)) return {big: ['—', ''], msg: ['Escribe el capital de tu cuenta (mayor que 0).', 'bad']};
+    const cts = Math.floor(v.cts), punto = v.vpt * cts, nominal = v.precio * punto, usado = v.margen * cts, libre = v.cap - usado, ap = nominal / v.cap;
+    const maxc = Math.floor(v.cap / v.margen), txt = c => n(c, 0) + (c === 1 ? ' contrato' : ' contratos');
+    const rows = [['Valor real que controlas (nominal)', usd(nominal)], ['Margen que te retienen', usd(usado) + ' (' + pct(usado / v.cap) + ' de la cuenta)'],
+      [libre >= 0 ? 'Margen libre' : 'Te falta para abrir', usd(Math.abs(libre))]];
+    if (libre >= 0) rows.push(['Movimiento en contra que agota el margen libre', n(libre / punto) + ' puntos (' + pct(libre / nominal, 2) + ')']);
+    rows.push(['Cada punto te mueve', usd(punto)], ['Máximo que permite el margen', txt(maxc)], ['Apalancamiento que ofrece el margen', n(v.precio * v.vpt / v.margen, 1) + ' veces']);
+    const bars = [.5, 1, 2, 3, 5].map(m => { const p = nominal * m / 100; return [n(m, 1) + ' % en contra', p / v.cap, '−' + pct(p / v.cap)]; });
+    const msg = libre < 0 ? ['No te alcanza: ' + txt(cts) + (cts === 1 ? ' pide ' : ' piden ') + usd(usado) + ' de margen y tienes ' + usd(v.cap) + '. ' + (maxc ? 'El margen permite hasta ' + txt(maxc) + ', pero eso no significa que convenga usarlos todos.' : 'Mira un contrato más pequeño (micro).'), 'bad']
+      : usado / v.cap > .5 ? ['Ojo: más de la mitad de tu cuenta queda retenida como margen. Un movimiento normal en contra puede provocar una llamada de margen o el cierre automático de tu posición.', 'bad']
+      : ap > 10 ? ['Apalancamiento alto: un movimiento de 1 % en contra te quita ' + pct(ap / 100) + ' de la cuenta. Que el margen alcance no significa que el riesgo sea razonable.', 'bad']
+      : ['Las barras muestran cuánto perdería tu cuenta si el precio se mueve en contra y no tienes stop. El margen dice cuánto PUEDES abrir; cuántos contratos te conviene operar lo decide tu stop y tu riesgo por operación.', ''];
+    return {big: [n(ap, 1) + ' veces', 'tu capital: apalancamiento real'], rows, bars, msg};
   }
 };
 globalThis.RACHS_C = C;

@@ -482,3 +482,40 @@ footer p{margin:.3em 0}
 .fp-eq{margin-top:14px;font-size:16px}.fp-eq p{margin:0 auto 8px;max-width:none}
 .fp-eq div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .fp-eq span:not(.fp-f){display:flex;flex-direction:column;align-items:center;gap:4px}.fp-eq svg{width:76px;height:76px}.fp-eq .fp-f{font-size:22px}
+
+/* App: planificador de cuenta de fondeo (cf-) */
+.cf-cfg{padding:0;border-bottom:1px solid var(--line)}
+.cf-cfg summary{display:grid;gap:2px;padding:16px 20px;list-style:none}.cf-cfg summary::-webkit-details-marker{display:none}
+.cf-cfg summary span{font-size:18px}.cf-cfg summary small{font-weight:400;font-size:14px;color:var(--soft)}.cf-cfg summary b{font-size:14px;color:var(--acc);font-weight:600}
+.cf-cfg[open] summary b{display:none}
+.app .cf-cfg form{padding-top:4px;align-items:end}
+.cf-sub{grid-column:1/-1;margin:6px 0 0;font-weight:600;font-size:17px}
+.cf-dia{padding:16px 20px}
+.cf-ej{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--accbg);border-radius:10px;padding:8px 8px 8px 14px;margin:0 0 14px;max-width:none}
+.cf-ej button{background:#e3b24f;color:#111214;border-color:#e3b24f;font-weight:600}
+.app .cf-dia form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0}
+.cf-dia label{font-weight:600;font-size:18px}
+.cf-gp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cf-gp button{min-height:56px;font-size:18px;font-weight:600;touch-action:manipulation}.cf-gp button:last-child{grid-column:1/-1;min-height:46px;font-size:15px}
+.cf-gp .g{background:#0f7a43;border-color:#0f7a43;color:#fff}.cf-gp .p{background:#b3261e;border-color:#b3261e;color:#fff}
+.cf-av{margin:0;min-height:1.5em;font-size:15px;color:var(--acc);font-weight:600}
+.cf-chips{display:flex;flex-wrap:wrap;gap:8px;max-height:236px;overflow:auto}.cf-chips p{margin:0;color:var(--soft);font-size:15px}
+.cf-chips span{display:grid;grid-template-columns:auto 44px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--soft);border-radius:10px;padding:2px 0 2px 10px;background:var(--bg)}
+.cf-chips small{font-size:12px;color:var(--soft);line-height:1.2;grid-column:1;align-self:end}.cf-chips b{font-size:15px;font-weight:600;line-height:1.3;grid-column:1;align-self:start}
+.cf-chips button{grid-column:2;grid-row:1/3;border:0;background:none;padding:0;color:var(--soft)}
+.cf-chips .g{border-left-color:var(--good)}.cf-chips .p{border-left-color:var(--bad)}.cf-chips .off{opacity:.45}
+.cf-luz{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;font-weight:600;background:#24262a}
+.cf-luz.verde{background:#14271d;color:#7ee0a8}.cf-luz.amarillo{background:#2a2314;color:#f0c56a}.cf-luz.rojo{background:#341a18;color:#ff9d94}
+.cf-av2{margin:0 0 16px}.cf-av2 small{color:#c9ccd1;font-size:14px}
+.cf-m{height:12px;border-radius:99px;background:#33363b;overflow:hidden;margin-bottom:6px}.cf-m i{display:block;height:100%;background:#4fd08c}
+#cfcv{margin-top:18px}
+.cf-t{font-weight:600;font-size:17px;margin:18px 0 6px}
+.cf-caso{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;border-top:1px solid #33363b;padding:10px 0}
+.cf-caso b{font-weight:600}.cf-caso .g{color:#7ee0a8}.cf-caso .p{color:#ff9d94}.cf-caso em{font-style:normal;color:#c9ccd1}
+.cf-det{border-color:#33363b;margin-top:6px}.cf-det summary{min-height:44px;display:flex;align-items:center;color:#e3b24f}.cf-det small{display:block;color:#a3a7ad;font-size:13px;margin-top:8px}
+.cf-tab{overflow:auto;max-height:360px;border:1px solid #33363b;border-radius:10px}
+.cf-tab table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.cf-tab th,.cf-tab td{padding:9px 7px;text-align:right;white-space:nowrap;border-bottom:1px solid #2a2c30}
+.cf-tab th{position:sticky;top:0;background:#24262a;color:#c9ccd1;font-weight:600}.cf-tab th:first-child,.cf-tab td:first-child{text-align:left}
+.cf-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cf-acc button{flex:1 1 140px;min-height:50px;font-weight:600}
+#cfcopy{flex-basis:100%;background:#e3b24f;color:#111214;border-color:#e3b24f}

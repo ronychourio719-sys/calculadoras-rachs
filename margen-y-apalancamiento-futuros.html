@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margen y apalancamiento en futuros | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de margen y apalancamiento en futuros. Calcula el margen y el apalancamiento real de tus contratos de futuros (MGC, GC, MES, MNQ, CL): valor nominal, margen libre y pérdida si el precio va en contra. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula el margen y el apalancamiento real de tus contratos de futuros (MGC, GC, MES, MNQ, CL): valor nominal, margen libre y pérdida si el precio va en contra.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/margen-y-apalancamiento-futuros.html">
+<meta property="og:title" content="Margen y apalancamiento en futuros | Calculadora gratis">
+<meta property="og:description" content="Calcula el margen y el apalancamiento real de tus contratos de futuros (MGC, GC, MES, MNQ, CL): valor nominal, margen libre y pérdida si el precio va en contra.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la diferencia entre margen intradía y margen nocturno?", "acceptedAnswer": {"@type": "Answer", "text": "El intradía (day margin) lo fija tu bróker y suele ser mucho más bajo, pero solo vale mientras cierres dentro del horario que él indica. Si mantienes la posición de un día para otro necesitas el margen completo que exige la bolsa. Pon en la calculadora el que corresponda a tu forma de operar."}}, {"@type": "Question", "name": "¿Qué es el margen de mantención y la llamada de margen?", "acceptedAnswer": {"@type": "Answer", "text": "Es el mínimo que debe quedar en tu cuenta para seguir con la posición abierta. Si bajas de ahí, el bróker te pide depositar más o cierra la posición por ti, a veces sin avisar. Aquí el margen libre se calcula con el margen que escribes, así que si pones el inicial tendrás una estimación prudente."}}, {"@type": "Question", "name": "¿Cuántos contratos debería operar?", "acceptedAnswer": {"@type": "Answer", "text": "No los que permite el margen, sino los que permite tu riesgo. Define tu stop y qué porcentaje de la cuenta aceptas perder, y usa la calculadora de tamaño de posición en futuros. Casi siempre da menos contratos que el máximo por margen."}}, {"@type": "Question", "name": "¿Puedo perder más que el margen?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El margen es una garantía, no un tope de pérdida. Si el precio salta con fuerza, por ejemplo en la apertura o con una noticia, el stop puede ejecutarse peor de lo previsto e incluso podrías quedar debiendo dinero al bróker."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#trading">Trading</a></div>
+<div class="hero"><div><h1>Calculadora de margen y apalancamiento en futuros</h1>
+<p class="lead">En futuros no pagas el valor completo del contrato: dejas una garantía, llamada margen, y con ella mueves una cantidad mucho mayor. Eso es el apalancamiento, y agranda por igual las ganancias y las pérdidas. Esta calculadora te muestra cuánto dinero controlas de verdad, cuántas veces tu capital representa y cuánto espacio te queda antes de tener problemas de margen.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="margen" autocomplete="off"><div class="f"><label for="vpt">Contrato</label><div class="in"><select id="vpt" name="vpt"><option value="10" selected>MGC · Micro Oro ($10/punto)</option><option value="100">GC · Oro ($100/punto)</option><option value="5">MES · Micro S&amp;P 500 ($5/punto)</option><option value="50">ES · S&amp;P 500 ($50/punto)</option><option value="2">MNQ · Micro Nasdaq ($2/punto)</option><option value="20">NQ · Nasdaq ($20/punto)</option><option value="0.5">MYM · Micro Dow ($0,50/punto)</option><option value="5.0">YM · Dow ($5/punto)</option><option value="100.0">MCL · Micro Petróleo ($100/punto)</option><option value="1000">CL · Petróleo ($1.000/punto)</option></select></div></div><div class="f"><label for="precio">Precio actual</label><div class="in"><input id="precio" name="precio" type="number" inputmode="decimal" step="any" value="4200"></div></div><div class="f"><label for="cts">Contratos</label><div class="in"><input id="cts" name="cts" type="number" inputmode="decimal" step="1" value="2"></div></div><div class="f"><label for="margen">Margen por contrato (pregunta a tu bróker)</label><div class="in"><input id="margen" name="margen" type="number" inputmode="decimal" step="any" value="2100"><span>USD</span></div></div><div class="f"><label for="cap">Capital de la cuenta</label><div class="in"><input id="cap" name="cap" type="number" inputmode="decimal" step="any" value="10000"><span>USD</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Valor nominal = precio × valor del punto × contratos.<br>Margen retenido = margen por contrato × contratos.<br>Apalancamiento real = valor nominal ÷ capital de la cuenta.<br>Margen libre = capital − margen retenido.<br>Movimiento que agota el margen libre = margen libre ÷ (valor del punto × contratos).<br>Pérdida por movimiento = valor nominal × % en contra ÷ capital.<br>El precio (4.200) y el margen (US$2.100) son solo ejemplos, no datos oficiales. La bolsa y tu bróker cambian los márgenes varias veces al año, y más cuando hay volatilidad: revisa el valor vigente en tu plataforma o en cmegroup.com.</div>
+<h2>Ejemplo</h2>
+<p>Tienes US$10.000 y quieres operar 2 contratos MGC con el oro en 4.200. Controlas 4.200 × US$10 × 2 = US$84.000 en oro, o sea 8,4 veces tu capital. Si el margen es de US$2.100 por contrato, te retienen US$4.200 (42 % de la cuenta) y quedan libres US$5.800. Como cada punto te mueve US$20, ese margen libre se agota con 290 puntos en contra, un 6,9 % de caída del oro. Y con apenas 1 % en contra (42 puntos) ya pierdes US$840, el 8,4 % de tu cuenta.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuál es la diferencia entre margen intradía y margen nocturno?</summary><p>El intradía (day margin) lo fija tu bróker y suele ser mucho más bajo, pero solo vale mientras cierres dentro del horario que él indica. Si mantienes la posición de un día para otro necesitas el margen completo que exige la bolsa. Pon en la calculadora el que corresponda a tu forma de operar.</p></details><details><summary>¿Qué es el margen de mantención y la llamada de margen?</summary><p>Es el mínimo que debe quedar en tu cuenta para seguir con la posición abierta. Si bajas de ahí, el bróker te pide depositar más o cierra la posición por ti, a veces sin avisar. Aquí el margen libre se calcula con el margen que escribes, así que si pones el inicial tendrás una estimación prudente.</p></details><details><summary>¿Cuántos contratos debería operar?</summary><p>No los que permite el margen, sino los que permite tu riesgo. Define tu stop y qué porcentaje de la cuenta aceptas perder, y usa la calculadora de tamaño de posición en futuros. Casi siempre da menos contratos que el máximo por margen.</p></details><details><summary>¿Puedo perder más que el margen?</summary><p>Sí. El margen es una garantía, no un tope de pérdida. Si el precio salta con fuerza, por ejemplo en la apertura o con una noticia, el stop puede ejecutarse peor de lo previsto e incluso podrías quedar debiendo dinero al bróker.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="tamano-de-posicion-futuros.html">Tamaño de posición en futuros</a><a href="lotaje-forex.html">Lotaje en Forex</a><a href="riesgo-beneficio.html">Riesgo-beneficio (RR) y breakeven</a><a href="expectativa-matematica-trading.html">Expectativa matemática de un sistema</a><a href="recuperacion-drawdown.html">Recuperación de drawdown</a></div>
+</div></section>
+<section class="band prod" id="bitacora"><div class="wrap">
+<img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
+<div><p class="kick">Producto RACHS</p>
+<h2>Bitácora de Trading: mide tu trading como un profesional</h2>
+<p>Plantilla de Excel y Google Sheets con más de 2.000 fórmulas: anota cada operación y obtén al instante tu R, % de acierto, expectativa, profit factor, drawdown, racha de pérdidas y curva de capital. Incluye una guía PDF paso a paso.</p>
+<p><a class="cta" href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener">Obtener la bitácora por $7.990</a></p>
+<p class="note">Pago seguro con Hotmart. Garantía de 7 días. Herramienta educativa: el trading tiene riesgo.</p></div>
+</div></section><section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>
