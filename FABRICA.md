@@ -57,7 +57,7 @@ Se hacen en orden, 2 por vez.
 - [x] Crédito hipotecario en UF (dividendo)
 - [x] Rentabilidad anualizada (CAGR)
 - [x] Margen y apalancamiento en futuros
-- [ ] Promedio de entrada (varias entradas)
+- [x] Promedio de entrada (varias entradas)
 - [ ] Punto de equilibrio de un negocio
 - [ ] Regla del 4 %: cuánto necesito para vivir de inversiones
 - [ ] Días entre fechas
@@ -123,7 +123,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Probabilidades: lanzar dados y monedas miles de veces (ley de los grandes números)
 - [x] Fracciones con pizzas (niños)
 - [x] Planificador de cuenta de fondeo día a día
-- [ ] Fondo de emergencia: cuántos meses tengo cubiertos
+- [x] Fondo de emergencia: cuántos meses tengo cubiertos
 - [ ] La tienda: comprar con monedas y calcular el vuelto (niños)
 - [ ] Riesgo fijo vs. martingala: por qué doblar después de perder quiebra cuentas
 - [ ] Regla de tres y porcentajes para el colegio

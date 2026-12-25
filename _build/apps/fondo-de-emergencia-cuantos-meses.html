@@ -1,0 +1,27 @@
+<h2 class="fe-h">1. Tu fondo y tus ingresos</h2>
+<form id="fef" autocomplete="off">
+<div class="f"><label for="femano">Ahorro que puedes sacar hoy mismo</label><div class="in"><input id="femano" name="mano" type="number" inputmode="numeric" step="any" min="0" value="900000"><span>CLP</span></div></div>
+<div class="f"><label for="felento">Ahorro que demora días (depósito a plazo, fondos)</label><div class="in"><input id="felento" name="lento" type="number" inputmode="numeric" step="any" min="0" value="600000"><span>CLP</span></div></div>
+<div class="f"><label for="fesigue">Ingresos que seguirían llegando cada mes</label><div class="in"><input id="fesigue" name="sigue" type="number" inputmode="numeric" step="any" min="0" value="0"><span>CLP</span></div></div>
+<div class="f"><label for="feahorro">Cuánto puedes guardar al mes hoy</label><div class="in"><input id="feahorro" name="ahorro" type="number" inputmode="numeric" step="any" min="0" value="80000"><span>CLP</span></div></div>
+</form>
+<h2 class="fe-h">2. Tus gastos del mes</h2>
+<p class="fe-ay">Si mañana te quedas sin sueldo, ¿qué harías con cada gasto? Elige <b>Igual</b>, <b>Mitad</b> o <b>Corto</b>.</p>
+<div class="fe-lista" id="felista"></div>
+<div class="fe-btns"><button type="button" id="feadd" class="fe-prim">➕ Agregar gasto</button><button type="button" id="fevacio">🧹 Empezar en blanco</button><button type="button" id="fereset">Restablecer ejemplo</button></div>
+<h2 class="fe-h">3. ¿Y si además pasa algo?</h2>
+<p class="fe-ay">Toca un imprevisto o escribe tu propio monto. Los precios son solo ejemplos.</p>
+<div class="fe-golpes" id="fegolpes"></div>
+<div class="fe-imp"><label for="feimp">Gasto imprevisto, una sola vez</label><div class="in"><input id="feimp" type="number" inputmode="numeric" step="any" min="0" value="0"><span>CLP</span></div></div>
+<div class="res">
+<div class="big" aria-live="polite"><strong id="febig">—</strong><span id="fesub"></span></div>
+<div id="fedet">
+<div class="fe-meses" id="femeses" role="img"></div>
+<div class="fe-comp" id="fecomp"></div>
+<h3 class="fe-t">Tu escalera: toca la meta que quieres</h3>
+<div class="fe-esc" id="feesc"></div>
+<div class="rows" id="ferows"></div>
+</div>
+<p class="msg" id="femsg"></p>
+<div class="fe-acc"><button type="button" id="fecopy">📋 Copiar mi plan</button></div>
+</div>

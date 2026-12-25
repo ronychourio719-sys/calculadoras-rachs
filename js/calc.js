@@ -407,6 +407,39 @@ const C = {
       : ap > 10 ? ['Apalancamiento alto: un movimiento de 1 % en contra te quita ' + pct(ap / 100) + ' de la cuenta. Que el margen alcance no significa que el riesgo sea razonable.', 'bad']
       : ['Las barras muestran cuánto perdería tu cuenta si el precio se mueve en contra y no tienes stop. El margen dice cuánto PUEDES abrir; cuántos contratos te conviene operar lo decide tu stop y tu riesgo por operación.', ''];
     return {big: [n(ap, 1) + ' veces', 'tu capital: apalancamiento real'], rows, bars, msg};
+  },
+  promedio(v) {
+    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), s = v.dir === 'venta' ? -1 : 1, es = [];
+    for (const i of [1, 2, 3]) {
+      const p = v['p' + i] || 0, c = v['c' + i] || 0;
+      if (p < 0 || c < 0) return no('Los precios y las cantidades no pueden ser negativos.');
+      if (c > 0 && !(p > 0)) return no('Falta el precio de la entrada ' + i + '. Si no la usas, deja su cantidad en 0.');
+      if (v.vpt !== 1 && c % 1) return no('En futuros la cantidad va en contratos enteros. Revisa la entrada ' + i + '.');
+      if (c > 0) es.push({i, p, c});
+    }
+    if (!es.length) return no('Escribe el precio y la cantidad de al menos una entrada.');
+    const uni = v.vpt === 1 ? ['unidad', 'unidades'] : ['contrato', 'contratos'], txt = c => n(c, 4) + ' ' + uni[c === 1 ? 0 : 1];
+    const sum = l => { const q = l.reduce((a, e) => a + e.c, 0); return {q, m: l.reduce((a, e) => a + e.p * e.c, 0) / q}; };
+    const {q, m} = sum(es), gan = (x, l) => { const t = sum(l); return (x - t.m) * s * t.q * v.vpt; }, plata = x => (x < 0 ? '−' : '+') + usd(Math.abs(x));
+    const cap = v.cap > 0 ? v.cap : 0, stp = v.stp > 0 ? v.stp : 0, tp = v.tp > 0 ? v.tp : 0;
+    const rows = [['Posición total', txt(q)], ['Cada punto te mueve', usd(q * v.vpt)]];
+    const rs = stp ? gan(stp, es) : 0, rt = tp ? gan(tp, es) : 0;
+    if (stp) rows.push(['Del promedio al stop', n(Math.abs(m - stp)) + ' puntos'], ['Si toca el stop', plata(rs) + (cap ? ' (' + pct(Math.abs(rs) / cap, 2) + ' de la cuenta)' : '')]);
+    if (tp) rows.push(['Si llega al objetivo', plata(rt)]);
+    if (rs < 0 && rt > 0) rows.push(['Riesgo-beneficio desde el promedio', '1 : ' + n(rt / -rs)]);
+    const out = {big: [n(m, 4), 'precio promedio de ' + (s > 0 ? 'compra' : 'venta')], rows};
+    if (stp && es.length > 1) {
+      const pasos = es.map((e, k) => gan(stp, es.slice(0, k + 1))), max = Math.max(...pasos.map(Math.abs)) || 1;
+      out.bars = pasos.map((r, k) => ['Con ' + (k + 1) + (k ? ' entradas' : ' entrada'), Math.abs(r) / max, plata(r)]);
+    }
+    const r1 = stp ? gan(stp, es.slice(0, 1)) : 0, contra = es.length > 1 && (es[0].p - m) * s > 0;
+    out.msg = !stp ? ['Sin stop no se puede saber cuánto arriesgas. Agregar entradas sin un stop definido es una de las formas más rápidas de perder una cuenta.', 'bad']
+      : rs >= 0 ? ['Con ese stop cerrarías ' + (rs > 0 ? 'en ganancia' : 'sin ganar ni perder') + '. Revisa que esté bien puesto: en una ' + (s > 0 ? 'compra va por DEBAJO' : 'venta va por ENCIMA') + ' del precio actual.', '']
+      : tp && rt <= 0 ? ['El objetivo quedó del lado de la pérdida: en una ' + (s > 0 ? 'compra va por ENCIMA' : 'venta va por DEBAJO') + ' del precio promedio.', 'bad']
+      : cap && -rs / cap > .02 ? ['Entre todas las entradas arriesgas ' + pct(-rs / cap, 2) + ' de la cuenta. Muchos traders no pasan de 1 % o 2 % por idea completa: baja las cantidades o acerca el stop.', 'bad']
+      : contra ? ['Promediar mejoró tu precio, pero la pérdida en el stop pasó de ' + usd(-r1) + ' (solo la entrada 1) a ' + usd(-rs) + '. Las barras muestran cómo crece con cada entrada. Decide cantidades y stop antes de abrir la primera.', '']
+      : [es.length > 1 ? 'Agregaste a favor del precio: tu promedio queda más cerca del precio actual y un retroceso chico puede borrar la ganancia. Revisa el riesgo total, no solo el de la última entrada.' : 'Con una sola entrada, el promedio es ese mismo precio. Agrega la entrada 2 para ver cómo cambian el promedio y el riesgo.', ''];
+    return out;
   }
 };
 globalThis.RACHS_C = C;
