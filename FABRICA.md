@@ -58,7 +58,7 @@ Se hacen en orden, 2 por vez.
 - [x] Rentabilidad anualizada (CAGR)
 - [x] Margen y apalancamiento en futuros
 - [x] Promedio de entrada (varias entradas)
-- [ ] Punto de equilibrio de un negocio
+- [x] Punto de equilibrio de un negocio
 - [ ] Regla del 4 %: cuánto necesito para vivir de inversiones
 - [ ] Días entre fechas
 - [ ] Edad exacta
@@ -124,7 +124,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Fracciones con pizzas (niños)
 - [x] Planificador de cuenta de fondeo día a día
 - [x] Fondo de emergencia: cuántos meses tengo cubiertos
-- [ ] La tienda: comprar con monedas y calcular el vuelto (niños)
+- [x] La tienda: comprar con monedas y calcular el vuelto (niños)
 - [ ] Riesgo fijo vs. martingala: por qué doblar después de perder quiebra cuentas
 - [ ] Regla de tres y porcentajes para el colegio
 - [ ] Mayor, menor e igual / pares e impares (preescolar)

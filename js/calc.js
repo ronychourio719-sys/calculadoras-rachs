@@ -440,6 +440,29 @@ const C = {
       : contra ? ['Promediar mejoró tu precio, pero la pérdida en el stop pasó de ' + usd(-r1) + ' (solo la entrada 1) a ' + usd(-rs) + '. Las barras muestran cómo crece con cada entrada. Decide cantidades y stop antes de abrir la primera.', '']
       : [es.length > 1 ? 'Agregaste a favor del precio: tu promedio queda más cerca del precio actual y un retroceso chico puede borrar la ganancia. Revisa el riesgo total, no solo el de la última entrada.' : 'Con una sola entrada, el promedio es ese mismo precio. Agrega la entrada 2 para ver cómo cambian el promedio y el riesgo.', ''];
     return out;
+  },
+  equilibrio(v) {
+    const no = t => ({big: ['—', 'ventas al mes'], msg: [t, 'bad']}), pos = x => x > 0 ? x : 0, sube = x => Math.ceil(x - 1e-9);
+    if ([v.fijos, v.pv, v.iva, v.cv, v.com, v.dias, v.act, v.meta].some(x => x < 0)) return no('Los valores no pueden ser negativos.');
+    if (!(v.pv > 0)) return no('Escribe el precio al que vendes.');
+    if (!(v.fijos > 0)) return no('Escribe tus gastos fijos del mes: arriendo, sueldos, internet, contador y todo lo que pagas aunque no vendas.');
+    const cv = pos(v.cv), kn = 1 / (1 + pos(v.iva) / 100), kc = pos(v.com) / 100, neto = v.pv * kn, com = v.pv * kc, mar = neto - com - cv;
+    if (mar < .5) return no('Con ese precio no te queda nada para pagar los gastos fijos: cobras ' + clp(v.pv) + ' y se van ' + clp(v.pv - mar) + ' entre IVA, comisión y costo. Vender más no lo arregla: sube el precio o baja el costo.');
+    const u = sube(v.fijos / mar), vt = x => n(x, 0) + (x === 1 ? ' venta' : ' ventas'), act = pos(v.act), meta = pos(v.meta), dias = pos(v.dias);
+    const rows = [['Te queda por cada venta', clp(mar) + ' (' + pct(mar / neto) + ' del precio sin IVA)'], ['Cobrado al mes en ese punto', clp(u * v.pv)]];
+    if (dias) rows.push(['Por día abierto', vt(sube(u / dias))]);
+    if (meta) rows.push(['Para que te queden ' + clp(meta), vt(sube((v.fijos + meta) / mar)) + ' al mes']);
+    const res = act * mar - v.fijos;
+    if (act) {
+      rows.push(['Con tus ' + vt(act) + ' de hoy', (res < 0 ? 'pierdes ' : 'te quedan ') + clp(Math.abs(res))]);
+      if (kn - kc > 0) rows.push(['Precio mínimo vendiendo eso mismo', clp(sube((cv + v.fijos / act) / (kn - kc)))]);
+    }
+    const bars = [['Costo', cv], ['Comisión', com], ['IVA', v.pv - neto], ['Te queda', mar]].filter(b => b[1] > 0).map(b => [b[0], b[1] / v.pv, clp(b[1])]);
+    return {big: [n(u, 0), (u === 1 ? 'venta' : 'ventas') + ' al mes para no perder'], rows, bars,
+      msg: !act ? ['Bajo ese número pierdes plata; sobre él, cada venta extra te deja ' + clp(mar) + '. Escribe cuánto vendes hoy para ver cómo estás.', '']
+        : act < u ? ['Te faltan ' + vt(u - act) + ' al mes para cubrir los gastos.', 'bad']
+        : act === u ? ['Estás justo en el punto de equilibrio. Una venta menos y empiezas a perder.', '']
+        : ['Pasaste el punto de equilibrio. Tus ventas podrían bajar hasta ' + pct((act - u) / act) + ' antes de empezar a perder.', 'good']};
   }
 };
 globalThis.RACHS_C = C;
