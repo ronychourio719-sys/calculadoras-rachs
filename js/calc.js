@@ -463,6 +463,29 @@ const C = {
         : act < u ? ['Te faltan ' + vt(u - act) + ' al mes para cubrir los gastos.', 'bad']
         : act === u ? ['Estás justo en el punto de equilibrio. Una venta menos y empiezas a perder.', '']
         : ['Pasaste el punto de equilibrio. Tus ventas podrían bajar hasta ' + pct((act - u) / act) + ' antes de empezar a perder.', 'good']};
+  },
+  regla4(v) {
+    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), pos = x => x > 0 ? x : 0;
+    if ([v.gasto, v.otros, v.ini, v.ap].some(x => x < 0)) return no('Los montos no pueden ser negativos.');
+    if (!(v.gasto > 0)) return no('Escribe cuánto gastas al mes (o cuánto quieres gastar).');
+    if (!(v.ret >= .5 && v.ret <= 20)) return no('El retiro anual debe estar entre 0,5 y 20 %. La regla clásica usa 4 %.');
+    const rent = Number.isFinite(v.rent) ? v.rent : 0;
+    if (!(rent > -50 && rent <= 30)) return no('Escribe una rentabilidad real entre −50 y 30 % al año.');
+    const falta = v.gasto - pos(v.otros), ini = pos(v.ini), ap = pos(v.ap), t = v.ret / 100;
+    if (falta <= 0) return {big: [clp(0), 'necesitas de inversiones'], rows: [['Gasto mensual', clp(v.gasto)], ['Otros ingresos al mes', clp(v.otros)]],
+      msg: ['Tus otros ingresos ya cubren ese gasto. Prueba con 0 en otros ingresos para ver qué pasaría si se cortan.', 'good']};
+    const cap = falta * 12 / t, r = (1 + rent / 100) ** (1 / 12) - 1;
+    const rows = [['Tus inversiones deben pagar', clp(falta) + ' al mes (' + clp(falta * 12) + ' al año)'], ['Ya tienes', clp(ini) + ' (' + pct(ini / cap) + ' de la meta)'],
+      ['Con lo que tienes hoy podrías sacar', clp(ini * t / 12) + ' al mes']];
+    let k = 0, x = ini; while (x < cap - .5 && k < 1200) { x = x * (1 + r) + ap; k++; }
+    const a = Math.floor(k / 12), m = k % 12, plazo = [a ? a + (a === 1 ? ' año' : ' años') : '', m ? m + (m === 1 ? ' mes' : ' meses') : ''].filter(Boolean).join(' y ');
+    if (ini < cap) rows.push(['A este ritmo llegarías en', k < 1200 ? plazo : 'más de 100 años']);
+    rows.push(['Cada $10.000 menos de gasto al mes baja la meta en', clp(120000 / t)]);
+    const ts = [3, 3.5, 4, 5], max = falta * 12 / .03, bars = ts.map(q => ['Con ' + n(q, 1) + ' %', falta * 12 / (q / 100) / max, clp(falta * 12 / (q / 100))]);
+    return {big: [clp(cap), 'es el capital que necesitas, en pesos de hoy'], rows, bars,
+      msg: v.ret > 5 ? ['Sacar ' + n(v.ret, 2) + ' % al año es un retiro alto: aumenta bastante el riesgo de que el dinero se acabe antes de tiempo.', 'bad']
+        : ini >= cap ? ['Ya tienes el capital que pide esta regla. Es una referencia, no una garantía: revisa impuestos, comisiones y qué harías si vienen varios años malos seguidos.', 'good']
+        : ['Es una estimación, no una garantía: las inversiones pueden perder valor. Las barras muestran el capital según el retiro anual; mientras menos sacas, más capital pide y más margen tienes.', '']};
   }
 };
 globalThis.RACHS_C = C;

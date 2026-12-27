@@ -588,3 +588,21 @@ footer p{margin:.3em 0}
 .ti-pasos{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:18px}.ti-pasos span{color:#2256ad;font-weight:700}
 .ti .k-opc button.bien{background:#0a7d5c;box-shadow:0 4px 0 #065c43}
 @media(max-width:620px){.ti .k-modos{grid-template-columns:1fr 1fr}.ti-estante{grid-template-columns:repeat(3,1fr)}}
+/* App: Riesgo fijo vs. martingala (ma-) */
+.ma-h{font-size:21px;margin:26px 0 6px}#madet>.ma-h:first-child{margin-top:0}
+.ma-ay{color:#a3a7ad;font-size:15px;margin:0 0 12px;max-width:none}
+.ma-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ma-c{display:flex;flex-direction:column;gap:3px;background:#1b1d20;border:1px solid #33363b;border-top:4px solid #4fd08c;border-radius:12px;padding:12px}
+.ma-c.mart{border-top-color:#ff8a80}.ma-c.rota{background:#35191a;border-color:#ff8a80}
+.ma-c b{font-weight:600}.ma-c strong{font-size:clamp(23px,6vw,34px);font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.ma-c .mas{color:#7ee0a8}.ma-c .menos{color:#ff9d94}.ma-c small{color:#c9ccd1;font-size:14px}.ma-c em{font-style:normal;font-weight:600;color:#e3b24f}
+.ma-hist{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:30px;margin:12px 0 6px;font-size:14px;color:#c9ccd1}.ma-hist span{margin-right:6px}
+.ma-hist i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;color:#111214;background:#4fd08c}.ma-hist i.p{background:#ff8a80}
+.appleg .ma-l1{background:#4fd08c}.appleg .ma-l2{background:#ff8a80}
+.ma-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ma-btns button{flex:1 1 140px;min-height:52px;font-weight:600;padding:0 10px;background:#1b1d20;color:#f3f3f3;border-color:#44484e}
+.ma-btns .ma-prim{flex-basis:100%;background:#e3b24f;color:#111214;border-color:#e3b24f;font-size:18px}
+.ma-btns button:disabled{opacity:.45;cursor:default}
+.ma-tab{overflow-x:auto}.ma-tab table{width:100%;border-collapse:collapse;font-size:15px}
+.ma-tab th{font-size:13px;font-weight:500;color:#a3a7ad;vertical-align:bottom}.ma-tab th,.ma-tab td{text-align:right;padding:8px 6px;border-bottom:1px solid #33363b}
+.ma-tab th:first-child,.ma-tab td:first-child{text-align:left}.ma-tab .fin td{color:#ff9d94;font-weight:600}

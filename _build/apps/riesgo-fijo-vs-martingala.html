@@ -1,0 +1,41 @@
+<form id="maf" autocomplete="off">
+<div class="f"><label for="macap">Capital inicial</label><div class="in"><input id="macap" name="cap" type="number" inputmode="decimal" step="any" min="0" value="10000"><span>USD</span></div></div>
+<div class="f"><label for="marp">Riesgo de la primera operación</label><div class="in"><input id="marp" name="rp" type="number" inputmode="decimal" step="any" min="0" value="1"><span>%</span></div></div>
+<div class="f"><label for="mawr">Porcentaje de acierto</label><div class="in"><input id="mawr" name="wr" type="number" inputmode="decimal" step="any" min="1" max="99" value="50"><span>%</span></div></div>
+<div class="f"><label for="marw">Ganancia cuando aciertas</label><div class="in"><input id="marw" name="rw" type="number" inputmode="decimal" step="any" min="0" value="1"><span>× riesgo</span></div></div>
+<div class="f"><label for="mamu">Después de perder, la martingala</label><div class="in"><select id="mamu" name="mu"><option value="1.5">Multiplica por 1,5</option><option value="2" selected>Dobla (× 2)</option><option value="3">Triplica (× 3)</option></select></div></div>
+<div class="f"><label for="maops">Operaciones por partida</label><div class="in"><input id="maops" name="ops" type="number" inputmode="numeric" step="1" min="10" max="1000" value="200"></div></div>
+</form>
+<div class="tools"><button type="button" id="mareset">Restablecer datos</button></div>
+<div class="res">
+<p class="msg bad" id="maerr" hidden></p>
+<div id="madet">
+<h2 class="ma-h">1. Juega la partida</h2>
+<p class="ma-ay">Las dos cuentas viven la misma suerte: si una gana, la otra también. Lo único distinto es cuánto arriesgan.</p>
+<div class="ma-duo">
+<div class="ma-c fijo" id="mafijo"></div>
+<div class="ma-c mart" id="mamart"></div>
+</div>
+<div class="ma-hist" id="mahist"></div>
+<canvas id="macv" class="appcv" role="img" aria-label="Gráfico del saldo de las dos cuentas"></canvas>
+<p class="appleg"><i class="ma-l1"></i>riesgo fijo <i class="ma-l2"></i>martingala <i class="lg3"></i>capital inicial</p>
+<div class="ma-btns">
+<button type="button" id="mauno" class="ma-prim">🎲 Operar</button>
+<button type="button" id="madiez">▶ 10 seguidas</button>
+<button type="button" id="mafin">⏩ Hasta el final</button>
+<button type="button" id="maperder">😬 Forzar una pérdida</button>
+<button type="button" id="manueva">🔄 Otra partida</button>
+</div>
+<p class="msg" id="mamsg" aria-live="polite"></p>
+<p class="ma-ay" id="maconteo"></p>
+<h2 class="ma-h">2. La escalera de la martingala</h2>
+<p class="ma-ay">Esto pasa si empiezas perdiendo varias veces seguidas.</p>
+<div class="ma-tab"><table><thead><tr><th>Pérdida</th><th>Arriesga</th><th>Martingala queda en</th><th>Riesgo fijo queda en</th></tr></thead><tbody id="maesc"></tbody></table></div>
+<p class="msg" id="maescmsg"></p>
+<h2 class="ma-h">3. ¿Y si 1.000 personas lo intentan?</h2>
+<div class="big"><strong id="mabig">—</strong><span id="masub"></span></div>
+<div class="ma-tab"><table><thead><tr><th>1.000 cuentas simuladas</th><th>Riesgo fijo</th><th>Martingala</th></tr></thead><tbody id="mamil"></tbody></table></div>
+<p class="msg" id="mamilmsg"></p>
+<div class="ma-btns"><button type="button" id="masim">🎲 Simular otras 1.000</button><button type="button" id="macopy">📋 Copiar resultado</button></div>
+</div>
+</div>
