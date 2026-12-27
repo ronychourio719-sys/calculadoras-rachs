@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academia RACHS · Aprende trading desde cero hasta el Mapa de Precios</title>
+<meta name="claude:search" content="Página de presentación de una academia de trading en español, con fondo azul oscuro y detalles dorados. Muestra la ruta de aprendizaje en tres niveles con miniaturas de cada video, los recursos incluidos, el análisis diario por sesiones y cómo acceder. Es como la portada de un curso online o una landing page de membresía.">
+<meta name="description" content="Academia RACHS: ruta completa para aprender trading desde cero, el Método RACHS y el indicador Mapa de Precios. Videos, libro, mapa 2027 y análisis diario para alumnos.">
+<link rel="icon" href="img/academia/logo.jpg">
+<style>
+:root{--bg:#0b1020;--bg2:#111833;--card:#151d3a;--line:#25305a;--tx:#e8ecf6;--mut:#9aa4c4;--gold:#f0b93c;--gold2:#ffd678;--gr:#22c582;--rd:#e05252;--bl:#4aa8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--gold2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.5px}
+.brand img{width:38px;height:38px;border-radius:50%}
+.brand small{display:block;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px}
+nav.mn a{color:var(--tx);text-decoration:none;margin-left:18px;font-size:15px;opacity:.85}
+nav.mn a:hover{opacity:1;color:var(--gold2)}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:800;text-decoration:none;font-size:16px;border:0;cursor:pointer}
+.btn.gold{background:var(--gold);color:#1a1200}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{border:2px solid var(--gold);color:var(--gold2)}
+.btn.sm{padding:9px 15px;font-size:14px}
+.hero{padding:70px 0 50px;background:radial-gradient(900px 400px at 80% 0%,rgba(240,185,60,.16),transparent),radial-gradient(700px 400px at 0% 100%,rgba(74,168,255,.12),transparent)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kick{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:13px}
+h1{font-size:46px;line-height:1.08;margin:10px 0 16px}
+h1 span{color:var(--gold)}
+.lead{font-size:19px;color:#cfd6ea;margin:0 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .pics{position:relative}
+.hero .pics img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.hero .pics img+img{position:absolute;width:62%;right:-14px;bottom:-34px}
+.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:14px}
+.trust b{display:block;color:#fff;font-size:22px}
+section{padding:70px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:34px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 36px;font-size:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:6px 0 8px;font-size:19px}
+.card p{margin:0;color:#c3cbe2;font-size:15px}
+.ico{font-size:28px}
+/* ruta */
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1200;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:17px}
+.step p{margin:0;font-size:14px;color:var(--mut)}
+.level{margin-top:46px}
+.level .head{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;letter-spacing:2px;padding:6px 10px;border-radius:999px}
+.tag.l1{background:rgba(34,197,130,.15);color:var(--gr);border:1px solid rgba(34,197,130,.4)}
+.tag.l2{background:rgba(240,185,60,.15);color:var(--gold2);border:1px solid rgba(240,185,60,.4)}
+.tag.l3{background:rgba(74,168,255,.15);color:var(--bl);border:1px solid rgba(74,168,255,.4)}
+.level h3.t{font-size:24px;margin:0}
+.level .meta{color:var(--mut);font-size:14px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s}
+.mod:hover{transform:translateY(-3px);border-color:#3a4880}
+.mod img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.mod .b{padding:12px 14px 14px}
+.mod .num{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.mod h4{margin:3px 0 6px;font-size:16px;line-height:1.3}
+.mod p{margin:0;font-size:13.5px;color:var(--mut)}
+.mod .dur{display:inline-block;margin-top:8px;font-size:12px;color:#cdd5ee;background:#0e1430;border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.mod.soon{border-style:dashed}
+.mod.soon .ph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2348,#10173a);font-size:40px}
+/* recursos */
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.res .card{text-align:center}
+.res .big{font-size:40px}
+/* analisis */
+.daily{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.sess{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.sess div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.sess b{display:block;font-size:20px}
+.sess .a{color:#28e7ff}.sess .l{color:#b06bff}.sess .y{color:#ff9a3c}
+.mock{background:#0e1430;border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14.5px}
+.mock .h{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-bottom:10px}
+.mock .badge{background:var(--gr);color:#002b18;font-weight:900;padding:4px 10px;border-radius:6px;font-size:13px}
+.mock ul{margin:8px 0 0;padding-left:18px}.mock li{margin:4px 0}
+/* acceso */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--gold);box-shadow:0 0 40px rgba(240,185,60,.12)}
+.plan h3{margin:0 0 4px}
+.plan .pr{font-size:15px;color:var(--mut);margin-bottom:14px}
+.plan ul{padding-left:18px;margin:0 0 20px;flex:1}.plan li{margin:6px 0;font-size:15px}
+/* bio */
+.bio{display:grid;grid-template-columns:220px 1fr;gap:34px;align-items:center}
+.bio img{width:220px;border-radius:50%;border:3px solid var(--gold)}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:16px}
+details p{color:#c3cbe2;margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.legal{margin-top:18px;font-size:12.5px;line-height:1.6}
+@media(max-width:900px){
+ h1{font-size:34px}.hero .wrap,.daily,.bio{grid-template-columns:1fr}.hero .pics img+img{display:none}
+ .grid3,.plans{grid-template-columns:1fr}.route,.res{grid-template-columns:1fr 1fr}nav.mn{display:none}
+ .bio img{width:160px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#inicio"><img src="img/academia/logo.jpg" alt="RACHS"><span>ACADEMIA RACHS<small>TRADING DESDE CERO</small></span></a>
+ <nav class="mn"><a href="#ruta">Ruta de aprendizaje</a><a href="#recursos">Recursos</a><a href="#analisis">Análisis diario</a><a href="#acceso">Acceso</a><a href="#preguntas">Preguntas</a></nav>
+ <a class="btn gold sm js-entrar" href="#acceso">Entrar</a>
+</div></header>
+
+<section class="hero" id="inicio"><div class="wrap">
+ <div>
+  <div class="kick">MÉTODO RACHS · MAPA DE PRECIOS</div>
+  <h1>Aprende trading <span>desde cero</span> hasta leer el mercado con un mapa.</h1>
+  <p class="lead">Una ruta ordenada, paso a paso: primero las bases, luego el Método RACHS y el indicador Mapa de Precios, y al final la práctica diaria con análisis de Asia, Londres y Nueva York.</p>
+  <div class="cta"><a class="btn gold js-comprar" href="#acceso">Quiero entrar a la Academia</a><a class="btn ghost" href="#ruta">Ver los módulos</a></div>
+  <div class="trust"><div><b>3 niveles</b>de cero a profesional</div><div><b>15+ videos</b>cortos y claros</div><div><b>Libro + Mapa 2027</b>incluidos</div></div>
+ </div>
+ <div class="pics"><img src="img/academia/ind1.jpg" alt="Indicador RACHS Mapa de Precios"><img src="img/academia/plan.jpg" alt="Plan del día"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>¿Para quién es la Academia?</h2>
+ <p class="sub">Para cualquier persona que quiera aprender con reglas claras, aunque nunca haya visto un gráfico.</p>
+ <div class="grid3">
+  <div class="card"><div class="ico">🌱</div><h3>Si empiezas de cero</h3><p>El Nivel Base te explica qué es el trading, las velas, los soportes, las noticias y un diccionario con cada palabra.</p></div>
+  <div class="card"><div class="ico">🗺️</div><h3>Si ya sabes lo básico</h3><p>El Método RACHS te enseña la orden del día, el nivel clave 00/50, la confirmación al cierre de la vela y el indicador.</p></div>
+  <div class="card"><div class="ico">📈</div><h3>Si quieres practicar a diario</h3><p>Análisis de cada sesión, videos de análisis con el histórico y una rutina con bitácora para trabajar como profesional.</p></div>
+ </div>
+</div></section>
+
+<section class="alt" id="ruta"><div class="wrap">
+ <h2>Tu ruta de aprendizaje</h2>
+ <p class="sub">Sigue los pasos en orden. Cada video es corto y va directo al punto.</p>
+ <div class="route">
+  <div class="step"><div class="n">1</div><h3>Nivel Base</h3><p>Las bases del mercado, desde cero absoluto.</p></div>
+  <div class="step"><div class="n">2</div><h3>Método RACHS</h3><p>El mapa de precios y el indicador, paso a paso.</p></div>
+  <div class="step"><div class="n">3</div><h3>Práctica profesional</h3><p>Análisis reales, histórico y rutina diaria.</p></div>
+  <div class="step"><div class="n">4</div><h3>En vivo cada día</h3><p>Análisis de Asia para preparar Londres y Nueva York.</p></div>
+ </div>
+
+ <div class="level"><div class="head"><span class="tag l1">NIVEL 1</span><h3 class="t">Nivel Base · Desde cero absoluto</h3><span class="meta">7 videos · ≈ 37 min · + Diccionario en PDF</span></div>
+  <div class="mods">
+   <div class="mod"><img src="img/academia/b1.jpg" alt=""><div class="b"><div class="num">B1</div><h4>El mundo del trading</h4><p>Qué es, quién mueve el precio, mercados y brókers.</p><span class="dur">6:20</span></div></div>
+   <div class="mod"><img src="img/academia/b2.jpg" alt=""><div class="b"><div class="num">B2</div><h4>TradingView y MetaTrader</h4><p>Para qué sirve cada plataforma y cómo dejarlas listas.</p><span class="dur">4:18</span></div></div>
+   <div class="mod"><img src="img/academia/b3.jpg" alt=""><div class="b"><div class="num">B3</div><h4>Las velas japonesas</h4><p>Leer una vela y los patrones clásicos, y lo que de verdad importa.</p><span class="dur">4:57</span></div></div>
+   <div class="mod"><img src="img/academia/b4.jpg" alt=""><div class="b"><div class="num">B4</div><h4>Tendencias, soportes y resistencias</h4><p>Pisos, techos, cambio de rol y falsas rupturas.</p><span class="dur">5:27</span></div></div>
+   <div class="mod"><img src="img/academia/b5.jpg" alt=""><div class="b"><div class="num">B5</div><h4>Noticias y fundamentales</h4><p>La Fed, la inflación, el empleo y el calendario económico.</p><span class="dur">4:18</span></div></div>
+   <div class="mod"><img src="img/academia/b6.jpg" alt=""><div class="b"><div class="num">B6</div><h4>Diccionario 1 · Trading y riesgo</h4><p>36 conceptos con su respuesta: stop, take profit, R y más.</p><span class="dur">5:21</span></div></div>
+   <div class="mod"><img src="img/academia/b7.jpg" alt=""><div class="b"><div class="num">B7</div><h4>Diccionario 2 · Gráfico y método</h4><p>42 conceptos: pivot, R1/S1, nivel clave, latencia, transición.</p><span class="dur">6:46</span></div></div>
+  </div></div>
+
+ <div class="level"><div class="head"><span class="tag l2">NIVEL 2</span><h3 class="t">Método RACHS · El Mapa de Precios</h3><span class="meta">7 videos · ≈ 39 min</span></div>
+  <div class="mods">
+   <div class="mod"><img src="img/academia/m0.jpg" alt=""><div class="b"><div class="num">M0</div><h4>Prepara tu TradingView</h4><p>Hora de Nueva York, velas y diseño listo para trabajar.</p><span class="dur">2:59</span></div></div>
+   <div class="mod"><img src="img/academia/m1.jpg" alt=""><div class="b"><div class="num">M1</div><h4>El mercado desde cero</h4><p>Sesiones, aperturas y por qué el precio respeta ciertos números.</p><span class="dur">4:41</span></div></div>
+   <div class="mod"><img src="img/academia/m2.jpg" alt=""><div class="b"><div class="num">M2</div><h4>Pips, lotes, contratos y riesgo</h4><p>Cuánto vale cada movimiento y cuántos contratos usar.</p><span class="dur">4:08</span></div></div>
+   <div class="mod"><img src="img/academia/m3.jpg" alt=""><div class="b"><div class="num">M3</div><h4>Velas, confirmación y oferta/demanda</h4><p>La regla RACHS: manda el cierre de la vela de 15 minutos.</p><span class="dur">4:29</span></div></div>
+   <div class="mod"><img src="img/academia/m4.jpg" alt=""><div class="b"><div class="num">M4</div><h4>Noticias y plan del día</h4><p>La orden del día y el nivel clave más cercano.</p><span class="dur">5:13</span></div></div>
+   <div class="mod"><img src="img/academia/m5.jpg" alt=""><div class="b"><div class="num">M5</div><h4>El indicador RACHS</h4><p>Cada línea, cada fila del cuadro y cada señal del Mapa de Precios.</p><span class="dur">11:43</span></div></div>
+   <div class="mod"><img src="img/academia/m6.jpg" alt=""><div class="b"><div class="num">M6</div><h4>Estadística, mente y dinero real</h4><p>Bitácora, 20 operaciones en demo y el paso a cuenta real.</p><span class="dur">5:18</span></div></div>
+  </div></div>
+
+ <div class="level"><div class="head"><span class="tag l3">NIVEL 3</span><h3 class="t">Práctica profesional</h3><span class="meta">videos del profesor · se agregan nuevos</span></div>
+  <div class="mods">
+   <div class="mod"><img src="img/academia/p0.jpg" alt=""><div class="b"><div class="num">P1</div><h4>Estudio completo del Mapa de Precios</h4><p>El método de principio a fin, con ejemplos en el oro.</p><span class="dur">15:05</span></div></div>
+   <div class="mod soon"><div class="ph">🎥</div><div class="b"><div class="num">P2</div><h4>Cómo uso el Mapa de Precios</h4><p>El profesor explica en su propio gráfico cómo trabaja cada día.</p><span class="dur">nuevo</span></div></div>
+   <div class="mod soon"><div class="ph">⏪</div><div class="b"><div class="num">P3</div><h4>Análisis con el histórico</h4><p>Días pasados en Replay: dónde estaba la entrada, el objetivo y la salida.</p><span class="dur">nuevo</span></div></div>
+   <div class="mod soon"><div class="ph">📚</div><div class="b"><div class="num">P4</div><h4>Biblioteca de análisis</h4><p>Todos los análisis de sesiones anteriores, ordenados por fecha y mercado.</p><span class="dur">se actualiza</span></div></div>
+  </div></div>
+</div></section>
+
+<section id="recursos"><div class="wrap">
+ <h2>Recursos incluidos</h2>
+ <p class="sub">Material para descargar, estudiar y tener a mano.</p>
+ <div class="res">
+  <div class="card"><div class="big">📘</div><h3>Libro «El Mapa de Precios»</h3><p>71 páginas: de la base al método y al indicador.</p></div>
+  <div class="card"><div class="big">🗺️</div><h3>Mapa de Precios 2027</h3><p>Zonas de 2026 del oro, Nasdaq, S&P 500, Dow, Bitcoin y euro, y la Fed.</p></div>
+  <div class="card"><div class="big">📊</div><h3>Indicador RACHS</h3><p>El Mapa de Precios para TradingView, con guía de instalación.</p></div>
+  <div class="card"><div class="big">🔤</div><h3>Diccionario RACHS</h3><p>78 conceptos de trading, cada uno con su respuesta.</p></div>
+ </div>
+</div></section>
+
+<section class="alt" id="analisis"><div class="wrap daily">
+ <div>
+  <div class="kick">PARA ALUMNOS · CADA DÍA</div>
+  <h2>Análisis diario: Asia → Londres y Nueva York</h2>
+  <p class="sub" style="margin-bottom:10px">Al cierre de Asia se publica el análisis del día dentro de la Academia: la orden del día, el nivel clave y el plan para las aperturas de Londres y Nueva York.</p>
+  <div class="sess"><div><b class="a">19:00</b>Asia</div><div><b class="l">03:00</b>Londres</div><div><b class="y">09:30</b>Nueva York</div></div>
+  <p style="color:var(--mut);font-size:14px;margin:0">Hora de Nueva York. Los análisis son educativos: muestran cómo se aplica el método, no son señales ni recomendaciones.</p>
+ </div>
+ <div class="mock">
+  <div class="h"><span>Análisis · Oro (MGC) · ejemplo</span><span class="badge">DÍA COMPRADOR</span></div>
+  <b>Asia cerró encima de su apertura (pista compradora).</b>
+  <ul>
+   <li>Europa y EE. UU. cerraron encima de su apertura → <b>solo compras</b>.</li>
+   <li>Nivel clave: <b>3.600</b> → encima se compra hasta <b>3.650</b>.</li>
+   <li>Entrada solo al cierre de la vela de 15 min, en las 2 primeras horas.</li>
+   <li>Plan B: si cierra debajo de 3.600, se espera. Noticia roja 14:00.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="acceso"><div class="wrap">
+ <h2>Cómo entrar a la Academia</h2>
+ <p class="sub">Todo el contenido está en una plataforma privada con tu correo y tu contraseña.</p>
+ <div class="plans">
+  <div class="plan"><h3>Libro «El Mapa de Precios»</h3><div class="pr">Ebook en PDF + indicador de regalo</div><ul><li>71 páginas, de la base al método</li><li>Caso práctico completo en el oro</li><li>Código del indicador RACHS</li></ul><a class="btn ghost js-libro" href="#acceso">Quiero el libro</a></div>
+  <div class="plan best"><h3>Membresía Academia RACHS</h3><div class="pr">Acceso a toda la ruta + análisis diario</div><ul><li>Nivel Base, Método RACHS y Práctica profesional</li><li>Análisis diario de Asia, Londres y NY</li><li>Videos nuevos del profesor</li><li>Libro, Mapa 2027, indicador y diccionario</li></ul><a class="btn gold js-comprar" href="#acceso">Quiero la membresía</a></div>
+  <div class="plan"><h3>¿Ya eres alumno?</h3><div class="pr">Entra con tu correo y contraseña</div><ul><li>Tus videos y tu avance guardado</li><li>Desde el computador o el celular</li><li>¿Pagaste en efectivo? Pide tu acceso por mensaje</li></ul><a class="btn ghost js-entrar" href="#acceso">Entrar a mi cuenta</a></div>
+ </div>
+ <p style="color:var(--mut);font-size:14px;margin-top:18px">Pagos y accesos se gestionan de forma segura a través de la plataforma de la Academia. Nunca te pediremos datos de tarjeta por mensaje ni por correo.</p>
+</div></section>
+
+<section class="alt"><div class="wrap bio">
+ <img src="img/academia/logo.jpg" alt="RACHS Trading Academy">
+ <div><div class="kick">TU PROFESOR</div><h2>Prof. Rony · RACHS Trading Academy</h2>
+ <p>Fundador de RACHS Trading Academy, en Puerto Montt, Chile. Lleva 6 años estudiando los mercados financieros: divisas, oro e índices. De ese estudio nació un método sencillo y ordenado, basado en tres ideas: el mapa de precios, la orden del día y la confirmación al cierre de la vela.</p>
+ <p style="color:var(--mut)">Su objetivo: que cualquier persona aprenda a operar con reglas claras, con el riesgo controlado y con mucha práctica en demo antes de usar dinero real.</p>
+ <p>📸 Instagram: <a href="https://www.instagram.com/ronychourioserrano/" target="_blank" rel="noopener">@ronychourioserrano</a> &nbsp;·&nbsp; 📘 Facebook: Rony Chourio Serrano · Página RACHS</p></div>
+</div></section>
+
+<section id="preguntas"><div class="wrap">
+ <h2>Preguntas frecuentes</h2>
+ <p class="sub">Si te queda alguna duda, escríbenos por Instagram.</p>
+ <details><summary>¿Necesito saber algo de trading para empezar?</summary><p>No. El Nivel Base está hecho para quien nunca vio un gráfico. Empieza por el video B1 y sigue en orden.</p></details>
+ <details><summary>¿Cuánto tiempo necesito?</summary><p>Los videos son cortos (de 3 a 15 minutos). Lo ideal es ver uno o dos por día y practicar en una cuenta demo.</p></details>
+ <details><summary>¿Qué necesito para practicar?</summary><p>Un computador o celular y una cuenta gratuita de TradingView. Se practica primero en Paper Trading (demo), sin arriesgar dinero.</p></details>
+ <details><summary>¿Cómo pago si no tengo tarjeta?</summary><p>Escríbenos por Instagram. Si pagas por otro medio, te damos acceso a la plataforma con tu correo.</p></details>
+ <details><summary>¿El análisis diario son señales?</summary><p>No. Es material educativo que muestra cómo se aplica el método cada día. Cada persona toma sus propias decisiones y usa siempre un stop.</p></details>
+ <details><summary>¿Ganaré dinero con el curso?</summary><p>Nadie puede prometer ganancias. El trading tiene alto riesgo. La Academia te enseña un método con reglas claras y gestión del riesgo; los resultados dependen de cada persona y del mercado.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="row"><div><b style="color:#fff">ACADEMIA RACHS</b> · RACHS Trading Academy · Puerto Montt, Chile</div><div><a href="index.html">Calculadoras RACHS</a> · <a href="privacidad.html">Privacidad</a> · <a href="https://www.instagram.com/ronychourioserrano/" target="_blank" rel="noopener">Instagram</a></div></div>
+ <p class="legal"><b>Aviso:</b> contenido exclusivamente educativo. No es asesoría financiera ni recomendación de inversión. Operar divisas, futuros, índices, materias primas, criptomonedas y CFD tiene alto riesgo y puede causar pérdidas, incluso mayores que el capital invertido. Los resultados pasados, reales o simulados, no garantizan resultados futuros. RACHS Trading Academy no es un bróker, no administra dinero de terceros y no recibe fondos para invertir. TradingView y MetaTrader son marcas de sus respectivos dueños.</p>
+</div></footer>
+
+<script>
+// ===== CONFIGURACIÓN: pega aquí tus links de Hotmart cuando los tengas =====
+var LINK_MEMBRESIA = "";   // link de pago de la membresía (Hotmart)
+var LINK_LIBRO     = "";   // link de pago del libro (Hotmart)
+var LINK_ENTRAR    = "";   // link del área de miembros (Hotmart Club)
+var LINK_CONTACTO  = "https://www.instagram.com/ronychourioserrano/";
+// ==========================================================================
+(function(){
+  function set(cls,url){var a=document.querySelectorAll(cls);for(var i=0;i<a.length;i++){a[i].href=url||LINK_CONTACTO;a[i].target="_blank";a[i].rel="noopener";}}
+  set('.js-comprar',LINK_MEMBRESIA);set('.js-libro',LINK_LIBRO);set('.js-entrar',LINK_ENTRAR);
+})();
+</script>
+</body>
+</html>
