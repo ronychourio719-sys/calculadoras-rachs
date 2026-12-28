@@ -16,6 +16,9 @@ def num(id, label, val, suf="", step="any"):
 def sel(id, label, opts, val=None):
     return dict(k="sel", id=id, label=label, opts=opts, val=val if val is not None else opts[0][0])
 
+def fecha(id, label, val):
+    return dict(k="fecha", id=id, label=label, val=val)
+
 CONTRATOS = [("10", "MGC · Micro Oro ($10/punto)"), ("100", "GC · Oro ($100/punto)"), ("5", "MES · Micro S&P 500 ($5/punto)"),
              ("50", "ES · S&P 500 ($50/punto)"), ("2", "MNQ · Micro Nasdaq ($2/punto)"), ("20", "NQ · Nasdaq ($20/punto)"),
              ("0.5", "MYM · Micro Dow ($0,50/punto)"), ("5.0", "YM · Dow ($5/punto)"), ("100.0", "MCL · Micro Petróleo ($100/punto)"),
@@ -485,6 +488,24 @@ CALCS = [
        ("¿Sirve la regla del 4 % en Chile?", "Como primera estimación, sí; como garantía, no. Al repetir el cálculo con otros países, muchas veces el retiro que aguantó fue menor. Además influyen los impuestos, las comisiones, el dólar y dónde inviertes. Para ser más prudente, prueba con 3 % o 3,5 %."),
        ("¿Qué pasa si quiero dejar de trabajar muy joven?", "La regla se pensó para unos 30 años. Si tu dinero debe durar 40 o 50, conviene usar un retiro más bajo y poder gastar menos en los años malos. Perder mucho justo al comienzo, mientras además estás sacando plata, es lo que más daña el plan."),
        ("¿Puedo contar mi AFP o mi casa?", "Tu pensión futura va en «otros ingresos», pero solo desde que la empieces a recibir. La casa donde vives no paga tus cuentas, así que no la sumes al capital; sí te ayuda a gastar menos porque no pagas arriendo.")]),
+ dict(slug="dias-entre-fechas", calc="dias", grupo="Chile", nombre="Días entre fechas", h1="Calculadora de días entre fechas",
+  corto="Días corridos y hábiles entre dos fechas, y qué fecha cae al sumar días.",
+  desc="Calcula gratis cuántos días hay entre dos fechas: días corridos, hábiles, semanas y meses. También suma días a una fecha para saber cuándo vence un plazo.",
+  inputs=[fecha("desde", "Primera fecha", "2027-04-01"), fecha("hasta", "Segunda fecha", "2027-05-31"),
+          sel("contar", "¿Contar también el primer día?", [("no", "No (lo usual en plazos)"), ("si", "Sí, contar los dos")]),
+          sel("hab", "Días hábiles", [("lv", "Lunes a viernes"), ("ls", "Lunes a sábado")]),
+          num("fer", "Feriados que caen en día hábil", 1, "", "1"), num("sumar", "Sumar días a la primera fecha", 30, "días", "1")],
+  intro="Cuánto falta para una entrega, cuántos días duró un trabajo o cuándo vence un plazo: contar en el calendario con el dedo es lento y es fácil equivocarse por uno. Elige dos fechas y verás los días corridos, los hábiles, las semanas y los meses. También puedes sumar días para saber en qué fecha caes.",
+  como=["Días corridos = segunda fecha − primera fecha. El primer día no se cuenta; si eliges contar los dos, se suma 1.",
+        "Días hábiles = días de lunes a viernes (o de lunes a sábado) − feriados que caen en esos días.",
+        "Años, meses y días: se avanza mes a mes desde la primera fecha y lo que sobra son los días. Si el mes no tiene ese día (por ejemplo, 31), se usa el último del mes.",
+        "Sumar días = primera fecha + esa cantidad de días corridos. Con un número negativo, retrocede.",
+        "Los años bisiestos están considerados. Los feriados los escribes tú, porque algunos cambian de fecha cada año: revísalos en un calendario oficial de feriados de Chile."],
+  ejemplo="Entre el jueves 1 de abril y el lunes 31 de mayo de 2027 hay 60 días corridos: 8 semanas y 4 días, o 1 mes y 30 días. De esos 60 días, 42 caen de lunes a viernes. El 21 de mayo es feriado y cae viernes, así que quedan 41 días hábiles (el 1 de mayo cae sábado y no hay que restarlo). Si un plazo dura 30 días corridos desde el 1 de abril, vence el sábado 1 de mayo de 2027. Contando también el primer día serían 61 días corridos.",
+  faq=[("¿Qué diferencia hay entre días corridos y días hábiles?", "Los corridos son todos los del calendario, con fines de semana y feriados. Los hábiles dejan fuera los domingos, los feriados y, en muchos casos, los sábados."),
+       ("¿El sábado es día hábil en Chile?", "Depende del trámite. En los plazos de los servicios públicos y en las vacaciones se cuenta de lunes a viernes. En varios plazos judiciales el sábado sí cuenta. Por eso puedes elegir: si se trata de un plazo legal, confirma la regla con la institución o con un abogado."),
+       ("¿Se cuenta el primer día?", "En los plazos lo habitual es empezar al día siguiente, y así viene la calculadora. Si quieres saber cuántos días duró algo, como un viaje o un arriendo por día, normalmente se cuentan el primero y el último: elige «Sí, contar los dos»."),
+       ("¿Por qué no descuenta los feriados sola?", "Porque algunos se mueven de fecha, otros son regionales y a veces se agregan nuevos por ley. Es más seguro que revises el calendario oficial del año y escribas cuántos caen en día hábil dentro de tu período.")]),
 ]
 
 def field(f):
@@ -492,6 +513,9 @@ def field(f):
         suf = f'<span>{E(f["suf"])}</span>' if f["suf"] else ""
         return (f'<div class="f"><label for="{f["id"]}">{E(f["label"])}</label><div class="in">'
                 f'<input id="{f["id"]}" name="{f["id"]}" type="number" inputmode="decimal" step="{f["step"]}" value="{f["val"]}">{suf}</div></div>')
+    if f["k"] == "fecha":
+        return (f'<div class="f"><label for="{f["id"]}">{E(f["label"])}</label><div class="in">'
+                f'<input id="{f["id"]}" name="{f["id"]}" type="date" min="1900-01-01" max="2200-12-31" value="{f["val"]}"></div></div>')
     opts = "".join(f'<option value="{E(v)}"{" selected" if v == f["val"] else ""}>{E(t)}</option>' for v, t in f["opts"])
     return f'<div class="f"><label for="{f["id"]}">{E(f["label"])}</label><div class="in"><select id="{f["id"]}" name="{f["id"]}">{opts}</select></div></div>'
 
@@ -854,6 +878,25 @@ APPS = [
        ("¿Por qué a algunos les funciona por un tiempo?", "Porque casi todas las rachas son cortas. La cuenta sube de a poco y parece un sistema ganador, hasta que una racha larga se lleva la ganancia de meses y buena parte del capital. En el paso 3 verás cuentas que terminan ganando: el problema es cuántas no llegan."),
        ("¿Y si empiezo con un riesgo muy pequeño?", "Aguantas más pérdidas seguidas, pero no eliminas el problema. Cada vez que divides el riesgo inicial por dos, soportas más o menos una pérdida extra. Pruébalo: baja de 1 % a 0,5 % y mira la escalera."),
        ("¿El riesgo fijo asegura ganar?", "No. Si tu sistema pierde a la larga, también pierde con riesgo fijo, solo que más lento y con tiempo para darte cuenta. Lo que hace es evitar que una sola racha acabe con la cuenta. Operar siempre tiene riesgo.")]),
+ dict(slug="regla-de-tres-y-porcentajes", grupo="Niños", nombre="Regla de tres y porcentajes (colegio)",
+  h1="Regla de tres y porcentajes: resuelve, entiende y practica",
+  corto="Resuelve regla de tres directa, inversa y porcentajes con dibujo y paso a paso. Trae tres juegos y hojas para imprimir.",
+  desc="Regla de tres directa e inversa y porcentajes para el colegio: paso a paso con dibujos, tres juegos para practicar y hojas con respuestas para imprimir.",
+  intro="¿Cuánto cuestan 8 cuadernos si 3 valen $4.500? ¿Cuánto pagas con 20 % de descuento? Escribe los números de tu tarea y mira el resultado con un dibujo y la explicación paso a paso. Después practica con problemas nuevos: hay pistas, dos intentos y estrellas. Sin anuncios, sin registro y sin datos personales.",
+  como=["Regla de tres directa: si una cantidad sube, la otra también. x = C × B ÷ A.",
+        "Regla de tres inversa: si una cantidad sube, la otra baja. x = A × B ÷ C.",
+        "P % de un número = número × P ÷ 100.",
+        "Qué porcentaje es una parte del total = parte × 100 ÷ total.",
+        "El total, si conoces una parte = parte × 100 ÷ P.",
+        "Aumento: número × (100 + P) ÷ 100. Descuento: número × (100 − P) ÷ 100.",
+        "Si el resultado tiene muchos decimales, se redondea a 4 y se muestra con el signo ≈.",
+        "Cada juego tiene 10 preguntas y tres niveles. En los de calcular hay dos intentos por pregunta. El récord se guarda solo en este equipo."],
+  ejemplo="Si 3 cuadernos cuestan $4.500, ¿cuánto cuestan 8? Más cuadernos es más dinero, así que es directa: 8 × 4.500 = 36.000 y 36.000 ÷ 3 = 12.000. Los 8 cuadernos cuestan $12.000. En cambio, si 4 pintores demoran 6 días, 8 pintores demoran menos, así que es inversa: 4 × 6 = 24 y 24 ÷ 8 = 3 días. Y si una mochila de $25.000 tiene 20 % de descuento, te rebajan $5.000 y pagas $20.000.",
+  faq=[("¿Cómo sé si es directa o inversa?", "Pregúntate: si la primera cantidad sube, ¿qué pasa con la otra? Si también sube, es directa (más pan, más dinero). Si baja, es inversa (más pintores, menos días). Practica solo eso en el juego «¿Directa o inversa?»."),
+       ("¿Siempre se puede usar la regla de tres?", "No. Solo sirve si al duplicar una cantidad la otra se duplica o queda en la mitad. La edad y la estatura, por ejemplo, no funcionan así: a los 20 años nadie mide el doble que a los 10. En el nivel Difícil aparecen estos casos."),
+       ("¿Para qué cursos sirve?", "Más o menos desde 6º básico, cuando se ven razones y porcentajes, hasta la enseñanza media. El nivel Fácil también sirve para partir antes con 10 %, 25 % y 50 %."),
+       ("¿Cómo lo uso en la sala de clases?", "Proyecta Resolver en pantalla completa, escribe un problema del curso y pregunta si es directa o inversa antes de elegir. Después imprime una hoja: trae ejercicios distintos cada vez y una página con las respuestas."),
+       ("¿Cómo escribo los decimales?", "Con coma, como en el cuaderno: 2,5. El punto sirve para los miles: 4.500. Si escribes 2.5, la app también lo entiende como dos y medio.")]),
 ]
 
 def app_page(a):

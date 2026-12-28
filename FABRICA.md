@@ -60,7 +60,7 @@ Se hacen en orden, 2 por vez.
 - [x] Promedio de entrada (varias entradas)
 - [x] Punto de equilibrio de un negocio
 - [x] Regla del 4 %: cuánto necesito para vivir de inversiones
-- [ ] Días entre fechas
+- [x] Días entre fechas
 - [ ] Edad exacta
 - [ ] Propina y dividir la cuenta
 - [ ] Costo de un trabajador para el empleador (sueldo + cotizaciones del empleador)
@@ -126,7 +126,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Fondo de emergencia: cuántos meses tengo cubiertos
 - [x] La tienda: comprar con monedas y calcular el vuelto (niños)
 - [x] Riesgo fijo vs. martingala: por qué doblar después de perder quiebra cuentas
-- [ ] Regla de tres y porcentajes para el colegio
+- [x] Regla de tres y porcentajes para el colegio
 - [ ] Mayor, menor e igual / pares e impares (preescolar)
 - [ ] Generador de plan de trading para imprimir
 - [ ] Graficador de funciones (recta y parábola) para el colegio

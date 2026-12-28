@@ -9,7 +9,7 @@ for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
   const h = fs.readFileSync(path.join(root, f), 'utf8');
   const m = h.match(/data-calc="(\w+)"/); if (!m) continue;
   const v = {};
-  for (const [, id, val] of h.matchAll(/<input id="(\w+)"[^>]*value="([^"]*)"/g)) v[id] = parseFloat(val);
+  for (const [, id, val] of h.matchAll(/<input id="(\w+)"[^>]*value="([^"]*)"/g)) v[id] = /^\d{4}-\d\d-\d\d$/.test(val) ? val : parseFloat(val);
   for (const [, id, body] of h.matchAll(/<select id="(\w+)"[^>]*>(.*?)<\/select>/g)) {
     const o = body.match(/<option value="([^"]*)" selected/) || body.match(/<option value="([^"]*)"/);
     v[id] = isNaN(o[1]) ? o[1] : parseFloat(o[1]);

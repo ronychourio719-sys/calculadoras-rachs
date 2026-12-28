@@ -486,6 +486,34 @@ const C = {
       msg: v.ret > 5 ? ['Sacar ' + n(v.ret, 2) + ' % al año es un retiro alto: aumenta bastante el riesgo de que el dinero se acabe antes de tiempo.', 'bad']
         : ini >= cap ? ['Ya tienes el capital que pide esta regla. Es una referencia, no una garantía: revisa impuestos, comisiones y qué harías si vienen varios años malos seguidos.', 'good']
         : ['Es una estimación, no una garantía: las inversiones pueden perder valor. Las barras muestran el capital según el retiro anual; mientras menos sacas, más capital pide y más margen tienes.', '']};
+  },
+  dias(v) {
+    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), DIA = 864e5;
+    const lee = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m && +m[1] >= 1900 && +m[1] <= 2200 ? Date.UTC(+m[1], m[2] - 1, +m[3]) / DIA : NaN; };
+    const largo = d => new Date(d * DIA).toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).replace(',', '');
+    const dt = (x, uno = 'día', mas = 'días') => n(x, 0) + ' ' + (x === 1 ? uno : mas);
+    let a = lee(v.desde), b = lee(v.hasta);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return no('Elige las dos fechas completas, entre los años 1900 y 2200.');
+    const fer = v.fer || 0; if (fer < 0 || fer % 1) return no('Los feriados van en números enteros, desde 0.');
+    const alReves = b < a, a0 = a; if (alReves) [a, b] = [b, a];
+    const ini = v.contar === 'si' ? a : a + 1, tot = b - ini + 1, sem = [0, 0, 0, 0, 0, 0, 0];
+    for (let d = ini; d <= b; d++) sem[((d + 4) % 7 + 7) % 7]++;     // el día 0 (1 de enero de 1970) fue jueves
+    const lv = tot - sem[0] - sem[6], base = v.hab === 'ls' ? lv + sem[6] : lv;
+    if (fer > base) return no('Pusiste ' + dt(fer, 'feriado', 'feriados') + ', pero en ese período hay ' + dt(base, 'día hábil', 'días hábiles') + '. Cuenta solo los feriados que caen en día hábil.');
+    const fin = v.contar === 'si' ? b + 1 : b, mas = k => { const f = new Date(a * DIA), y = f.getUTCFullYear(), m = f.getUTCMonth() + k; return Date.UTC(y, m, Math.min(f.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) / DIA; };
+    let k = Math.max(0, Math.floor((fin - a) / 31)); while (mas(k + 1) <= fin) k++;
+    const partes = [[Math.floor(k / 12), 'año', 'años'], [k % 12, 'mes', 'meses'], [fin - mas(k), 'día', 'días']].filter(x => x[0]).map(x => dt(...x));
+    const ymd = partes.length > 1 ? partes.slice(0, -1).join(', ') + ' y ' + partes[partes.length - 1] : partes[0] || '0 días', s = Math.floor(tot / 7);
+    const rows = [['Días hábiles' + (v.hab === 'ls' ? ' (lunes a sábado)' : ' (lunes a viernes)'), dt(base - fer)], ['En años, meses y días', ymd]];
+    if (s) rows.push(['En semanas', dt(s, 'semana', 'semanas') + (tot % 7 ? ' y ' + dt(tot % 7) : '')]);
+    rows.push(['Desde', largo(a)], ['Hasta', largo(b)]);
+    const mov = v.sumar || 0, f2 = a0 + Math.trunc(mov);
+    if (Math.trunc(mov)) rows.push([dt(Math.abs(Math.trunc(mov))) + (mov > 0 ? ' después' : ' antes') + ' de la primera fecha', Math.abs(mov) <= 40000 ? largo(f2) : 'fuera de rango']);
+    const bars = tot ? [['Lun. a vie.', lv], ['Sábados', sem[6]], ['Domingos', sem[0]]].map(x => [x[0], x[1] / tot, dt(x[1])]) : undefined;
+    return {big: [n(tot, 0), tot === 1 ? 'día corrido' : 'días corridos'], rows, bars,
+      msg: [alReves ? 'La segunda fecha era anterior a la primera, así que las conté al revés.' : !tot ? 'Es el mismo día. Si ese día también cuenta, elige «Sí, contar los dos».'
+        : fer ? 'Se ' + (fer === 1 ? 'descontó 1 feriado' : 'descontaron ' + n(fer, 0) + ' feriados') + ' de los días hábiles. Los días corridos no cambian.'
+        : 'Los días hábiles todavía incluyen los feriados: escribe cuántos caen en día hábil para descontarlos.', '']};
   }
 };
 globalThis.RACHS_C = C;

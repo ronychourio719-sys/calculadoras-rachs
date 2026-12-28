@@ -1,0 +1,61 @@
+<div class="kids rl rt">
+<div class="rl-top">
+<div class="k-modos" id="rtmodos" role="group" aria-label="Qué quieres hacer">
+<button type="button" data-m="resolver" class="on"><b>🧮</b>Resolver</button>
+<button type="button" data-m="tipo"><b>🤔</b>¿Directa o inversa?</button>
+<button type="button" data-m="tres"><b>⚖️</b>Regla de tres</button>
+<button type="button" data-m="pct"><b>💯</b>Porcentajes</button>
+</div>
+<div class="k-niveles" id="rtniveles" role="group" aria-label="Nivel">
+<button type="button" data-n="1" class="on"><b>🐣 Fácil</b><small>para partir</small></button>
+<button type="button" data-n="2"><b>🐥 Medio</b><small>como en la prueba</small></button>
+<button type="button" data-n="3"><b>🦉 Difícil</b><small>con trampas</small></button>
+</div>
+</div>
+<div class="rl-card" id="rtres">
+<div class="rt-tipos" id="rttipos" role="group" aria-label="Tipo de problema">
+<button type="button" data-t="d" class="on"><b>📈 Directa</b><small>sube y sube</small></button>
+<button type="button" data-t="i"><b>📉 Inversa</b><small>sube y baja</small></button>
+<button type="button" data-t="p"><b>💯 Porcentaje</b><small>de cada 100</small></button>
+</div>
+<div id="rtf3">
+<div class="rt-tabla">
+<input id="rtm1" class="rt-nom" type="text" maxlength="16" autocomplete="off" aria-label="Nombre de la primera cantidad"><i></i><input id="rtm2" class="rt-nom" type="text" maxlength="16" autocomplete="off" aria-label="Nombre de la segunda cantidad">
+<input id="rta" type="text" inputmode="decimal" maxlength="12" autocomplete="off" aria-label="Primera cantidad que conoces"><i>➜</i><input id="rtb" type="text" inputmode="decimal" maxlength="12" autocomplete="off" aria-label="Lo que le corresponde a la primera cantidad">
+<input id="rtc" type="text" inputmode="decimal" maxlength="12" autocomplete="off" aria-label="Cantidad nueva"><i>➜</i><strong class="rt-x" id="rtx">?</strong>
+</div>
+<p class="rl-tip">Cambia los números y también los nombres de arriba.</p>
+</div>
+<div id="rtfp" class="rt-fp" hidden>
+<select id="rtk" aria-label="Qué quieres calcular"><option value="de">¿Cuánto es el P % de un número?</option><option value="que">¿Qué porcentaje es una parte del total?</option><option value="total">Sé la parte y el %, ¿cuál es el total?</option><option value="baja">Precio con descuento</option><option value="sube">Número con aumento</option></select>
+<div class="rt-dos"><label><span id="rtl1"></span><input id="rtp" type="text" inputmode="decimal" maxlength="12" autocomplete="off"></label><label><span id="rtl2"></span><input id="rty" type="text" inputmode="decimal" maxlength="12" autocomplete="off"></label></div>
+</div>
+<div class="rt-ej" id="rtej"></div>
+<div aria-live="polite">
+<div class="rt-big" id="rtbig"></div>
+<div class="rt-dib" id="rtdib"></div>
+<div class="rl-pista" id="rtpasos"></div>
+</div>
+</div>
+<div class="rl-card" id="rtjuego" hidden>
+<div class="rl-barra"><span class="rl-chip" id="rtnum">Pregunta 1 de 10</span><span class="rl-chip" id="rtest">⭐ 0</span>
+<button type="button" id="rtsnd" aria-pressed="true" title="Sonido" aria-label="Sonido">🔊</button></div>
+<div class="k-meter"><i id="rtmeter"></i></div>
+<div class="rl-q" id="rtq" aria-live="polite"></div>
+<div id="rtmini"></div>
+<div class="rt-elige" id="rtelige"></div>
+<form class="rt-resp" id="rtform" autocomplete="off"><label for="rtin">Tu respuesta</label><div><span id="rtpre">$</span><input id="rtin" type="text" inputmode="decimal" maxlength="12" placeholder="?"><span id="rtsuf"></span></div><button type="submit" class="k-gran">✅ Revisar</button></form>
+<div class="k-fb" id="rtfb" aria-live="polite"></div>
+<div class="rt-dib" id="rtdib2"></div>
+<div class="rl-pista" id="rtpista" aria-live="polite"></div>
+<div class="rl-acc"><button type="button" id="rtverpista" class="rl-sec">💡 Pista</button><button type="button" id="rtsig" class="k-gran">Siguiente ➡️</button></div>
+</div>
+<div class="k-fin" id="rtfin" hidden>
+<div class="k-trofeo" id="rttrofeo">🏆</div><h3 id="rtfintxt">¡Muy bien!</h3><p id="rtfinsub"></p>
+<div class="rl-estrellas" id="rtestrellas"></div>
+<div class="rl-finbtn"><button type="button" id="rtotra" class="k-gran">🔁 Jugar otra vez</button><button type="button" id="rtvolver" class="rl-sec">🧮 Resolver un problema</button></div>
+</div>
+<details class="k-profe"><summary>👩‍🏫 Para profesores y papás: hojas para imprimir y proyector</summary>
+<p>Cada hoja trae 5 frases para decidir si son directas o inversas, 5 problemas de regla de tres y 5 de porcentajes. La segunda página tiene las respuestas. Elige el nivel y se inventan ejercicios nuevos cada vez.</p>
+<div class="rt-hojas" id="rthojas"><button type="button" data-h="1">🖨️ Hoja fácil</button> <button type="button" data-h="2">🖨️ Hoja media</button> <button type="button" data-h="3">🖨️ Hoja difícil</button> <button type="button" id="rtfull">📽️ Pantalla completa</button></div></details>
+</div>

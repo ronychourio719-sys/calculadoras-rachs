@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Días entre fechas | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de días entre fechas. Calcula gratis cuántos días hay entre dos fechas: días corridos, hábiles, semanas y meses. También suma días a una fecha para saber cuándo vence un plazo. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula gratis cuántos días hay entre dos fechas: días corridos, hábiles, semanas y meses. También suma días a una fecha para saber cuándo vence un plazo.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/dias-entre-fechas.html">
+<meta property="og:title" content="Días entre fechas | Calculadora gratis">
+<meta property="og:description" content="Calcula gratis cuántos días hay entre dos fechas: días corridos, hábiles, semanas y meses. También suma días a una fecha para saber cuándo vence un plazo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre días corridos y días hábiles?", "acceptedAnswer": {"@type": "Answer", "text": "Los corridos son todos los del calendario, con fines de semana y feriados. Los hábiles dejan fuera los domingos, los feriados y, en muchos casos, los sábados."}}, {"@type": "Question", "name": "¿El sábado es día hábil en Chile?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del trámite. En los plazos de los servicios públicos y en las vacaciones se cuenta de lunes a viernes. En varios plazos judiciales el sábado sí cuenta. Por eso puedes elegir: si se trata de un plazo legal, confirma la regla con la institución o con un abogado."}}, {"@type": "Question", "name": "¿Se cuenta el primer día?", "acceptedAnswer": {"@type": "Answer", "text": "En los plazos lo habitual es empezar al día siguiente, y así viene la calculadora. Si quieres saber cuántos días duró algo, como un viaje o un arriendo por día, normalmente se cuentan el primero y el último: elige «Sí, contar los dos»."}}, {"@type": "Question", "name": "¿Por qué no descuenta los feriados sola?", "acceptedAnswer": {"@type": "Answer", "text": "Porque algunos se mueven de fecha, otros son regionales y a veces se agregan nuevos por ley. Es más seguro que revises el calendario oficial del año y escribas cuántos caen en día hábil dentro de tu período."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#finanzas">Finanzas y Chile</a></div>
+<div class="hero"><div><h1>Calculadora de días entre fechas</h1>
+<p class="lead">Cuánto falta para una entrega, cuántos días duró un trabajo o cuándo vence un plazo: contar en el calendario con el dedo es lento y es fácil equivocarse por uno. Elige dos fechas y verás los días corridos, los hábiles, las semanas y los meses. También puedes sumar días para saber en qué fecha caes.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="dias" autocomplete="off"><div class="f"><label for="desde">Primera fecha</label><div class="in"><input id="desde" name="desde" type="date" min="1900-01-01" max="2200-12-31" value="2027-04-01"></div></div><div class="f"><label for="hasta">Segunda fecha</label><div class="in"><input id="hasta" name="hasta" type="date" min="1900-01-01" max="2200-12-31" value="2027-05-31"></div></div><div class="f"><label for="contar">¿Contar también el primer día?</label><div class="in"><select id="contar" name="contar"><option value="no" selected>No (lo usual en plazos)</option><option value="si">Sí, contar los dos</option></select></div></div><div class="f"><label for="hab">Días hábiles</label><div class="in"><select id="hab" name="hab"><option value="lv" selected>Lunes a viernes</option><option value="ls">Lunes a sábado</option></select></div></div><div class="f"><label for="fer">Feriados que caen en día hábil</label><div class="in"><input id="fer" name="fer" type="number" inputmode="decimal" step="1" value="1"></div></div><div class="f"><label for="sumar">Sumar días a la primera fecha</label><div class="in"><input id="sumar" name="sumar" type="number" inputmode="decimal" step="1" value="30"><span>días</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Días corridos = segunda fecha − primera fecha. El primer día no se cuenta; si eliges contar los dos, se suma 1.<br>Días hábiles = días de lunes a viernes (o de lunes a sábado) − feriados que caen en esos días.<br>Años, meses y días: se avanza mes a mes desde la primera fecha y lo que sobra son los días. Si el mes no tiene ese día (por ejemplo, 31), se usa el último del mes.<br>Sumar días = primera fecha + esa cantidad de días corridos. Con un número negativo, retrocede.<br>Los años bisiestos están considerados. Los feriados los escribes tú, porque algunos cambian de fecha cada año: revísalos en un calendario oficial de feriados de Chile.</div>
+<h2>Ejemplo</h2>
+<p>Entre el jueves 1 de abril y el lunes 31 de mayo de 2027 hay 60 días corridos: 8 semanas y 4 días, o 1 mes y 30 días. De esos 60 días, 42 caen de lunes a viernes. El 21 de mayo es feriado y cae viernes, así que quedan 41 días hábiles (el 1 de mayo cae sábado y no hay que restarlo). Si un plazo dura 30 días corridos desde el 1 de abril, vence el sábado 1 de mayo de 2027. Contando también el primer día serían 61 días corridos.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué diferencia hay entre días corridos y días hábiles?</summary><p>Los corridos son todos los del calendario, con fines de semana y feriados. Los hábiles dejan fuera los domingos, los feriados y, en muchos casos, los sábados.</p></details><details><summary>¿El sábado es día hábil en Chile?</summary><p>Depende del trámite. En los plazos de los servicios públicos y en las vacaciones se cuenta de lunes a viernes. En varios plazos judiciales el sábado sí cuenta. Por eso puedes elegir: si se trata de un plazo legal, confirma la regla con la institución o con un abogado.</p></details><details><summary>¿Se cuenta el primer día?</summary><p>En los plazos lo habitual es empezar al día siguiente, y así viene la calculadora. Si quieres saber cuántos días duró algo, como un viaje o un arriendo por día, normalmente se cuentan el primero y el último: elige «Sí, contar los dos».</p></details><details><summary>¿Por qué no descuenta los feriados sola?</summary><p>Porque algunos se mueven de fecha, otros son regionales y a veces se agregan nuevos por ley. Es más seguro que revises el calendario oficial del año y escribas cuántos caen en día hábil dentro de tu período.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="interes-compuesto.html">Interés compuesto</a><a href="calculadora-iva-chile.html">IVA Chile (19 %)</a><a href="conversor-uf-pesos.html">Conversor UF a pesos</a><a href="simulador-credito-cuota.html">Simulador de crédito y cuota</a><a href="sueldo-liquido-chile.html">Sueldo líquido Chile</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>
