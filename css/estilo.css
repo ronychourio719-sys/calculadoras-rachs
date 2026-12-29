@@ -640,3 +640,29 @@ footer p{margin:.3em 0}
 .rt-resp input{width:170px;min-height:60px;font-size:28px;font-weight:700;text-align:center}
 .rt .rl-barra{flex-wrap:nowrap}.rt .rl-chip{font-size:15px;white-space:nowrap}.rt #rtsnd{margin-left:auto;background:#fff;padding:6px 10px}
 .rt-hojas{display:flex;flex-wrap:wrap;gap:10px}
+/* App: mayor, menor e igual / par e impar */
+.mm .k-modos{grid-template-columns:repeat(4,1fr)}
+.mm .rl-barra{justify-content:flex-start}.mm #mmsnd{margin-left:auto;background:#fff;padding:6px 10px;min-height:44px;min-width:44px}
+.mm #mmvoz{background:#fff6d6;color:#1d2a3a;padding:8px 14px;font-weight:700;min-height:44px;box-shadow:0 3px 0 #e0c36a}
+.mm .rl-q{font-size:clamp(22px,6vw,32px);margin-top:10px}.mm .rl-q em{font-style:normal;white-space:nowrap}.mm .rl-q .mas{color:#04775a}.mm .rl-q .menos{color:#c22f52}
+.mm svg{display:block;width:100%;height:auto}
+.mm-mesa{display:grid;gap:12px;align-items:center;max-width:560px;margin:12px auto 0}
+.mm-dos{grid-template-columns:1fr 1fr;align-items:stretch}.mm-tres{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:8px}.mm-uno{max-width:300px}
+.mm-dos button,.mm-g{background:#f3f7fd;color:#1d2a3a;border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mm-dos button{box-shadow:0 5px 0 #bfd0ea;min-height:130px}.mm-dos button:active{transform:translateY(3px)}
+.mm-g b,.mm-k{font-size:34px;line-height:1.1}.mm-n{font-size:clamp(54px,16vw,84px);font-weight:800;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums}
+.mm-s{display:grid;place-items:center;min-height:62px;border-radius:16px;background:#fff6d6;font-size:38px;font-weight:800;padding:4px}
+.mm-opc{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:14px auto 0}.mm-opc.tres{grid-template-columns:repeat(3,1fr)}.mm-opc.una{grid-template-columns:1fr}
+.mm-opc button{background:#eef4ff;color:#1d2a3a;font-size:24px;font-weight:700;padding:10px 6px;min-height:64px;box-shadow:0 5px 0 #bfd0ea;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.mm-opc button small{font-size:15px;font-weight:600}.mm-opc i{font-style:normal;font-size:34px}.mm-opc svg{max-width:84px}
+.mm button:disabled{cursor:default}.mm .bien{background:#0a7d5c;color:#fff;box-shadow:0 5px 0 #065c43}.mm .mal{background:#c22f52;color:#fff;box-shadow:0 5px 0 #8f1f3a}.mm .k-fb.bien,.mm .k-fb.mal{background:none;box-shadow:none}.mm .k-fb.bien{color:#04775a}.mm .k-fb.mal{color:#c22f52}
+.mm .tres .bien svg path[stroke="#e07a00"]{stroke:#ffd25e}.mm .tres .mal svg path[stroke="#e07a00"]{stroke:#ffd25e}
+.mm-ctrl{display:grid;grid-template-columns:1fr 1fr 24px 1fr 1fr;gap:8px;max-width:560px;margin:8px auto 0}.mm-ctrl button:nth-child(3){grid-column:4}
+.mm-ctrl button{background:#eef4ff;font-size:22px;min-height:56px;padding:0;box-shadow:0 4px 0 #bfd0ea;touch-action:manipulation}.mm-ctrl button:disabled{opacity:.4}
+.mm-ver{background:#fffdf6;border:2px dashed #ecd9a0;border-radius:16px;padding:12px;margin:14px auto 0;max-width:560px}.mm-ver>svg{margin:0 auto}
+.mm-ver p{font-size:18px;margin:10px auto 0;max-width:none}.mm-ver h3{font-size:20px;margin:16px 0 8px;color:#1d2a3a}
+.mm-par{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mm-par p{margin:0 0 8px}.mm-par small{display:block;font-size:15px;color:#4a5a6e}.mm-par svg{margin:0 auto}
+@media(max-width:620px){.mm .k-modos{grid-template-columns:1fr 1fr}}
+.mm .k-fb:empty{min-height:0;margin:0}.mm .rl-estrellas{font-size:26px;letter-spacing:0}
+@media(max-width:480px){.mm-par{grid-template-columns:1fr}}
+@media(max-width:480px){.mm .rl-barra{gap:6px;flex-wrap:nowrap}.mm .rl-chip{font-size:15px;padding:6px 9px;white-space:nowrap}.mm #mmvoz{font-size:15px;padding:8px 9px;white-space:nowrap}.mm #mmsnd{padding:4px}}

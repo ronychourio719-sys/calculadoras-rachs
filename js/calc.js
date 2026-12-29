@@ -9,6 +9,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;',
 // Impuesto único de segunda categoría (tabla mensual en UTM)
 const TRAMOS = [[13.5, 0, 0], [30, .04, .54], [50, .08, 1.74], [70, .135, 4.49], [90, .23, 11.14], [120, .304, 17.80], [310, .35, 23.32], [Infinity, .40, 38.82]];
 
+// Fechas como número de día (UTC, para que el cambio de hora no mueva nada)
+const DIA = 864e5;
+const leeFecha = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m && +m[1] >= 1900 && +m[1] <= 2200 ? Date.UTC(+m[1], m[2] - 1, +m[3]) / DIA : NaN; };
+const fechaLarga = d => new Date(d * DIA).toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).replace(',', '');
+const cuenta = (x, uno = 'día', mas = 'días') => n(x, 0) + ' ' + (x === 1 ? uno : mas);
+// Suma k meses; si el mes no tiene ese día, usa el último
+const masMeses = (d, k) => { const f = new Date(d * DIA), y = f.getUTCFullYear(), m = f.getUTCMonth() + k; return Date.UTC(y, m, Math.min(f.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) / DIA; };
+const mesesEntre = (a, b) => { let k = Math.max(0, Math.floor((b - a) / 31)); while (masMeses(a, k + 1) <= b) k++; return k; };
+const enPartes = (a, b) => { const k = mesesEntre(a, b), p = [[Math.floor(k / 12), 'año', 'años'], [k % 12, 'mes', 'meses'], [b - masMeses(a, k), 'día', 'días']].filter(x => x[0]).map(x => cuenta(...x)); return p.length > 1 ? p.slice(0, -1).join(', ') + ' y ' + p[p.length - 1] : p[0] || '0 días'; };
+
 const C = {
   posicion(v) {
     const riesgo = v.cap * v.rp / 100, pts = Math.abs(v.ent - v.stp), porC = pts * v.vpt;
@@ -488,10 +498,7 @@ const C = {
         : ['Es una estimación, no una garantía: las inversiones pueden perder valor. Las barras muestran el capital según el retiro anual; mientras menos sacas, más capital pide y más margen tienes.', '']};
   },
   dias(v) {
-    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), DIA = 864e5;
-    const lee = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m && +m[1] >= 1900 && +m[1] <= 2200 ? Date.UTC(+m[1], m[2] - 1, +m[3]) / DIA : NaN; };
-    const largo = d => new Date(d * DIA).toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).replace(',', '');
-    const dt = (x, uno = 'día', mas = 'días') => n(x, 0) + ' ' + (x === 1 ? uno : mas);
+    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), lee = leeFecha, largo = fechaLarga, dt = cuenta;
     let a = lee(v.desde), b = lee(v.hasta);
     if (!Number.isFinite(a) || !Number.isFinite(b)) return no('Elige las dos fechas completas, entre los años 1900 y 2200.');
     const fer = v.fer || 0; if (fer < 0 || fer % 1) return no('Los feriados van en números enteros, desde 0.');
@@ -500,10 +507,7 @@ const C = {
     for (let d = ini; d <= b; d++) sem[((d + 4) % 7 + 7) % 7]++;     // el día 0 (1 de enero de 1970) fue jueves
     const lv = tot - sem[0] - sem[6], base = v.hab === 'ls' ? lv + sem[6] : lv;
     if (fer > base) return no('Pusiste ' + dt(fer, 'feriado', 'feriados') + ', pero en ese período hay ' + dt(base, 'día hábil', 'días hábiles') + '. Cuenta solo los feriados que caen en día hábil.');
-    const fin = v.contar === 'si' ? b + 1 : b, mas = k => { const f = new Date(a * DIA), y = f.getUTCFullYear(), m = f.getUTCMonth() + k; return Date.UTC(y, m, Math.min(f.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) / DIA; };
-    let k = Math.max(0, Math.floor((fin - a) / 31)); while (mas(k + 1) <= fin) k++;
-    const partes = [[Math.floor(k / 12), 'año', 'años'], [k % 12, 'mes', 'meses'], [fin - mas(k), 'día', 'días']].filter(x => x[0]).map(x => dt(...x));
-    const ymd = partes.length > 1 ? partes.slice(0, -1).join(', ') + ' y ' + partes[partes.length - 1] : partes[0] || '0 días', s = Math.floor(tot / 7);
+    const fin = v.contar === 'si' ? b + 1 : b, ymd = enPartes(a, fin), s = Math.floor(tot / 7);
     const rows = [['Días hábiles' + (v.hab === 'ls' ? ' (lunes a sábado)' : ' (lunes a viernes)'), dt(base - fer)], ['En años, meses y días', ymd]];
     if (s) rows.push(['En semanas', dt(s, 'semana', 'semanas') + (tot % 7 ? ' y ' + dt(tot % 7) : '')]);
     rows.push(['Desde', largo(a)], ['Hasta', largo(b)]);
@@ -514,6 +518,27 @@ const C = {
       msg: [alReves ? 'La segunda fecha era anterior a la primera, así que las conté al revés.' : !tot ? 'Es el mismo día. Si ese día también cuenta, elige «Sí, contar los dos».'
         : fer ? 'Se ' + (fer === 1 ? 'descontó 1 feriado' : 'descontaron ' + n(fer, 0) + ' feriados') + ' de los días hábiles. Los días corridos no cambian.'
         : 'Los días hábiles todavía incluyen los feriados: escribe cuántos caen en día hábil para descontarlos.', '']};
+  },
+  edad(v) {
+    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), h = new Date(), hoy = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) / DIA;
+    const a = leeFecha(v.nac), b = v.modo === 'hoy' ? hoy : leeFecha(v.al);
+    if (!Number.isFinite(a)) return no('Escribe la fecha de nacimiento completa, desde el año 1900.');
+    if (!Number.isFinite(b)) return no('Elige la fecha en que quieres saber la edad, o cambia a «Hoy».');
+    if (b < a) return no('La fecha elegida es anterior al nacimiento. Revisa los años.');
+    const m = mesesEntre(a, b), an = Math.floor(m / 12), dias = b - a, prox = masMeses(a, (an + 1) * 12), faltan = prox - b;
+    const big = an ? [n(an, 0), (an === 1 ? 'año cumplido' : 'años cumplidos')] : m ? [n(m, 0), m === 1 ? 'mes de vida' : 'meses de vida'] : [n(dias, 0), dias === 1 ? 'día de vida' : 'días de vida'];
+    const rows = [['Edad exacta', enPartes(a, b)], ['Calculada al', fechaLarga(b)], ['Nació el', fechaLarga(a)],
+      ['En meses completos', cuenta(m, 'mes', 'meses')], ['En semanas completas', cuenta(Math.floor(dias / 7), 'semana', 'semanas')], ['En días', cuenta(dias)],
+      ['Próximo cumpleaños (' + n(an + 1, 0) + ')', fechaLarga(prox) + ', en ' + cuenta(faltan)]];
+    const e = v.meta; let mal = '';
+    if (Number.isFinite(e) && e !== 0) {
+      if (e < 0 || e > 130 || e % 1) mal = 'La edad que quieres buscar va en años enteros, entre 1 y 130.';
+      else { const f = masMeses(a, e * 12); rows.push([(f <= b ? 'Cumplió ' : 'Cumple ') + cuenta(e, 'año', 'años'), fechaLarga(f)]); }
+    }
+    const f = new Date(b * DIA), nivel = f.getUTCMonth() === 2 && f.getUTCDate() === 31 && {4: 'prekínder', 5: 'kínder', 6: '1º básico'}[an];
+    return {big, rows, msg: mal ? [mal, 'bad'] : an && masMeses(a, an * 12) === b ? ['¡Ese día está de cumpleaños! 🎂', 'good']
+      : nivel ? ['Con ' + an + ' años cumplidos al 31 de marzo tiene la edad de referencia para entrar a ' + nivel + '. Confírmalo con el colegio o en el sitio del Ministerio de Educación.', 'good']
+      : v.modo === 'hoy' ? ['Edad calculada con la fecha de hoy de este equipo.', ''] : ['Edad en la fecha que elegiste. Si quieres la de ahora, cambia a «Hoy».', '']};
   }
 };
 globalThis.RACHS_C = C;

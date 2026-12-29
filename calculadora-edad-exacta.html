@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edad exacta | Calculadora gratis</title>
+<meta name="claude:search" content="Calculadora web de edad exacta. Calcula gratis tu edad exacta en años, meses y días, hoy o en otra fecha. Mira qué día naciste, tu próximo cumpleaños y la edad al 31 de marzo para el colegio. Tiene un formulario, el resultado al instante en un panel oscuro con dorado y una explicación con ejemplo y preguntas frecuentes.">
+<meta name="description" content="Calcula gratis tu edad exacta en años, meses y días, hoy o en otra fecha. Mira qué día naciste, tu próximo cumpleaños y la edad al 31 de marzo para el colegio.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/calculadora-edad-exacta.html">
+<meta property="og:title" content="Edad exacta | Calculadora gratis">
+<meta property="og:description" content="Calcula gratis tu edad exacta en años, meses y días, hoy o en otra fecha. Mira qué día naciste, tu próximo cumpleaños y la edad al 31 de marzo para el colegio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué edad se necesita para entrar al colegio en Chile?", "acceptedAnswer": {"@type": "Answer", "text": "La referencia general es tener cumplidos al 31 de marzo del año escolar 4 años para prekínder, 5 para kínder y 6 para 1º básico. Puede haber excepciones y las reglas pueden cambiar: confírmalo con el establecimiento o en el sitio del Ministerio de Educación."}}, {"@type": "Question", "name": "¿Por qué restar los años a veces da mal?", "acceptedAnswer": {"@type": "Answer", "text": "Porque falta mirar si el cumpleaños ya pasó. Quien nació en agosto de 2020 no tiene 7 años durante todo 2027: hasta el 13 de agosto todavía tiene 6."}}, {"@type": "Question", "name": "¿Qué pasa si nací un 29 de febrero?", "acceptedAnswer": {"@type": "Answer", "text": "En los años que no son bisiestos esta calculadora cuenta el cumpleaños el 28 de febrero. Hay quienes lo celebran el 1 de marzo; si es para un trámite, pregunta qué fecha usan."}}, {"@type": "Question", "name": "¿Para qué sirve la edad en meses?", "acceptedAnswer": {"@type": "Answer", "text": "Las salas cuna y jardines suelen ordenar los niveles por meses, y muchas tallas de ropa de guagua también. La calculadora muestra los meses completos."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#finanzas">Finanzas y Chile</a></div>
+<div class="hero"><div><h1>Calculadora de edad exacta</h1>
+<p class="lead">Hay trámites donde no basta con restar los años: un colegio pide la edad al 31 de marzo, un formulario la pide en meses o necesitas saber qué día exacto alguien cumple 18. Escribe la fecha de nacimiento y elige si quieres la edad de hoy o la de otra fecha.</p>
+<p class="note">Cambia los valores y el resultado se actualiza solo. Tus datos se guardan solo en este navegador.</p></div>
+<div class="calc"><form data-calc="edad" autocomplete="off"><div class="f"><label for="nac">Fecha de nacimiento</label><div class="in"><input id="nac" name="nac" type="date" min="1900-01-01" max="2200-12-31" value="2020-08-14"></div></div><div class="f"><label for="modo">¿Qué edad quieres saber?</label><div class="in"><select id="modo" name="modo"><option value="fecha" selected>En la fecha que elijo abajo</option><option value="hoy">Hoy</option></select></div></div><div class="f"><label for="al">Edad en esta fecha</label><div class="in"><input id="al" name="al" type="date" min="1900-01-01" max="2200-12-31" value="2027-03-31"></div></div><div class="f"><label for="meta">¿Cuándo cumple esta edad?</label><div class="in"><input id="meta" name="meta" type="number" inputmode="decimal" step="1" value="18"><span>años</span></div></div></form><div class="tools"><button type="button" id="reset">Restablecer</button><button type="button" id="copy">Copiar resultado</button></div><div class="res" id="out" aria-live="polite"></div></div></div></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo se calcula</h2>
+<div class="formula">Años cumplidos = cumpleaños que ya pasaron hasta la fecha elegida. Si el de ese año todavía no llega, no se cuenta.<br>Edad exacta: desde el último cumpleaños se cuentan los meses completos y lo que sobra son los días.<br>Días de vida = fecha elegida − fecha de nacimiento. El día en que nació es el día 0.<br>Los años bisiestos están considerados. Para quien nació un 29 de febrero, en los años normales se usa el 28 de febrero.<br>Con «Hoy» se usa la fecha de tu celular o computador, y el campo de fecha de abajo no se toma en cuenta.</div>
+<h2>Ejemplo</h2>
+<p>Una niña nació el viernes 14 de agosto de 2020 y sus papás quieren saber su edad al 31 de marzo de 2027. Tendrá 6 años cumplidos: 6 años, 7 meses y 17 días, o 2.420 días de vida. Es la edad de referencia para entrar a 1º básico. Su próximo cumpleaños, el 7, será el sábado 14 de agosto de 2027, 136 días después. Y cumplirá 18 años el sábado 14 de agosto de 2038.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué edad se necesita para entrar al colegio en Chile?</summary><p>La referencia general es tener cumplidos al 31 de marzo del año escolar 4 años para prekínder, 5 para kínder y 6 para 1º básico. Puede haber excepciones y las reglas pueden cambiar: confírmalo con el establecimiento o en el sitio del Ministerio de Educación.</p></details><details><summary>¿Por qué restar los años a veces da mal?</summary><p>Porque falta mirar si el cumpleaños ya pasó. Quien nació en agosto de 2020 no tiene 7 años durante todo 2027: hasta el 13 de agosto todavía tiene 6.</p></details><details><summary>¿Qué pasa si nací un 29 de febrero?</summary><p>En los años que no son bisiestos esta calculadora cuenta el cumpleaños el 28 de febrero. Hay quienes lo celebran el 1 de marzo; si es para un trámite, pregunta qué fecha usan.</p></details><details><summary>¿Para qué sirve la edad en meses?</summary><p>Las salas cuna y jardines suelen ordenar los niveles por meses, y muchas tallas de ropa de guagua también. La calculadora muestra los meses completos.</p></details>
+<h2>Otras calculadoras</h2>
+<div class="related"><a href="interes-compuesto.html">Interés compuesto</a><a href="calculadora-iva-chile.html">IVA Chile (19 %)</a><a href="conversor-uf-pesos.html">Conversor UF a pesos</a><a href="simulador-credito-cuota.html">Simulador de crédito y cuota</a><a href="sueldo-liquido-chile.html">Sueldo líquido Chile</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+
+</body>
+</html>
