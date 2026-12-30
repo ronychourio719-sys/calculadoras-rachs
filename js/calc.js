@@ -539,6 +539,26 @@ const C = {
     return {big, rows, msg: mal ? [mal, 'bad'] : an && masMeses(a, an * 12) === b ? ['¡Ese día está de cumpleaños! 🎂', 'good']
       : nivel ? ['Con ' + an + ' años cumplidos al 31 de marzo tiene la edad de referencia para entrar a ' + nivel + '. Confírmalo con el colegio o en el sitio del Ministerio de Educación.', 'good']
       : v.modo === 'hoy' ? ['Edad calculada con la fecha de hoy de este equipo.', ''] : ['Edad en la fecha que elegiste. Si quieres la de ahora, cambia a «Hoy».', '']};
+  },
+  propina(v) {
+    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), p = (v.prop || 0) / 100, g = v.pers, mio = v.mio || 0, paso = v.red || 1;
+    if (!(v.cuenta > 0)) return no('Escribe el total de la cuenta en pesos.');
+    if (!(p >= 0 && p <= 1)) return no('La propina va entre 0 y 100 %. Si no quieres dejar, pon 0.');
+    if (!(g >= 1 && g <= 200) || g % 1) return no('Escribe entre cuántas personas se divide: un número entero, desde 1.');
+    const total = v.modo === 'con' ? Math.round(v.cuenta) : Math.round(v.cuenta) + Math.round(v.cuenta * p);
+    const cons = v.modo === 'con' ? Math.round(v.cuenta / (1 + p)) : Math.round(v.cuenta), prop = total - cons;
+    if (mio < 0 || mio > cons) return no('Lo que pediste tú debe estar entre $0 y ' + clp(cons) + ', que es el consumo sin propina.');
+    const rows = [['Consumo sin propina', clp(cons)], ['Propina (' + n(p * 100, 2) + ' %)', clp(prop)], ['Total con propina', clp(total)]];
+    const bars = [['Consumo', cons / total, clp(cons)], ['Propina', prop / total, clp(prop)]];
+    if (g === 1) return {big: [clp(total), 'total a pagar'], rows, bars, msg: ['La propina es voluntaria: puedes dejar más, menos o nada.', '']};
+    const sube = x => Math.ceil(x / paso - 1e-9) * paso, cada = sube(total / g), sobra = cada * g - total;
+    rows.push(['Juntan entre todos', clp(cada * g) + (sobra ? ' (sobran ' + clp(sobra) + ')' : '')]);
+    if (mio > 0) {
+      const yo = sube(mio * total / cons), resto = Math.max(0, total - yo);
+      rows.push(['Si pagas solo lo tuyo', clp(yo) + ' con propina'], ['Y cada uno de los demás', clp(sube(resto / (g - 1)))]);
+    }
+    return {big: [clp(cada), 'cada persona'], rows, bars,
+      msg: [sobra ? 'Cada parte se redondea hacia arriba para que alcance. Lo que sobra (' + clp(sobra) + ') pueden sumarlo a la propina.' : 'La cuenta calza justa. La propina es voluntaria: pueden dejar más, menos o nada.', '']};
   }
 };
 globalThis.RACHS_C = C;

@@ -62,7 +62,7 @@ Se hacen en orden, 2 por vez.
 - [x] Regla del 4 %: cuánto necesito para vivir de inversiones
 - [x] Días entre fechas
 - [x] Edad exacta
-- [ ] Propina y dividir la cuenta
+- [x] Propina y dividir la cuenta
 - [ ] Costo de un trabajador para el empleador (sueldo + cotizaciones del empleador)
 - [ ] Seguro de cesantía: cuánto me corresponde
 - [ ] Asignación familiar por tramo (valores editables)
@@ -128,7 +128,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Riesgo fijo vs. martingala: por qué doblar después de perder quiebra cuentas
 - [x] Regla de tres y porcentajes para el colegio
 - [x] Mayor, menor e igual / pares e impares (preescolar)
-- [ ] Generador de plan de trading para imprimir
+- [x] Generador de plan de trading para imprimir
 - [ ] Graficador de funciones (recta y parábola) para el colegio
 - [ ] Mi alcancía: meta de ahorro con dibujos (niños)
 - [ ] Juego de las 4 operaciones para llegar a un número (2º ciclo básico)

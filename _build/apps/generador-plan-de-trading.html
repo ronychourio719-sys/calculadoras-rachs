@@ -1,0 +1,55 @@
+<div class="nt-tabs" role="tablist">
+<button type="button" role="tab" data-tab="plan" class="on" aria-selected="true">📝 Armar mi plan</button>
+<button type="button" role="tab" data-tab="hoy" aria-selected="false">🚦 Hoy opero</button>
+</div>
+<div data-panel="plan">
+<div class="pt-pasos" role="group" aria-label="Pasos del plan"><button type="button" data-paso="0"><b>1</b>Mercado</button><button type="button" data-paso="1"><b>2</b>Riesgo</button><button type="button" data-paso="2"><b>3</b>Entrada</button><button type="button" data-paso="3"><b>4</b>Disciplina</button></div>
+<form id="ptf" autocomplete="off">
+<div class="pt-paso" data-p="0">
+<div class="f"><label for="ptmer">¿Qué operas?</label><div class="in"><select id="ptmer" name="mer"></select></div></div>
+<div class="f"><label for="ptval">Valor de 1 punto por contrato</label><div class="in"><input id="ptval" name="val" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="ptini">Empiezo a operar (hora de tu equipo)</label><div class="in"><input id="ptini" name="ini" type="time"></div></div>
+<div class="f"><label for="ptfin">Dejo de operar</label><div class="in"><input id="ptfin" name="fin" type="time"></div></div>
+<div class="pt-ancho"><p class="pt-lab">Días que opero</p><div class="pt-dias" id="ptdias"></div></div>
+</div>
+<div class="pt-paso" data-p="1" hidden>
+<div class="f"><label for="ptcta">Tamaño de la cuenta</label><div class="in"><input id="ptcta" name="cta" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="ptrie">Riesgo por operación (1R)</label><div class="in"><input id="ptrie" name="rie" type="number" inputmode="decimal" min="0" step="any"><span>%</span></div></div>
+<div class="f"><label for="ptstp">Stop habitual</label><div class="in"><input id="ptstp" name="stp" type="number" inputmode="decimal" min="0" step="any"><span>puntos</span></div></div>
+<div class="f"><label for="ptrr">Objetivo mínimo</label><div class="in"><input id="ptrr" name="rr" type="number" inputmode="decimal" min="0" step="any"><span>R</span></div></div>
+<div class="f"><label for="ptmax">Máximo de operaciones al día</label><div class="in"><input id="ptmax" name="max" type="number" inputmode="numeric" min="1" step="1"><span>ops.</span></div></div>
+<div class="f"><label for="ptpar">Paro después de estas pérdidas seguidas</label><div class="in"><input id="ptpar" name="par" type="number" inputmode="numeric" min="1" step="1"></div></div>
+<div class="f"><label for="ptdia">Tope de pérdida del día</label><div class="in"><input id="ptdia" name="dia" type="number" inputmode="decimal" min="0" step="any"><span>R</span></div></div>
+<div class="f"><label for="ptsem">Tope de pérdida de la semana</label><div class="in"><input id="ptsem" name="sem" type="number" inputmode="decimal" min="0" step="any"><span>R</span></div></div>
+</div>
+<div class="pt-paso" data-p="2" hidden>
+<div class="pt-ancho"><p class="pt-lab">Entro solo si... (toca las que usas)</p><div class="pt-lista" id="ptent"></div>
+<div class="pt-mas"><div class="in"><input id="ptentx" type="text" maxlength="90" aria-label="Escribe tu propia regla de entrada" placeholder="Escribe tu propia regla"></div><button type="button" data-mas="ent">+ Agregar</button></div></div>
+</div>
+<div class="pt-paso" data-p="3" hidden>
+<div class="pt-ancho"><p class="pt-lab">Me comprometo a... (toca las que usas)</p><div class="pt-lista" id="ptdis"></div>
+<div class="pt-mas"><div class="in"><input id="ptdisx" type="text" maxlength="90" aria-label="Escribe tu propio compromiso" placeholder="Escribe tu propio compromiso"></div><button type="button" data-mas="dis">+ Agregar</button></div></div>
+</div>
+</form>
+<div class="pt-nav"><button type="button" id="ptant">← Atrás</button><button type="button" id="ptsig">Siguiente →</button></div>
+<div class="res">
+<p class="cf-luz" id="ptluz" aria-live="polite"></p>
+<div class="big"><strong id="ptbig">—</strong><span id="ptsub"></span></div>
+<div class="rows" id="ptrows"></div>
+<ul class="pt-avisos" id="ptav"></ul>
+<div class="cf-acc"><button type="button" id="ptprint" class="pt-oro">🖨️ Imprimir mi plan</button><button type="button" id="ptcopy">📋 Copiar como texto</button><button type="button" id="ptreset">Volver al ejemplo</button></div>
+</div>
+</div>
+<div data-panel="hoy" hidden>
+<div class="pt-hoy">
+<p class="pt-ver" id="pthver" aria-live="polite"></p>
+<p class="pt-lab">Antes de entrar, marca lo que se cumple</p>
+<div class="pt-lista" id="ptchk"></div>
+<p class="pt-lab">¿Cómo terminó la operación?</p>
+<div class="pt-r" id="ptr"></div>
+<div class="pt-chips" id="ptops"></div>
+<div class="pt-nav pt-nav2"><button type="button" id="ptundo">↩ Borrar la última</button><button type="button" id="ptlimpia">Desmarcar la lista</button></div>
+</div>
+<div class="res"><div class="big"><strong id="pthbig">0R</strong><span id="pthsub"></span></div><div class="rows" id="pthrows"></div>
+<p class="msg">Esto solo compara lo que anotas con tu propio plan. No es una señal para comprar o vender.</p></div>
+</div>

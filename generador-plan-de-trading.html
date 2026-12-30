@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de plan de trading | App gratis</title>
+<meta name="claude:search" content="App web gratis: generador de plan de trading. Crea gratis tu plan de trading en 4 pasos: horario, riesgo, reglas de entrada y disciplina. Revisa si es coherente, imprímelo y úsalo antes de cada operación.">
+<meta name="description" content="Crea gratis tu plan de trading en 4 pasos: horario, riesgo, reglas de entrada y disciplina. Revisa si es coherente, imprímelo y úsalo antes de cada operación.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/generador-plan-de-trading.html">
+<meta property="og:title" content="Generador de plan de trading | App gratis">
+<meta property="og:description" content="Crea gratis tu plan de trading en 4 pasos: horario, riesgo, reglas de entrada y disciplina. Revisa si es coherente, imprímelo y úsalo antes de cada operación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué debe tener un plan de trading?", "acceptedAnswer": {"@type": "Answer", "text": "Lo mínimo es qué operas, en qué horario, cuánto arriesgas, qué tiene que pasar para entrar, dónde sales y cuándo dejas de operar. Si una regla no se puede responder con sí o no, escríbela de nuevo más concreta."}}, {"@type": "Question", "name": "¿Qué riesgo por operación pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de tu cuenta y de cuánto aguantas perder. Muchos traders usan 1 % o menos. La app te avisa cuando pasas de 1 % y con más fuerza sobre 2 %, porque las rachas malas pegan mucho más rápido."}}, {"@type": "Question", "name": "¿A qué hora abre Nueva York en Chile?", "acceptedAnswer": {"@type": "Answer", "text": "La bolsa abre a las 9:30 de Nueva York. En Chile continental suele ser a las 11:30 en pleno verano, a las 9:30 en pleno invierno y a las 10:30 en los meses en que solo uno de los dos países cambió la hora. Confírmalo antes de escribir tu horario."}}, {"@type": "Question", "name": "¿Tener un plan asegura ganar?", "acceptedAnswer": {"@type": "Answer", "text": "No. El plan ordena tus decisiones y limita cuánto puedes perder en un mal día, pero el resultado depende de tu sistema y del mercado. Operar tiene riesgo de pérdida. Si estás partiendo, prueba tu plan primero en una cuenta demo."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Generador de plan de trading para imprimir</h1>
+<p class="lead">Un plan sirve si es corto, tiene números y lo miras antes de entrar. Responde 4 pasos y la app escribe el tuyo, calcula tus límites en dólares y te avisa si alguna regla choca con otra. Después imprímelo o usa la pestaña «Hoy opero» para marcar tu lista y saber cuándo tu propio plan dice que pares. Los valores que vienen puestos son solo un ejemplo.</p>
+<div class="calc app" data-app="generador-plan-de-trading"><div class="nt-tabs" role="tablist">
+<button type="button" role="tab" data-tab="plan" class="on" aria-selected="true">📝 Armar mi plan</button>
+<button type="button" role="tab" data-tab="hoy" aria-selected="false">🚦 Hoy opero</button>
+</div>
+<div data-panel="plan">
+<div class="pt-pasos" role="group" aria-label="Pasos del plan"><button type="button" data-paso="0"><b>1</b>Mercado</button><button type="button" data-paso="1"><b>2</b>Riesgo</button><button type="button" data-paso="2"><b>3</b>Entrada</button><button type="button" data-paso="3"><b>4</b>Disciplina</button></div>
+<form id="ptf" autocomplete="off">
+<div class="pt-paso" data-p="0">
+<div class="f"><label for="ptmer">¿Qué operas?</label><div class="in"><select id="ptmer" name="mer"></select></div></div>
+<div class="f"><label for="ptval">Valor de 1 punto por contrato</label><div class="in"><input id="ptval" name="val" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="ptini">Empiezo a operar (hora de tu equipo)</label><div class="in"><input id="ptini" name="ini" type="time"></div></div>
+<div class="f"><label for="ptfin">Dejo de operar</label><div class="in"><input id="ptfin" name="fin" type="time"></div></div>
+<div class="pt-ancho"><p class="pt-lab">Días que opero</p><div class="pt-dias" id="ptdias"></div></div>
+</div>
+<div class="pt-paso" data-p="1" hidden>
+<div class="f"><label for="ptcta">Tamaño de la cuenta</label><div class="in"><input id="ptcta" name="cta" type="number" inputmode="decimal" min="0" step="any"><span>USD</span></div></div>
+<div class="f"><label for="ptrie">Riesgo por operación (1R)</label><div class="in"><input id="ptrie" name="rie" type="number" inputmode="decimal" min="0" step="any"><span>%</span></div></div>
+<div class="f"><label for="ptstp">Stop habitual</label><div class="in"><input id="ptstp" name="stp" type="number" inputmode="decimal" min="0" step="any"><span>puntos</span></div></div>
+<div class="f"><label for="ptrr">Objetivo mínimo</label><div class="in"><input id="ptrr" name="rr" type="number" inputmode="decimal" min="0" step="any"><span>R</span></div></div>
+<div class="f"><label for="ptmax">Máximo de operaciones al día</label><div class="in"><input id="ptmax" name="max" type="number" inputmode="numeric" min="1" step="1"><span>ops.</span></div></div>
+<div class="f"><label for="ptpar">Paro después de estas pérdidas seguidas</label><div class="in"><input id="ptpar" name="par" type="number" inputmode="numeric" min="1" step="1"></div></div>
+<div class="f"><label for="ptdia">Tope de pérdida del día</label><div class="in"><input id="ptdia" name="dia" type="number" inputmode="decimal" min="0" step="any"><span>R</span></div></div>
+<div class="f"><label for="ptsem">Tope de pérdida de la semana</label><div class="in"><input id="ptsem" name="sem" type="number" inputmode="decimal" min="0" step="any"><span>R</span></div></div>
+</div>
+<div class="pt-paso" data-p="2" hidden>
+<div class="pt-ancho"><p class="pt-lab">Entro solo si... (toca las que usas)</p><div class="pt-lista" id="ptent"></div>
+<div class="pt-mas"><div class="in"><input id="ptentx" type="text" maxlength="90" aria-label="Escribe tu propia regla de entrada" placeholder="Escribe tu propia regla"></div><button type="button" data-mas="ent">+ Agregar</button></div></div>
+</div>
+<div class="pt-paso" data-p="3" hidden>
+<div class="pt-ancho"><p class="pt-lab">Me comprometo a... (toca las que usas)</p><div class="pt-lista" id="ptdis"></div>
+<div class="pt-mas"><div class="in"><input id="ptdisx" type="text" maxlength="90" aria-label="Escribe tu propio compromiso" placeholder="Escribe tu propio compromiso"></div><button type="button" data-mas="dis">+ Agregar</button></div></div>
+</div>
+</form>
+<div class="pt-nav"><button type="button" id="ptant">← Atrás</button><button type="button" id="ptsig">Siguiente →</button></div>
+<div class="res">
+<p class="cf-luz" id="ptluz" aria-live="polite"></p>
+<div class="big"><strong id="ptbig">—</strong><span id="ptsub"></span></div>
+<div class="rows" id="ptrows"></div>
+<ul class="pt-avisos" id="ptav"></ul>
+<div class="cf-acc"><button type="button" id="ptprint" class="pt-oro">🖨️ Imprimir mi plan</button><button type="button" id="ptcopy">📋 Copiar como texto</button><button type="button" id="ptreset">Volver al ejemplo</button></div>
+</div>
+</div>
+<div data-panel="hoy" hidden>
+<div class="pt-hoy">
+<p class="pt-ver" id="pthver" aria-live="polite"></p>
+<p class="pt-lab">Antes de entrar, marca lo que se cumple</p>
+<div class="pt-lista" id="ptchk"></div>
+<p class="pt-lab">¿Cómo terminó la operación?</p>
+<div class="pt-r" id="ptr"></div>
+<div class="pt-chips" id="ptops"></div>
+<div class="pt-nav pt-nav2"><button type="button" id="ptundo">↩ Borrar la última</button><button type="button" id="ptlimpia">Desmarcar la lista</button></div>
+</div>
+<div class="res"><div class="big"><strong id="pthbig">0R</strong><span id="pthsub"></span></div><div class="rows" id="pthrows"></div>
+<p class="msg">Esto solo compara lo que anotas con tu propio plan. No es una señal para comprar o vender.</p></div>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">1R = cuenta × riesgo por operación. Es lo máximo que aceptas perder en una operación.<br>Contratos = 1R ÷ (stop en puntos × valor del punto), redondeado hacia abajo.<br>Tope del día y de la semana en dólares = tope en R × 1R.<br>Acierto mínimo para no perder = 1 ÷ (1 + objetivo en R), sin contar comisiones.<br>10 pérdidas seguidas = 1 − (1 − riesgo)^10, porque el riesgo se calcula sobre lo que va quedando.<br>«Hoy opero» dice que pares al llegar al máximo de operaciones, al tope del día, al tope de la semana o a tus pérdidas seguidas. Usa la hora de tu equipo.</div>
+<h2>Ejemplo</h2>
+<p>Cuenta de US$10.000 en MGC (micro oro, US$10 por punto) con riesgo de 0,5 %: 1R son US$50. Con un stop de 5 puntos, cada contrato arriesga US$50, así que el plan permite 1 contrato. Con un tope de 2R al día y 5R a la semana, dejas de operar si pierdes US$100 en el día o US$250 en la semana. Buscando 2R, necesitas acertar más de 33,3 % de las veces para no perder, antes de comisiones. Y una racha de 10 pérdidas seguidas bajaría la cuenta 4,9 %.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué debe tener un plan de trading?</summary><p>Lo mínimo es qué operas, en qué horario, cuánto arriesgas, qué tiene que pasar para entrar, dónde sales y cuándo dejas de operar. Si una regla no se puede responder con sí o no, escríbela de nuevo más concreta.</p></details><details><summary>¿Qué riesgo por operación pongo?</summary><p>Depende de tu cuenta y de cuánto aguantas perder. Muchos traders usan 1 % o menos. La app te avisa cuando pasas de 1 % y con más fuerza sobre 2 %, porque las rachas malas pegan mucho más rápido.</p></details><details><summary>¿A qué hora abre Nueva York en Chile?</summary><p>La bolsa abre a las 9:30 de Nueva York. En Chile continental suele ser a las 11:30 en pleno verano, a las 9:30 en pleno invierno y a las 10:30 en los meses en que solo uno de los dos países cambió la hora. Confírmalo antes de escribir tu horario.</p></details><details><summary>¿Tener un plan asegura ganar?</summary><p>No. El plan ordena tus decisiones y limita cuánto puedes perder en un mal día, pero el resultado depende de tu sistema y del mercado. Operar tiene riesgo de pérdida. Si estás partiendo, prueba tu plan primero en una cuenta demo.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band prod" id="bitacora"><div class="wrap">
+<img src="img/bitacora-rachs.jpg" width="280" height="280" alt="Bitácora de Trading RACHS: plantilla Excel y guía PDF" loading="lazy">
+<div><p class="kick">Producto RACHS</p>
+<h2>Bitácora de Trading: mide tu trading como un profesional</h2>
+<p>Plantilla de Excel y Google Sheets con más de 2.000 fórmulas: anota cada operación y obtén al instante tu R, % de acierto, expectativa, profit factor, drawdown, racha de pérdidas y curva de capital. Incluye una guía PDF paso a paso.</p>
+<p><a class="cta" href="https://pay.hotmart.com/J108931428R" target="_blank" rel="noopener">Obtener la bitácora por $7.990</a></p>
+<p class="note">Pago seguro con Hotmart. Garantía de 7 días. Herramienta educativa: el trading tiene riesgo.</p></div>
+</div></section><section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/generador-plan-de-trading.js"></script>
+</body>
+</html>
