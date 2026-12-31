@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Etiqueta de Google (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSM89D48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graficador de funciones: recta y parábola | App gratis</title>
+<meta name="claude:search" content="App web gratis: graficador de funciones: recta y parábola. Grafica gratis rectas y parábolas para el colegio: pendiente, cortes con los ejes, vértice, tabla de valores y pasos. Con desafíos y hojas para imprimir.">
+<meta name="description" content="Grafica gratis rectas y parábolas para el colegio: pendiente, cortes con los ejes, vértice, tabla de valores y pasos. Con desafíos y hojas para imprimir.">
+<link rel="canonical" href="https://ronychourio719-sys.github.io/calculadoras-rachs/graficador-de-funciones-recta-parabola.html">
+<meta property="og:title" content="Graficador de funciones: recta y parábola | App gratis">
+<meta property="og:description" content="Grafica gratis rectas y parábolas para el colegio: pendiente, cortes con los ejes, vértice, tabla de valores y pasos. Con desafíos y hojas para imprimir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Google AdSense: cuando te aprueben, pega aquí el código que te da Google -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Para qué cursos sirve?", "acceptedAnswer": {"@type": "Answer", "text": "La recta se ve más o menos desde 8º básico y la parábola en 2º medio. También sirve para repasar antes de una prueba o de la PAES."}}, {"@type": "Question", "name": "¿Cómo escribo decimales, fracciones y negativos?", "acceptedAnswer": {"@type": "Answer", "text": "Los decimales con coma, como 0,5. También puedes escribir una fracción, como 1/2 o −3/4. Si tu teclado no muestra el signo menos, usa el botón − o la barra."}}, {"@type": "Question", "name": "¿Qué pasa si a vale 0 en la parábola?", "acceptedAnswer": {"@type": "Answer", "text": "Desaparece el x² y queda una recta. La app te avisa y la muestra igual, para que veas el cambio."}}, {"@type": "Question", "name": "¿Cómo lo uso en la sala de clases?", "acceptedAnswer": {"@type": "Answer", "text": "Proyecta el gráfico en pantalla completa y pregunta qué va a pasar antes de mover un número. Con «Dejar marcada» puedes comparar dos funciones. Después imprime una hoja: trae 4 funciones para graficar y las respuestas en la segunda página."}}]}</script>
+</head>
+<body>
+<header class="top band" style="padding-block:14px"><div class="wrap">
+<a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e3b24f"/><path d="M8 21V9h6.5a4 4 0 0 1 0 8H8m6-0 5 4" fill="none" stroke="#111214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calculadoras <b>RACHS</b></span></a>
+<nav class="menu" aria-label="Principal"><a href="index.html#trading">Trading</a><a href="index.html#finanzas">Finanzas y Chile</a><a href="index.html#apps">Apps</a><a href="sobre.html">Sobre nosotros</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="crumbs"><a href="index.html">Inicio</a> › <a href="index.html#apps">Apps</a></div>
+<h1>Graficador de funciones: recta y parábola</h1>
+<p class="lead">Una función se entiende mejor cuando la ves moverse. Desliza los controles y mira cómo la recta se inclina o la parábola se abre. La app marca los puntos importantes, muestra los pasos y arma la tabla de valores. Cuando te sientas listo, prueba el desafío: ves el gráfico y tienes que descubrir la función.</p>
+<div class="calc app" data-app="graficador-de-funciones-recta-parabola"><div class="nt-tabs" role="group" aria-label="Qué quieres hacer">
+<button type="button" data-v="exp" class="on" aria-pressed="true">📈 Graficar</button>
+<button type="button" data-v="des" aria-pressed="false">🎯 Desafío</button>
+</div>
+<div class="pv-modos" id="gftipos" role="group" aria-label="Tipo de función">
+<button type="button" class="pv-modo on" data-t="r" aria-pressed="true">Recta</button>
+<button type="button" class="pv-modo" data-t="p" aria-pressed="false">Parábola</button>
+</div>
+<div class="gf-niv" id="gfniv" role="group" aria-label="Nivel" hidden>
+<button type="button" data-n="1">Fácil<small>rectas</small></button><button type="button" data-n="2">Medio<small>rectas con ½</small></button><button type="button" data-n="3">Difícil<small>parábolas</small></button>
+</div>
+<div class="gf-cuerpo">
+<div class="gf-izq">
+<p class="gf-form" id="gfform" aria-live="polite"></p>
+<div class="gf-dib" id="gfdib"></div>
+<p class="gf-lee" id="gflee" aria-live="polite"></p>
+<div class="gf-zoom" id="gfzoom"><button type="button" data-z="1">➖ Alejar</button><button type="button" data-z="-1">➕ Acercar</button><button type="button" data-z="0">Ver todo</button></div>
+</div>
+<div class="gf-der">
+<div id="gfcoef"></div>
+<div id="gfexp">
+<div class="gf-ej" id="gfej"></div>
+<div class="gf-btns"><button type="button" id="gffija">📌 Dejar marcada</button><button type="button" id="gfreset">Volver al inicio</button></div>
+</div>
+<div id="gfdes" hidden>
+<p class="gf-fb" id="gffb" aria-live="polite"></p>
+<div class="gf-btns"><button type="button" id="gfrev" class="gf-oro">✅ Revisar</button><button type="button" id="gfsig" class="gf-oro" hidden>Siguiente →</button><button type="button" id="gfpista">💡 Pista</button></div>
+</div>
+</div>
+</div>
+<div class="res" id="gfres">
+<div class="big"><strong id="gfbig">—</strong><span id="gfsub"></span></div>
+<div class="rows" id="gfrows"></div>
+<p class="msg" id="gfmsg"></p>
+<h3 class="gf-h">Tabla de valores</h3>
+<div class="gf-tabla" id="gftabla"></div>
+<details class="gf-pasos"><summary>Ver los pasos</summary><ol id="gfpasos"></ol></details>
+<div class="cf-acc"><button type="button" id="gfprint">🖨️ Imprimir este gráfico</button><button type="button" data-h="r">🖨️ Hoja de rectas</button><button type="button" data-h="p">🖨️ Hoja de parábolas</button><button type="button" id="gffull">📽️ Pantalla completa</button></div>
+</div>
+</div>
+<p class="note">Todo se calcula en tu navegador. Tus datos no salen de tu equipo.</p></div></section>
+<section class="band alt"><div class="wrap text">
+<h2>Cómo funciona</h2>
+<div class="formula">Recta: y = mx + n. La m es la pendiente (cuánto sube por cada paso a la derecha) y la n es donde corta al eje Y.<br>Corte de la recta con el eje X = −n ÷ m. Si m = 0, la recta es horizontal.<br>Parábola: y = ax² + bx + c. Si a es positiva se abre hacia arriba; si es negativa, hacia abajo. Corta al eje Y en c.<br>Vértice: x = −b ÷ (2a). La y se obtiene reemplazando esa x en la función.<br>Cortes de la parábola con el eje X: x = (−b ± √(b² − 4ac)) ÷ (2a). Si b² − 4ac es negativo, no hay cortes.<br>Desafío: 5 gráficos. Ganas 3 estrellas si aciertas al primer intento, 2 al segundo y 1 al tercero.</div>
+<h2>Ejemplo</h2>
+<p>Con y = 2x − 4, la recta corta al eje Y en (0, −4) y sube 2 por cada paso a la derecha, así que corta al eje X en (2, 0). Con la parábola y = x² − 4x + 3, el vértice está en (2, −1): es el punto más bajo. Como b² − 4ac = 16 − 12 = 4, hay dos cortes con el eje X: (1, 0) y (3, 0). Al eje Y lo corta en (0, 3).</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Para qué cursos sirve?</summary><p>La recta se ve más o menos desde 8º básico y la parábola en 2º medio. También sirve para repasar antes de una prueba o de la PAES.</p></details><details><summary>¿Cómo escribo decimales, fracciones y negativos?</summary><p>Los decimales con coma, como 0,5. También puedes escribir una fracción, como 1/2 o −3/4. Si tu teclado no muestra el signo menos, usa el botón − o la barra.</p></details><details><summary>¿Qué pasa si a vale 0 en la parábola?</summary><p>Desaparece el x² y queda una recta. La app te avisa y la muestra igual, para que veas el cambio.</p></details><details><summary>¿Cómo lo uso en la sala de clases?</summary><p>Proyecta el gráfico en pantalla completa y pregunta qué va a pasar antes de mover un número. Con «Dejar marcada» puedes comparar dos funciones. Después imprime una hoja: trae 4 funciones para graficar y las respuestas en la segunda página.</p></details>
+<h2>Más apps</h2>
+<div class="related"><a href="app/">RACHS Trader (bitácora en tu celular)</a><a href="simulador-montecarlo-trading.html">Simulador Montecarlo de trading</a><a href="matematicas-para-ninos.html">Matemáticas y dinero para niños</a><a href="calculadora-notas-chile.html">Calculadora de notas Chile</a><a href="juego-limonada-ninos.html">Mi primer negocio: puesto de limonada</a><a href="pivotes-fibonacci-trading.html">Pivotes y retrocesos de Fibonacci</a></div>
+</div></section>
+<section class="band acad"><div class="wrap">
+<div><h2>Aprende a usar estos números en el mercado real</h2>
+<p>En RACHS Trading Academy enseñamos a operar oro y futuros con un plan: niveles, gestión del riesgo en R y disciplina. Sin promesas de ganancias fáciles.</p></div>
+<div><a class="cta" href="https://www.youtube.com/@RACHSTradingAcademy" target="_blank" rel="noopener">Ver clases en YouTube</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div><p><b style="color:#f3f3f3">Calculadoras RACHS</b></p><p>Calculadoras gratis para traders y para el día a día en Chile.</p>
+<p>Los resultados son estimaciones educativas y no constituyen asesoría financiera, tributaria ni de inversión.</p></div>
+<div><p><a href="index.html">Inicio</a></p><p><a href="sobre.html">Sobre nosotros y contacto</a></p><p><a href="privacidad.html">Política de privacidad</a></p></div>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/apps/graficador-de-funciones-recta-parabola.js"></script>
+</body>
+</html>

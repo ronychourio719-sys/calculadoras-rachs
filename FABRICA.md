@@ -63,7 +63,7 @@ Se hacen en orden, 2 por vez.
 - [x] Días entre fechas
 - [x] Edad exacta
 - [x] Propina y dividir la cuenta
-- [ ] Costo de un trabajador para el empleador (sueldo + cotizaciones del empleador)
+- [x] Costo de un trabajador para el empleador (sueldo + cotizaciones del empleador)
 - [ ] Seguro de cesantía: cuánto me corresponde
 - [ ] Asignación familiar por tramo (valores editables)
 - [ ] Indemnización por años de servicio
@@ -129,7 +129,7 @@ Se hace 1 app por vez, alternando temas.
 - [x] Regla de tres y porcentajes para el colegio
 - [x] Mayor, menor e igual / pares e impares (preescolar)
 - [x] Generador de plan de trading para imprimir
-- [ ] Graficador de funciones (recta y parábola) para el colegio
+- [x] Graficador de funciones (recta y parábola) para el colegio
 - [ ] Mi alcancía: meta de ahorro con dibujos (niños)
 - [ ] Juego de las 4 operaciones para llegar a un número (2º ciclo básico)
 - [ ] Presupuesto familiar del mes (ingresos, gastos fijos, ahorro) con gráfico

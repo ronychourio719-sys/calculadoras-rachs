@@ -559,6 +559,25 @@ const C = {
     }
     return {big: [clp(cada), 'cada persona'], rows, bars,
       msg: [sobra ? 'Cada parte se redondea hacia arriba para que alcance. Lo que sobra (' + clp(sobra) + ') pueden sumarlo a la propina.' : 'La cuenta calza justa. La propina es voluntaria: pueden dejar más, menos o nada.', '']};
+  },
+  costoempleador(v) {
+    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), noimp = v.noimp || 0, tasas = [v.prev, v.ces, v.mut];
+    if (!(v.base > 0)) return no('Escribe el sueldo base mensual en pesos.');
+    if (!(v.uf > 0 && v.tope > 0 && v.topec > 0)) return no('Completa el valor de la UF y los topes imponibles.');
+    if (v.grat === 'si' && !(v.imm > 0)) return no('Escribe el ingreso mínimo: se usa para el tope de la gratificación.');
+    if (noimp < 0 || tasas.some(t => !(t >= 0 && t <= 30))) return no('Revisa los datos: los montos van desde $0 y las tasas entre 0 y 30 %.');
+    const topeG = 4.75 * v.imm / 12, grat = v.grat === 'si' ? Math.min(v.base * .25, topeG) : 0, imp = v.base + grat;
+    const b = Math.min(imp, v.tope * v.uf), prev = b * v.prev / 100, ces = Math.min(imp, v.topec * v.uf) * v.ces / 100, mut = b * v.mut / 100;
+    const cot = prev + ces + mut, total = imp + noimp + cot, rows = [['Sueldo base', clp(v.base)]];
+    if (v.grat === 'si') rows.push(['Gratificación' + (v.base * .25 > topeG ? ' (llega al tope)' : ' (25 %)'), clp(grat)]);
+    rows.push(['Total imponible', clp(imp)]);
+    if (noimp) rows.push(['Colación y movilización', clp(noimp)]);
+    rows.push(['Cotización previsional (' + n(v.prev, 2) + ' %)', clp(prev)], ['Seguro de cesantía (' + n(v.ces, 2) + ' %)', clp(ces)], ['Accidentes del trabajo (' + n(v.mut, 2) + ' %)', clp(mut)],
+      ['Total cotizaciones del empleador', clp(cot)], ['Costo en 12 meses', clp(total * 12)]);
+    const bars = [['Imponible', imp], ['No imponible', noimp], ['Cotizaciones', cot]].filter(x => x[1] > 0).map(x => [x[0], x[1] / total, clp(x[1])]);
+    return {big: [clp(total), 'cuesta al mes este trabajador'], rows, bars,
+      msg: v.base < v.imm ? ['El sueldo base es menor que el ingreso mínimo que escribiste. Solo puede ser así con jornada parcial, en proporción a las horas.', 'bad']
+        : ['Además del sueldo base, pagas ' + clp(total - v.base) + ' al mes. ' + (imp > v.tope * v.uf ? 'El imponible supera el tope, así que las cotizaciones se calculan solo hasta el tope. ' : '') + 'No incluye vacaciones, reemplazos ni una futura indemnización.', '']};
   }
 };
 globalThis.RACHS_C = C;

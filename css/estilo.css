@@ -691,3 +691,23 @@ footer p{margin:.3em 0}
 .pt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pt-chips small{color:var(--soft);font-size:15px}
 .pt-chips span{border:1px solid var(--line);border-left:4px solid var(--soft);border-radius:8px;padding:5px 10px;font-weight:600;font-size:15px}.pt-chips .g{border-left-color:var(--good)}.pt-chips .p{border-left-color:var(--bad)}
 .pt-nav2{padding:0;grid-template-columns:1fr 1fr}.pt-nav2 button{padding:0 8px}
+
+/* App: graficador de funciones (gf-) */
+.gf-niv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:20px 20px 0}.gf-niv[hidden],.gf-btns [hidden],.gf-zoom[hidden],.pv-modos[hidden]{display:none}
+.gf-niv button{min-height:56px;font-weight:600;padding:6px 4px;line-height:1.25}.gf-niv small{display:block;font-weight:400;font-size:13px}.gf-niv .on,.gf-oro{background:#e3b24f;color:#111214;border-color:#e3b24f}
+.gf-cuerpo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:16px 20px 20px;align-items:start}
+@media(max-width:760px){.gf-cuerpo{grid-template-columns:minmax(0,1fr);gap:14px}}
+.gf-form{margin:0 0 10px;text-align:center;font-size:clamp(21px,5vw,28px);font-weight:600;max-width:none}
+.gf-dib{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}.gf-dib svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.gf-lee{margin:8px 0;text-align:center;font-size:16px;font-weight:500;min-height:3em;max-width:none}
+.gf-zoom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gf-zoom button{min-height:48px;padding:0 4px;font-size:15px}
+.gf-c{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}.gf-c label{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}.gf-c label b{font-size:20px;color:var(--ink);margin-right:4px}
+.gf-mm{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}.gf-mm button{min-height:50px;padding:0;font-size:26px;font-weight:600;touch-action:manipulation}
+.gf-mm input{font:inherit;font-size:22px;font-weight:600;text-align:center;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.gf-c input[type=range]{width:100%;height:36px;margin:6px 0 0;accent-color:#e3b24f;touch-action:pan-y}
+.gf-ej{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}.gf-ej span{font-size:15px;color:var(--soft)}.gf-ej button{min-height:44px;font-size:15px;padding:0 12px}
+.gf-btns{display:flex;flex-wrap:wrap;gap:8px}.gf-btns button{flex:1 1 140px;min-height:52px;font-weight:600}
+.gf-fb{margin:0 0 12px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:17px;max-width:none}.gf-fb.bien{background:#0f7a43;border-color:#0f7a43;color:#fff}.gf-fb.mal{border-color:var(--bad);border-left-width:5px}
+.gf-h{font-size:16px;margin:18px 0 8px;color:#c9ccd1}.gf-tabla{overflow-x:auto}.gf-tabla table{width:100%;border-collapse:collapse}.gf-tabla td,.gf-tabla th{border:1px solid #33363b;padding:8px 5px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.gf-tabla th{color:#e3b24f}
+.gf-pasos{margin:14px 0}.gf-pasos summary{color:#e3b24f}.gf-pasos ol{margin:8px 0 0;padding-left:22px}.gf-pasos li{margin-bottom:6px}
+[data-app="graficador-de-funciones-recta-parabola"]:fullscreen{overflow:auto}

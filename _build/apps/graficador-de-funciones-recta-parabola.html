@@ -1,0 +1,39 @@
+<div class="nt-tabs" role="group" aria-label="Qué quieres hacer">
+<button type="button" data-v="exp" class="on" aria-pressed="true">📈 Graficar</button>
+<button type="button" data-v="des" aria-pressed="false">🎯 Desafío</button>
+</div>
+<div class="pv-modos" id="gftipos" role="group" aria-label="Tipo de función">
+<button type="button" class="pv-modo on" data-t="r" aria-pressed="true">Recta</button>
+<button type="button" class="pv-modo" data-t="p" aria-pressed="false">Parábola</button>
+</div>
+<div class="gf-niv" id="gfniv" role="group" aria-label="Nivel" hidden>
+<button type="button" data-n="1">Fácil<small>rectas</small></button><button type="button" data-n="2">Medio<small>rectas con ½</small></button><button type="button" data-n="3">Difícil<small>parábolas</small></button>
+</div>
+<div class="gf-cuerpo">
+<div class="gf-izq">
+<p class="gf-form" id="gfform" aria-live="polite"></p>
+<div class="gf-dib" id="gfdib"></div>
+<p class="gf-lee" id="gflee" aria-live="polite"></p>
+<div class="gf-zoom" id="gfzoom"><button type="button" data-z="1">➖ Alejar</button><button type="button" data-z="-1">➕ Acercar</button><button type="button" data-z="0">Ver todo</button></div>
+</div>
+<div class="gf-der">
+<div id="gfcoef"></div>
+<div id="gfexp">
+<div class="gf-ej" id="gfej"></div>
+<div class="gf-btns"><button type="button" id="gffija">📌 Dejar marcada</button><button type="button" id="gfreset">Volver al inicio</button></div>
+</div>
+<div id="gfdes" hidden>
+<p class="gf-fb" id="gffb" aria-live="polite"></p>
+<div class="gf-btns"><button type="button" id="gfrev" class="gf-oro">✅ Revisar</button><button type="button" id="gfsig" class="gf-oro" hidden>Siguiente →</button><button type="button" id="gfpista">💡 Pista</button></div>
+</div>
+</div>
+</div>
+<div class="res" id="gfres">
+<div class="big"><strong id="gfbig">—</strong><span id="gfsub"></span></div>
+<div class="rows" id="gfrows"></div>
+<p class="msg" id="gfmsg"></p>
+<h3 class="gf-h">Tabla de valores</h3>
+<div class="gf-tabla" id="gftabla"></div>
+<details class="gf-pasos"><summary>Ver los pasos</summary><ol id="gfpasos"></ol></details>
+<div class="cf-acc"><button type="button" id="gfprint">🖨️ Imprimir este gráfico</button><button type="button" data-h="r">🖨️ Hoja de rectas</button><button type="button" data-h="p">🖨️ Hoja de parábolas</button><button type="button" id="gffull">📽️ Pantalla completa</button></div>
+</div>
