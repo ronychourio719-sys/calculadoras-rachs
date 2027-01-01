@@ -578,6 +578,33 @@ const C = {
     return {big: [clp(total), 'cuesta al mes este trabajador'], rows, bars,
       msg: v.base < v.imm ? ['El sueldo base es menor que el ingreso mínimo que escribiste. Solo puede ser así con jornada parcial, en proporción a las horas.', 'bad']
         : ['Además del sueldo base, pagas ' + clp(total - v.base) + ' al mes. ' + (imp > v.tope * v.uf ? 'El imponible supera el tope, así que las cotizaciones se calculan solo hasta el tope. ' : '') + 'No incluye vacaciones, reemplazos ni una futura indemnización.', '']};
+  },
+  cesantia(v) {
+    const no = t => ({big: ['—', ''], msg: [t, 'bad']}), ind = v.cont === 'ind', min = ind ? 10 : 5, saldo = v.saldo || 0;
+    if (!(v.prom > 0)) return no('Escribe tu sueldo imponible promedio en pesos.');
+    if (saldo < 0) return no('El saldo de tu cuenta individual va desde $0.');
+    if (!(v.cot >= 0) || v.cot % 1) return no('Las cotizaciones van en meses enteros, desde 0.');
+    if (v.cot < min) return no('Con ' + cuenta(v.cot, 'cotización', 'cotizaciones') + ' todavía no alcanza: se piden al menos ' + min + ' con este tipo de contrato.');
+    if (v.fcs === 'si' && !(v.inf > 0 && v.sup >= v.inf)) return no('Revisa el mínimo y el máximo del fondo solidario: el máximo no puede ser menor que el mínimo.');
+    // Solo cuenta individual: se paga hasta agotar el saldo
+    const pc = k => [.7, .6, .45, .4, .35][k] || .3, solo = [];
+    for (let q = saldo, k = 0; q > .5 && k < 600; k++) { const x = Math.min(q, v.prom * pc(k)); solo.push([x, pc(k)]); q -= x; }
+    // Fondo solidario: 5 pagos con mínimo y máximo proporcionales al porcentaje (los campos son los de 70 %)
+    const pf = ind ? [.7, .6, .45, .4, .35] : [.6, .4, .35, .3, .3];
+    const con = v.fcs === 'si' ? pf.map(p => [Math.min(v.sup * p / .7, Math.max(v.inf * p / .7, v.prom * p)), p]) : [], totF = con.reduce((a, x) => a + x[0], 0);
+    const usa = con.length > 0 && saldo < totF, pagos = usa ? con : solo, tot = usa ? totF : saldo;
+    if (!pagos.length) return no('Sin saldo en la cuenta individual y sin fondo solidario no hay pagos. Revisa tu saldo en la AFC.');
+    const np = cuenta(pagos.length, 'pago', 'pagos'), rows = pagos.slice(0, 13).map(([x, p], i) => ['Pago ' + (i + 1) + ' (' + (!usa && i === pagos.length - 1 && x < v.prom * p - .5 ? 'lo que queda' : pct(p, 0)) + ')', clp(x)]);
+    if (pagos.length > 13) rows.push(['Saldo después del pago 13', clp(pagos.slice(13).reduce((a, x) => a + x[0], 0))]);
+    rows.push(['Total estimado', clp(tot) + (pagos.length > 13 ? '' : ' en ' + np)]);
+    if (usa) rows.push(['Solo con tu cuenta individual', clp(saldo) + (solo.length ? ' en ' + cuenta(solo.length, 'pago', 'pagos') : '')]);
+    const bars = [['Tu cuenta', saldo], ['Fondo solidario', usa ? totF - saldo : 0]].filter(x => x[1] > 0).map(x => [x[0], x[1] / tot, clp(x[1])]);
+    return {big: [clp(pagos[0][0]), pagos.length > 1 ? 'el primer mes' : 'en un solo pago'], rows, bars,
+      msg: [usa && solo.length && solo[0][0] > con[0][0] + .5 ? 'Con el fondo solidario el primer pago es más bajo. Solo con tu cuenta sería de ' + clp(solo[0][0]) + ', pero el total sería menor.'
+        : usa ? 'Primero se usa tu cuenta individual y después el fondo solidario completa los pagos. La AFC confirma si cumples los requisitos.'
+        : pagos.length > 13 ? 'Tu saldo alcanza para más de 13 pagos. Pregunta en la AFC cómo te entregan lo que queda.'
+        : v.fcs === 'si' ? 'Tu cuenta individual alcanza para cubrir los pagos, así que el fondo solidario no se suma.'
+        : 'Se paga solo con tu cuenta individual, hasta que se acaba el saldo.', '']};
   }
 };
 globalThis.RACHS_C = C;

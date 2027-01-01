@@ -711,3 +711,31 @@ footer p{margin:.3em 0}
 .gf-h{font-size:16px;margin:18px 0 8px;color:#c9ccd1}.gf-tabla{overflow-x:auto}.gf-tabla table{width:100%;border-collapse:collapse}.gf-tabla td,.gf-tabla th{border:1px solid #33363b;padding:8px 5px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.gf-tabla th{color:#e3b24f}
 .gf-pasos{margin:14px 0}.gf-pasos summary{color:#e3b24f}.gf-pasos ol{margin:8px 0 0;padding-left:22px}.gf-pasos li{margin-bottom:6px}
 [data-app="graficador-de-funciones-recta-parabola"]:fullscreen{overflow:auto}
+
+/* App: Mi alcancía (niños) */
+.al-metas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.al-metas button{background:#eef4ff;color:#1d2a3a;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:15px;line-height:1.2;box-shadow:0 4px 0 #bfd0ea;min-height:84px}
+.al-metas button b{font-size:34px;line-height:1.1}.al-metas button.on{background:#fff1c9;box-shadow:0 4px 0 #c98f00,inset 0 0 0 3px var(--k1)}
+.al .lm-num button{font-size:16px}
+.al-plan{margin:16px 0;background:#e8f4ff;border-radius:16px;padding:12px 14px}.al-plan p{margin:4px auto;max-width:none}.al-g{font-size:21px;font-weight:600}.al-g b{color:#2256ad;white-space:nowrap}
+.al-carrera{margin-top:10px;background:#fff;border-radius:12px;padding:8px 12px;font-size:16px}
+.al-carrera div{display:grid;grid-template-columns:104px 1fr 104px;gap:8px;align-items:center;padding:5px 0}.al-carrera span{text-align:left;white-space:nowrap}.al-carrera em{font-style:normal;text-align:right;white-space:nowrap}
+.al-carrera i{height:12px;background:#e6edf5;border-radius:99px;overflow:hidden}.al-carrera u{display:block;height:100%;background:#9bbbe8;border-radius:99px}.al-carrera .yo{font-weight:700}.al-carrera .yo u{background:var(--k1)}
+.al-ancho{width:100%}.al button:disabled{opacity:.45;cursor:default}.al .k-opc button:disabled{opacity:1}
+.al-snd{margin-left:auto;background:#fff;padding:6px 10px;min-width:44px;min-height:44px;box-shadow:0 2px 0 #c9d3e0}
+.al-dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;max-width:640px;margin:12px auto 0}
+.al-foto{position:relative;aspect-ratio:5/4;border-radius:16px;overflow:hidden;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 3px 10px #1d2a3a33;container-type:inline-size}
+.al-foto>b{font-size:50cqw;line-height:1}.al-foto>span{position:absolute;font-size:17cqw;line-height:1}
+.al-foto .a0{left:4%;top:5%}.al-foto .a1{right:4%;top:5%}.al-foto .a2{left:4%;bottom:5%}.al-foto .a3{right:4%;bottom:5%}
+.al-foto>div{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr)}
+.al-foto i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:9cqw;color:#fff;background:#3f7fd9;box-shadow:inset 0 0 0 1px #ffffff66;transition:opacity .5s,transform .5s}.al-foto i:nth-child(odd){background:#356fc4}
+.al-foto i.ya{opacity:0;transform:scale(.3)}
+.al-pig svg{display:block;width:100%;height:auto}.al-pig svg.salta{animation:al-salta .35s}
+@keyframes al-salta{40%{transform:translateY(-8px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.al-pig svg.salta{animation:none}.al-foto i{transition:none}}
+.al-tengo{font-size:22px;margin:12px auto 0;max-width:none}.al-tengo b{font-size:32px}.al-tengo small{display:block;font-size:18px;color:#4a5a6e}
+.al-lista{margin:12px 0}.al-emo{font-size:52px;line-height:1.1;margin-top:8px}
+.al .k-opc button.bien{background:#0a7d5c;box-shadow:0 4px 0 #065c43}.al .k-opc button.mal{background:#c22f52}
+.al .rl-chip{font-size:16px}.al .lm-ctrl{text-align:left}
+@media(max-width:480px){.al .lm-num{grid-template-columns:repeat(4,1fr)}.al .lm-num input{grid-column:1/-1;order:-1;min-height:52px}.al .rl-card{padding:14px 12px}.al-metas button{font-size:13px}.al-carrera div{grid-template-columns:84px 1fr 96px}}
+[data-app="mi-alcancia-meta-de-ahorro-ninos"]:fullscreen{overflow:auto}

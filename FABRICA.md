@@ -64,10 +64,16 @@ Se hacen en orden, 2 por vez.
 - [x] Edad exacta
 - [x] Propina y dividir la cuenta
 - [x] Costo de un trabajador para el empleador (sueldo + cotizaciones del empleador)
-- [ ] Seguro de cesantía: cuánto me corresponde
+- [x] Seguro de cesantía: cuánto me corresponde
 - [ ] Asignación familiar por tramo (valores editables)
 - [ ] Indemnización por años de servicio
 - [ ] Liquidación de sueldo con horas extra y bonos
+- [ ] Costo real de una operación de futuros (comisiones, spread y deslizamiento)
+- [ ] Valor de un gramo de oro según la onza y el dólar (precios editables)
+- [ ] Costo de un crédito: comparar dos ofertas por costo total
+- [ ] Gasto de bencina de un viaje (rendimiento, precio y pasajeros)
+- [ ] Cuenta de la luz: cuánto gasta un artefacto al mes (kWh editable)
+- [ ] Reajuste de arriendo por IPC (variación editable)
 
 ---
 
@@ -130,7 +136,13 @@ Se hace 1 app por vez, alternando temas.
 - [x] Mayor, menor e igual / pares e impares (preescolar)
 - [x] Generador de plan de trading para imprimir
 - [x] Graficador de funciones (recta y parábola) para el colegio
-- [ ] Mi alcancía: meta de ahorro con dibujos (niños)
+- [x] Mi alcancía: meta de ahorro con dibujos (niños)
 - [ ] Juego de las 4 operaciones para llegar a un número (2º ciclo básico)
 - [ ] Presupuesto familiar del mes (ingresos, gastos fijos, ahorro) con gráfico
 - [ ] Diario de sesiones de trading: niveles de apertura y máximo/mínimo del día anterior
+- [ ] Sopa de números: encontrar sumas escondidas (niños)
+- [ ] Gráficos para el colegio: barras, circular y líneas desde una tabla
+- [ ] Simulador de una racha: distribución de ganadas y perdidas según el acierto
+- [ ] Comparador de precios por kilo o litro para el supermercado
+- [ ] Calendario y días de la semana: juego para aprender fechas (niños)
+- [ ] Áreas y perímetros con cuadrícula (colegio)
